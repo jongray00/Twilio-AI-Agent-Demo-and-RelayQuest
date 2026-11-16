@@ -421,6 +421,12 @@
 .cl-stage.is-on { background: var(--cl-accent); border-color: var(--cl-accent); color: #fff; }
 .cl-stage-n { display: inline-grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: 50%; font-size: 0.8125rem; background: #e4eaee; color: #2c4756; }
 .cl-stage.is-on .cl-stage-n { background: #fff; color: var(--cl-accent); }
+.cl-stage.is-next { border-color: var(--cl-accent); color: var(--cl-accent); }
+.cl-stage-next { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.0625rem 0.4375rem; border-radius: 999px; background: #e3f1ee; color: var(--cl-accent); animation: cl-next-pulse 1.6s ease-in-out infinite; }
+@keyframes cl-next-pulse { 50% { opacity: 0.55; } }
+.cl-flow-svg { animation: cl-stage-in 600ms ease-out; }
+@keyframes cl-stage-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cl-stage-next, .cl-flow-svg { animation: none; } }
 .cl-stage:focus-visible { outline: 3px solid var(--cl-ring); outline-offset: 2px; }
 .cl-built-btn { width: 100%; max-width: 20rem; min-height: 3rem; border-color: var(--cl-accent); }
 .cl-callout { border-color: var(--cl-accent); background: var(--cl-accent-soft); font-weight: 600; }

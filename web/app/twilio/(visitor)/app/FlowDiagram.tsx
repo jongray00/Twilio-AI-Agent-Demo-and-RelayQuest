@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { labelIn, edgePath, type FlowEdge, edgesIn, initialStageTrack, nodesIn, nodesOf, onlyMode, STAGES, stageOf, stepStage, zonesIn, type StageTrack, type FlowEdgeId, type FlowMode, type FlowView, type VoiceStage } from "./flow";
+import { labelIn, edgePath, type FlowEdge, edgesIn, initialStageTrack, LIT_MS, nodesIn, nodesOf, onlyMode, STAGES, stageOf, stepStage, zonesIn, type StageTrack, type FlowEdgeId, type FlowMode, type FlowView, type VoiceStage } from "./flow";
 import { turnSummary, type LatencyState } from "./latency";
 
-/** How long an arrow stays lit once its turn in the sequence comes. */
-export const LIT_MS = 3500;
 /** Arrows from one batch of events light one after another, this far apart, so the path reads as a sequence. */
 const STEP_MS = 1100;
 
@@ -114,7 +112,7 @@ function useAnimatedViewBox(target: VB): VB {
     const t0 = performance.now();
     let raf = 0;
     const step = (now: number) => {
-      const k = Math.min(1, (now - t0) / 350);
+      const k = Math.min(1, (now - t0) / 700);
       const e = 1 - Math.pow(1 - k, 3);
       const next = { x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, w: from.w + (target.w - from.w) * e, h: from.h + (target.h - from.h) * e };
       cur.current = next;
@@ -151,6 +149,9 @@ export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, arch
     return () => window.clearTimeout(t);
   }, [litAt, now]);
   const autoStage = track.shown;
+  // While the call has reached a later stage than the one on screen, its tab is marked "Next" so the move is expected.
+  const shownAt = STAGES.findIndex((x) => x.id === track.shown);
+  const nextStage = STAGES.findIndex((x) => x.id === track.target) > shownAt ? STAGES[shownAt + 1].id : null;
   const [stagePick, setStagePick] = useState<{ stage: VoiceStage; at: number } | null>(null);
   const stage: VoiceStage = stagePick && latest <= stagePick.at ? stagePick.stage : autoStage;
   const drawn: FlowView = view === "chat" ? "chat" : stage;
@@ -214,17 +215,19 @@ export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, arch
               <button
                 key={st.id}
                 type="button"
-                className={`cl-stage ${stage === st.id ? "is-on" : ""}`}
+                className={`cl-stage ${stage === st.id ? "is-on" : ""} ${st.id === nextStage && stage !== st.id ? "is-next" : ""}`}
                 aria-pressed={stage === st.id}
                 onClick={() => setStagePick(st.id === autoStage ? null : { stage: st.id, at: latest })}
               >
                 <span className="cl-stage-n" aria-hidden="true">{st.n}</span> {st.label}
+                {st.id === nextStage && stage !== st.id ? <span className="cl-stage-next">Next</span> : null}
               </button>
             ))}
           </div>
         ) : null}
         <div className="cl-flow-scroll">
           <svg
+            key={drawn}
             viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
             preserveAspectRatio="xMidYMid meet"
             className="cl-flow-svg"

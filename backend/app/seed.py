@@ -46,6 +46,44 @@ def _weekday_on_or_after(d: date) -> date:
     return d
 
 
+def day_slots(provider: Provider, d: date) -> list[tuple[Slot, time]]:
+    """One weekday's slots for a provider, 8 AM to 5 PM clinic time, with each slot's local time."""
+    out = []
+    for i in range((17 - 8) * 60 // SLOT_MINUTES):
+        start_local = datetime.combine(d, time(8, 0), CLINIC_TZ) + timedelta(minutes=SLOT_MINUTES * i)
+        slot = Slot(
+            provider_id=provider.id,
+            clinic_id=provider.clinic_id,
+            start=local_to_utc(start_local),
+            end=local_to_utc(start_local + timedelta(minutes=SLOT_MINUTES)),
+            local_date=d,
+            local_hour=start_local.hour,
+        )
+        out.append((slot, start_local.time()))
+    return out
+
+
+def extend_schedule(session: Session, today: date) -> int:
+    """Add the weekday slots missing between the last scheduled day and today + SCHEDULE_DAYS, so a
+    long-running server never runs out of open times. No commit. Returns slots added."""
+    from sqlalchemy import func
+
+    last = session.exec(select(func.max(Slot.local_date))).one()
+    d = max(last + timedelta(days=1), today) if last else today
+    added = 0
+    providers = session.exec(select(Provider)).all()
+    while d < today + timedelta(days=SCHEDULE_DAYS):
+        if d.weekday() < 5:
+            for p in providers:
+                for slot, _ in day_slots(p, d):
+                    session.add(slot)
+                    added += 1
+        d += timedelta(days=1)
+    if added:
+        session.flush()
+    return added
+
+
 def _fictional_phones(rng: random.Random, n: int) -> list[str]:
     # 555-0100..0199 is reserved for fiction in every North American area code.
     pool = [f"+1{area}55501{i:02d}" for area in (312, 773, 872) for i in range(100)]
@@ -124,26 +162,14 @@ def seed(engine: Engine, today: date | None = None) -> dict:
 
         slots: list[Slot] = []
         slot_index: dict[tuple[int, date, time], Slot] = {}
-        per_day = (17 - 8) * 60 // SLOT_MINUTES
         for offset in range(SCHEDULE_DAYS):
             d = today + timedelta(days=offset)
             if d.weekday() >= 5:
                 continue
             for p in providers:
-                for i in range(per_day):
-                    start_local = datetime.combine(d, time(8, 0), CLINIC_TZ) + timedelta(
-                        minutes=SLOT_MINUTES * i
-                    )
-                    slot = Slot(
-                        provider_id=p.id,
-                        clinic_id=p.clinic_id,
-                        start=local_to_utc(start_local),
-                        end=local_to_utc(start_local + timedelta(minutes=SLOT_MINUTES)),
-                        local_date=d,
-                        local_hour=start_local.hour,
-                    )
+                for slot, at in day_slots(p, d):
                     slots.append(slot)
-                    slot_index[(p.id, d, start_local.time())] = slot
+                    slot_index[(p.id, d, at)] = slot
         s.add_all(slots)
         s.flush()
 

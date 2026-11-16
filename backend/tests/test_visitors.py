@@ -95,3 +95,60 @@ def test_clone_inherits_consent_so_replies_are_not_blocked(db_session, now):
     src = db_session.exec(select(Consent).where(Consent.patient_id == DEMO_PATIENTS["maria"])).all()
     got = db_session.exec(select(Consent).where(Consent.patient_id == clone.id)).all()
     assert src and {(c.channel, c.granted) for c in got} == {(c.channel, c.granted) for c in src}
+
+
+def upcoming_of(p, s, at):
+    from app.models import Slot
+    from app.services.slots import UPCOMING
+
+    return s.exec(
+        select(Appointment).join(Slot, Slot.id == Appointment.slot_id)
+        .where(Appointment.patient_id == p.id, Appointment.status.in_(UPCOMING), Slot.start > at)
+    ).all()
+
+
+def test_returning_visitor_whose_visit_passed_gets_a_new_upcoming_one(db_session, now):
+    p = visitors.get_or_create(db_session, "j" * 16, now)
+    (appt,) = appointments_of(p, db_session)
+    from app.models import Slot
+
+    later = db_session.get(Slot, appt.slot_id).start + timedelta(hours=1)  # the visit is now in the past
+    assert visitors.get_or_create(db_session, "j" * 16, later).id == p.id
+    assert len(upcoming_of(p, db_session, later)) == 1
+
+
+def test_new_visitor_after_marias_seed_visit_passed_still_gets_one(db_session, now):
+    from app.models import Slot
+
+    seed = db_session.exec(
+        select(Appointment).where(Appointment.patient_id == DEMO_PATIENTS["maria"], Appointment.conversation_id == "seed")
+    ).first()
+    later = db_session.get(Slot, seed.slot_id).start + timedelta(hours=1)
+    p = visitors.get_or_create(db_session, "k" * 16, later)
+    assert len(upcoming_of(p, db_session, later)) == 1
+
+
+def test_calendar_is_topped_up_two_weeks_ahead(db_session, now):
+    from sqlalchemy import func
+
+    from app.config import SCHEDULE_DAYS
+    from app.models import Slot
+
+    later = now + timedelta(days=20)  # past the seeded calendar
+    p = visitors.get_or_create(db_session, "l" * 16, later)
+    last = db_session.exec(select(func.max(Slot.local_date))).one()
+    assert last >= (later + timedelta(days=SCHEDULE_DAYS - 4)).date()
+    assert len(upcoming_of(p, db_session, later)) == 1
+
+
+def test_purge_removes_a_clone_that_texted(db_session, now):
+    from sqlmodel import SQLModel
+
+    from app.twilio.models import TWILIO_TABLES, SmsConversation
+
+    SQLModel.metadata.create_all(db.get_engine(), tables=[t.__table__ for t in TWILIO_TABLES])
+    p = visitors.get_or_create(db_session, "m" * 16, now)
+    db_session.add(SmsConversation(patient_id=p.id, conversation_id="sms-x"))
+    db_session.commit()
+    assert visitors.purge_expired(db_session, now + timedelta(hours=25)) == 1
+    assert db_session.get(Patient, p.id) is None

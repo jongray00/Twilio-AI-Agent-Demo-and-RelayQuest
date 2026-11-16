@@ -7,8 +7,8 @@ import { visitorApi, VisitorApiError, type VisitorCallTranscript, type VisitorEv
 import { deskPhase, type DeskPhase } from "./bridge";
 import { ChatComposer, ChatLog, SuggestionRow, useChat, type ChatMsg } from "./ChatPanel";
 import { startsTurn } from "./codemap";
-import { captionFor, edgesFor, type FlowEdgeId } from "./flow";
-import { FlowDiagram, LIT_MS } from "./FlowDiagram";
+import { captionFor, edgesFor, LIT_MS, type FlowEdgeId } from "./flow";
+import { FlowDiagram } from "./FlowDiagram";
 import { initialLatency, latencyReducer, type LatencyState } from "./latency";
 import { PageChrome } from "../PageChrome";
 import { RestingView } from "./RestingView";
@@ -335,7 +335,7 @@ export function HealthApp() {
 
   if (phase === "resting") return (<><PageChrome page="app" /><RestingView why={restingWhy} /></>);
 
-  const currentVisit = session?.visits?.[0]?.display;
+  const currentVisit = session ? session.visits?.[0]?.display ?? "None upcoming" : undefined;
   const stepId = isFinished(STEPS, tour) ? null : STEPS[tour.index]?.id ?? null;
   const showGuide = phase === "ready" && stepVisible(stepId, { avaReplies, waiting: chat.waiting, confirmed: !!confirmed, handoff: handoffAsked, mode, voiceOk });
   const fresh = (t: number) => now - t < LIT_MS;

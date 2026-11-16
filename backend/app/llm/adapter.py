@@ -68,6 +68,8 @@ async def stream_chat(
         "messages": messages,
         # Voice turns are latency-sensitive; low effort keeps time to first word short.
         "output_config": {"effort": "low"},
+        # Caches the prompt so far: the tool rounds inside one turn, and the next turn, re-read it from cache.
+        "cache_control": {"type": "ephemeral"},
     }
     if system:
         params["system"] = system

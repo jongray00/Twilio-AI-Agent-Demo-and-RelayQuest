@@ -409,6 +409,15 @@ console.log("health app: steps, front desk, recorded run, flow, code excerpts, l
   const n = flow.stepStage(s, { "e-call": 9e9 }, 9e9);
   assert.equal(n.shown, "voice-connect", "a new call starts over at stage 1");
   assert.equal(flow.stepStage(n, {}, 9e9 + 1), n, "no change returns the same track");
+  // A stage still drawing its own arrows waits for them, up to STAGE_MAX_HOLD_MS.
+  let b = flow.stepStage(flow.initialStageTrack, { "e-call": 0 }, 0);
+  b = flow.stepStage(b, { "e-call": 0, "e-connect": 3000, "e-ws": 3000 }, H);
+  assert.equal(b.shown, "voice-connect", "stage 1 arrows still glowing hold the picture");
+  b = flow.stepStage(b, { "e-call": 0, "e-connect": 3000, "e-ws": 3000 }, 3000 + flow.LIT_MS);
+  assert.equal(b.shown, "voice-talk", "moves once they finish");
+  let c = flow.stepStage(flow.initialStageTrack, { "e-call": 0 }, 0);
+  c = flow.stepStage(c, { "e-call": 0, "e-twiml": flow.STAGE_MAX_HOLD_MS - 100, "e-ws": 10 }, flow.STAGE_MAX_HOLD_MS);
+  assert.equal(c.shown, "voice-talk", "never held past STAGE_MAX_HOLD_MS");
   console.log("call stage pacing ok");
 }
 

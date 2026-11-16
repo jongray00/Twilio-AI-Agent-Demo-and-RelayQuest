@@ -252,6 +252,10 @@ export const STAGES: { id: VoiceStage; n: number; label: string }[] = [
 export const stageOf = (id: FlowEdgeId): VoiceStage | null => STAGES.find((st) => LAYOUT[st.id].edges?.includes(id))?.id ?? null;
 /** The least time a call stage stays on screen before the diagram moves to the next one. */
 export const STAGE_HOLD_MS = 4000;
+/** A stage still drawing its own arrows waits for them, but never longer than this. */
+export const STAGE_MAX_HOLD_MS = 9000;
+/** How long an arrow stays lit once its turn in the sequence comes. */
+export const LIT_MS = 3500;
 /** The stage the diagram shows, the furthest stage this call has reached, and when each changed. */
 export type StageTrack = { shown: VoiceStage; target: VoiceStage; since: number; callAt: number };
 export const initialStageTrack: StageTrack = { shown: "voice-connect", target: "voice-connect", since: 0, callAt: -1 };
@@ -259,7 +263,7 @@ const rank = (s: VoiceStage) => STAGES.findIndex((x) => x.id === s);
 
 /**
  * Moves the call's stage on deliberately: forward only within one call, one stage at a time, each held at least
- * STAGE_HOLD_MS. Stage 1 arrows used later in the call (status callbacks, the AI session ending) and a new turn
+ * STAGE_HOLD_MS and until its own arrows have finished glowing (at most STAGE_MAX_HOLD_MS). Stage 1 arrows used later in the call (status callbacks, the AI session ending) and a new turn
  * clearing the lit arrows never pull it back; only a new call (a newer e-call) starts over at stage 1. Before any
  * call the voice view stays on stage 1. Returns `s` itself when nothing changed.
  */
@@ -274,7 +278,14 @@ export function stepStage(s: StageTrack, litAt: Partial<Record<FlowEdgeId, numbe
     if (st && at >= t.callAt && rank(st) > rank(target)) target = st;
   }
   if (target !== t.target) t = { ...t, target };
-  if (rank(t.target) > rank(t.shown) && now - t.since >= STAGE_HOLD_MS) t = { ...t, shown: STAGES[rank(t.shown) + 1].id, since: now };
+  if (rank(t.target) > rank(t.shown)) {
+    const held = now - t.since;
+    // An arrow of the stage on screen that is still glowing: let it finish before the picture changes.
+    const drawing = (Object.entries(litAt) as [FlowEdgeId, number][]).some(
+      ([id, at]) => stageOf(id) === t.shown && at >= t.callAt && Math.max(at, t.since) + LIT_MS > now,
+    );
+    if (held >= STAGE_HOLD_MS && (!drawing || held >= STAGE_MAX_HOLD_MS)) t = { ...t, shown: STAGES[rank(t.shown) + 1].id, since: now };
+  }
   return t;
 }
 
