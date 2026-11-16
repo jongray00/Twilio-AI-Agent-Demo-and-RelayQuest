@@ -2,15 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { labelIn, edgePath, type FlowEdge, edgesIn, initialStageTrack, nodesIn, nodesOf, onlyMode, STAGES, stepStage, zonesIn, type StageTrack, type FlowEdgeId, type FlowMode, type FlowView, type VoiceStage } from "./flow";
+import { labelIn, edgePath, type FlowEdge, edgesIn, initialStageTrack, nodesIn, nodesOf, onlyMode, STAGES, stageOf, stepStage, zonesIn, type StageTrack, type FlowEdgeId, type FlowMode, type FlowView, type VoiceStage } from "./flow";
 import { turnSummary, type LatencyState } from "./latency";
 
 /** How long an arrow stays lit once its turn in the sequence comes. */
-export const LIT_MS = 2800;
+export const LIT_MS = 3500;
 /** Arrows from one batch of events light one after another, this far apart, so the path reads as a sequence. */
-const STEP_MS = 900;
-/** A long backlog plays faster so the picture never falls far behind the conversation. */
-const FAST_STEP_MS = 450;
+const STEP_MS = 1100;
 
 /**
  * Plays arrows in the order their events arrived: each new or re-used arrow joins a queue and lights when its turn
@@ -44,7 +42,7 @@ function useSequenced(litAt: Partial<Record<FlowEdgeId, number>>): Partial<Recor
         return;
       }
       setShown((prev) => ({ ...prev, [id]: Date.now() }));
-      timer.current = window.setTimeout(tick, reduce ? 0 : queue.current.length > 3 ? FAST_STEP_MS : STEP_MS);
+      timer.current = window.setTimeout(tick, reduce ? 0 : STEP_MS);
     };
     if (timer.current === undefined && queue.current.length) timer.current = window.setTimeout(tick, 0);
   }, [litAt]);
@@ -161,7 +159,14 @@ export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, arch
   const vb = useAnimatedViewBox(target);
   const edges = edgesIn(drawn);
   const nodes = nodesIn(drawn);
-  const lit = (id: FlowEdgeId) => litAt[id] !== undefined && now - (litAt[id] ?? 0) < LIT_MS;
+  // An arrow used while its call stage was still off screen (each stage holds STAGE_HOLD_MS) draws when its stage
+  // appears, so a new stage never shows up with its arrows already faded.
+  const litFrom = (id: FlowEdgeId) => {
+    const t = litAt[id];
+    if (t === undefined) return undefined;
+    return view !== "chat" && stage === track.shown && stageOf(id) === stage ? Math.max(t, track.since) : t;
+  };
+  const lit = (id: FlowEdgeId) => { const t = litFrom(id); return t !== undefined && now - t < LIT_MS; };
   const used = (id: FlowEdgeId) => litAt[id] !== undefined;
   const litNodes = new Set(nodesOf(edges.filter((e) => lit(e.id)).map((e) => e.id), drawn));
   const usedNodes = new Set(nodesOf(edges.filter((e) => used(e.id)).map((e) => e.id), drawn));
@@ -259,7 +264,7 @@ export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, arch
               const m = on ? "fl-a-lit" : was ? "fl-a-used" : "fl-a";
               return (
                 <g key={e.id} data-edge={e.id} className={`fl-edge ${on ? "is-lit" : was ? "is-used" : ""} ${onlyMode(e) ? "fl-path" : ""}`}>
-                  {on ? <polyline key={`g-${litAt[e.id]}`} points={pts(p)} className="fl-glow" /> : null}
+                  {on ? <polyline key={`g-${litFrom(e.id)}`} points={pts(p)} className="fl-glow" /> : null}
                   <polyline
                     points={pts(p)}
                     className="fl-line"
@@ -268,7 +273,7 @@ export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, arch
                     markerStart={e.both ? `url(#${m})` : undefined}
                   />
                   {/* A bright stroke that draws itself along the arrow, in the direction the message travels. */}
-                  {on ? <polyline key={`p-${litAt[e.id]}`} points={pts(p)} className="fl-pulse" pathLength={100} /> : null}
+                  {on ? <polyline key={`p-${litFrom(e.id)}`} points={pts(p)} className="fl-pulse" pathLength={100} /> : null}
                 </g>
               );
             })}
