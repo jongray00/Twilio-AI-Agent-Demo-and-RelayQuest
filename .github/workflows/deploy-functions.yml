@@ -1,0 +1,54 @@
+# EXAMPLE ONLY. This repository has no git remote, so this workflow will not run. It shows the CI/CD
+# shape for the Serverless project in twilio/functions: deploy to stage on every push to main, then
+# promote the same build to production after a person approves.
+#
+# Needed once on GitHub:
+#   - Repository secrets: TWILIO_ACCOUNT_SID, TWILIO_API_KEY, TWILIO_API_SECRET (an API key, never the Auth Token).
+#   - An environment named "production" with required reviewers; that is the manual approval gate.
+#   - A committed twilio/functions/package-lock.json (run `npm install` once in that folder) so `npm ci` works.
+#   - CRM_API_URL, CRM_API_KEY and FRONT_DESK_CLIENT for stage, written to twilio/functions/.env.stage in the
+#     deploy job from secrets, or set on the Twilio environment with scripts/sync_all.py.
+name: deploy-functions
+
+on:
+  push:
+    branches: [main]
+    paths: ["twilio/functions/**"]
+
+defaults:
+  run:
+    working-directory: twilio/functions
+
+env:
+  TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+  TWILIO_API_KEY: ${{ secrets.TWILIO_API_KEY }}
+  TWILIO_API_SECRET: ${{ secrets.TWILIO_API_SECRET }}
+
+jobs:
+  deploy-stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: twilio/functions/package-lock.json
+      - run: npm ci
+      - run: node --check functions/lookup-account.protected.js && node --check functions/fallback.protected.js
+      - run: npx twilio-run deploy --environment=stage
+
+  promote-production:
+    needs: deploy-stage
+    runs-on: ubuntu-latest
+    environment: production # required reviewers on this environment hold the job until someone approves
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: twilio/functions/package-lock.json
+      - run: npm ci
+      # Moves the build that is live on stage to production. It does not rebuild, so production runs exactly what was tested.
+      - run: npx twilio-run promote --environment=production --source-environment=stage

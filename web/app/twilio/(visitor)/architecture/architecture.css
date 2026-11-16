@@ -1,0 +1,237 @@
+/* Master architecture page (/twilio/architecture). Global CSS on purpose; cl-arch- prefixed. Tokens from .cl-root in ../theme.css. */
+.cl-main:has(.cl-arch), .cl-root:has(.cl-arch) .cl-header-inner { max-width: 90rem; }
+.cl-arch { padding: 0 0 2.5rem; }
+.cl-arch-hero { padding: 2rem 0 1rem; max-width: 46rem; }
+.cl-arch-hero .cl-h1 { font-size: 1.75rem; }
+.cl-arch-hero .cl-sub { font-size: 1rem; }
+.cl-arch-btn {
+  font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.75rem; padding: 0.5rem 1.125rem; border-radius: 0.625rem;
+  border: 1px solid var(--cl-ring); background: var(--cl-surface); color: var(--cl-accent); text-decoration: none;
+}
+.cl-arch-btn:hover { background: var(--cl-accent-soft); }
+.cl-arch-btn:focus-visible { outline: 3px solid var(--cl-accent); outline-offset: 3px; }
+.cl-arch-btn-primary { background: var(--cl-accent); border-color: var(--cl-accent); color: #fff; }
+.cl-arch-btn-primary:hover { background: #0c5f58; }
+
+.cl-arch-sid { font-size: 0.875rem; background: var(--cl-bg); border: 1px solid var(--cl-border); border-radius: 0.375rem; padding: 0.0625rem 0.375rem; word-break: break-all; }
+
+@media (min-width: 720px) {
+  .cl-arch-hero .cl-h1 { font-size: 2.25rem; }
+}
+
+/* The whiteboard panel: marker sketch on a warm board, inside the clinical page. */
+.cl-sk {
+  margin-top: 0.5rem; background: #f8f6f0; border: 1px solid #e3ddd0; border-radius: 1rem;
+  box-shadow: inset 0 0 80px rgba(60, 50, 30, 0.06); padding: 1rem; color: #1f3b57; min-width: 0;
+}
+.cl-sk-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.cl-sk-title { margin: 0; font-family: var(--font-caveat), 'Comic Sans MS', cursive; font-size: 2.5rem; line-height: 1; font-weight: 700; color: #1f3b57; }
+.cl-sk-underline { display: block; max-width: 100%; }
+.cl-sk-toggles { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+.cl-sk-toggle { display: flex; gap: 0.5rem; }
+.cl-sk-pill {
+  font-family: var(--font-caveat), 'Comic Sans MS', cursive; font-weight: 700; font-size: 1.75rem; line-height: 1;
+  padding: 0.375rem 1.125rem 0.5rem; min-height: 2.75rem; border-radius: 999px; border: 2px solid #1f3b57;
+  background: transparent; color: #1f3b57; cursor: pointer;
+}
+.cl-sk-pill[aria-pressed="true"] { background: #1f3b57; color: #f8f6f0; }
+.cl-sk-pill:focus-visible, .cl-sk-scroll:focus-visible { outline: 3px solid #c43a2f; outline-offset: 3px; }
+.cl-sk-goal { margin: 0.75rem 0 0.5rem; font-family: var(--font-caveat), 'Comic Sans MS', cursive; font-weight: 700; font-size: 1.75rem; line-height: 1.15; color: #c43a2f; }
+.cl-sk-scroll { overflow-x: auto; overflow-y: hidden; border-radius: 0.5rem; cursor: pointer; -webkit-overflow-scrolling: touch; }
+.cl-sk-svg { display: block; width: 100%; height: auto; }
+.cl-sk-node { cursor: pointer; outline: none; }
+.cl-sk-node:focus-visible .cl-sk-ring { stroke: #c43a2f; stroke-width: 3; }
+.cl-sk-scrollhint { display: none; margin: 0.375rem 0 0; font-size: 0.875rem; color: #4f6272; }
+.cl-sk-legend {
+  list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
+  font-family: var(--font-caveat), 'Comic Sans MS', cursive; font-size: 1.25rem; font-weight: 700; color: #4f6272;
+}
+.cl-sk-legend li { display: flex; align-items: center; gap: 0.375rem; white-space: nowrap; }
+.cl-sk-controls { margin-top: 0.875rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.cl-sk-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cl-sk-buttons .cl-arch-btn:disabled { opacity: 0.45; cursor: default; }
+.cl-sk-step { min-width: 0; }
+.cl-sk-step-head { margin: 0; font-size: 1rem; font-weight: 700; color: #1f3b57; }
+.cl-sk-step-text { margin: 0.25rem 0 0; font-size: 1rem; line-height: 1.5; color: #12303f; max-width: 60rem; }
+@keyframes wb-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wb-fade { from { opacity: 0; } to { opacity: 1; } }
+.cl-sk .wb-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: wb-draw .9s ease-out both; }
+.cl-sk .wb-fade { animation: wb-fade .5s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .cl-sk .wb-draw, .cl-sk .wb-fade { animation: none; } }
+@media (max-width: 1279px) { .cl-sk-scrollhint { display: block; } }
+
+@media (min-width: 720px) {
+  .cl-sk { padding: 1.25rem 1.5rem 1.5rem; }
+  .cl-sk-title { font-size: 3rem; }
+}
+
+/* Hero: an invitation, with a nod to the arcade game at the foot of the page. */
+.cl-arch-kicker {
+  display: inline-block; margin: 0 0 0.875rem; padding: 0.375rem 0.625rem; border-radius: 0.25rem;
+  font: 400 0.6875rem/1.4 var(--cl-arcade), ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.04em;
+  color: #ffcc33; background: #17111f; box-shadow: 3px 3px 0 #ff8a1f;
+}
+.cl-arch-rq { color: var(--cl-ink); }
+
+/* Lens pills read a little smaller than the path pills, so the two groups stay distinct. */
+.cl-sk-pill-lens { font-size: 1.375rem; border-style: dashed; }
+.cl-sk-pill-lens[aria-pressed="true"] { border-style: solid; background: #c43a2f; border-color: #c43a2f; }
+.cl-sk-hint { margin: 0; font-size: 0.9375rem; color: #4f6272; }
+
+/* The board's inner canvas: the anchor for a box's popover, scrolled with the sketch. */
+.cl-sk-canvas { position: relative; }
+.cl-pop {
+  position: absolute; z-index: 5; width: min(17rem, 86vw); display: flex; flex-direction: column; cursor: auto;
+  background: #fffdf7; color: #12303f; border: 2px solid #1f3b57; border-radius: 0.75rem; box-shadow: 5px 6px 0 rgba(31, 59, 87, 0.18);
+}
+.cl-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.5rem 0.25rem 0.875rem; }
+.cl-pop-title { margin: 0; font-family: var(--font-caveat), 'Comic Sans MS', cursive; font-size: 1.625rem; line-height: 1.1; font-weight: 700; color: #1f3b57; }
+.cl-pop-close {
+  flex: none; width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid #d8d2c4; background: #fff; color: #1f3b57;
+  font-size: 1.375rem; line-height: 1; cursor: pointer;
+}
+.cl-pop-close:focus-visible { outline: 3px solid #c43a2f; outline-offset: 2px; }
+.cl-pop-body { overflow-y: auto; padding: 0 0.875rem 0.875rem; }
+.cl-pop-note { margin: 0; padding: 0 0.875rem 0.75rem; font-size: 0.9375rem; line-height: 1.5; }
+.cl-pop-card + .cl-pop-card { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px dashed #d8d2c4; }
+.cl-pop-sub { margin: 0.25rem 0 0; font-size: 0.9375rem; font-weight: 700; color: #1f3b57; }
+.cl-pop-dl { margin: 0; }
+.cl-pop-dl dt { margin-top: 0.5rem; font-size: 0.8125rem; font-weight: 700; color: var(--cl-accent); }
+.cl-pop-dl dd { margin: 0.125rem 0 0; font-size: 0.9375rem; line-height: 1.5; }
+
+/* Under the board: the step and its interface on the left, the code on the right. */
+.cl-sk-explain { margin-top: 1rem; display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
+.cl-sk-step-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.625rem; }
+.cl-sk-fn {
+  font: 600 0.875rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: #8a3a10;
+  background: #fbeee6; border: 1px solid #efcfc2; border-radius: 0.375rem; padding: 0.0625rem 0.4375rem;
+}
+.cl-sk-iface { margin: 0.75rem 0 0; display: grid; gap: 0.375rem; border-left: 3px solid #c43a2f; padding: 0.125rem 0 0.125rem 0.875rem; }
+.cl-sk-iface-row { display: grid; grid-template-columns: 1fr; gap: 0 0.875rem; }
+.cl-sk-iface dt { font-size: 0.8125rem; font-weight: 700; color: #8a3a10; }
+.cl-sk-iface dd { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: #12303f; overflow-wrap: anywhere; }
+.cl-sk-link {
+  margin-top: 0.5rem; padding: 0.25rem 0; min-height: 2.75rem; font: inherit; font-size: 0.9375rem; font-weight: 600; color: #c43a2f;
+  background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.cl-sk-link:focus-visible { outline: 3px solid #c43a2f; outline-offset: 2px; }
+
+.cl-codeb { min-width: 0; background: #fff; border: 1px solid #e3ddd0; border-radius: 0.75rem; overflow: hidden; }
+.cl-codeb.is-next { opacity: 0.7; }
+.cl-codeb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; padding: 0.5rem 0.875rem; border-bottom: 1px solid #edf1f4; background: #fbfcfd; }
+.cl-codeb-title { margin: 0; font-size: 0.9375rem; font-weight: 700; color: #12303f; }
+.cl-codeb-name { font-size: 0.875rem; color: #5b7a8a; }
+.cl-codeb-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.cl-codeb-tab {
+  font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; padding: 0.25rem 0.625rem; min-height: 2rem;
+  border-radius: 999px; border: 1px solid #cdd9df; background: #fff; color: #5b7a8a;
+}
+.cl-codeb-tab[aria-selected="true"] { background: #2c4756; border-color: #2c4756; color: #fff; }
+.cl-codeb-tab:focus-visible, .cl-codeb-pre:focus-visible { outline: 3px solid var(--cl-ring); outline-offset: -3px; }
+.cl-codeb-pre {
+  margin: 0; padding: 0.625rem 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px; line-height: 1.6; color: #2c4756;
+}
+.cl-codeb-ln { padding: 0 1rem 0 0.875rem; border-left: 3px solid transparent; white-space: pre; min-width: max-content; }
+.cl-codeb-ln.is-tw { background: #e6f4f1; border-left-color: #0f766e; font-weight: 600; }
+.cl-codeb-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; margin: 0; padding: 0.4375rem 0.875rem; font-size: 0.8125rem; color: #5b7a8a; border-top: 1px solid #edf1f4; background: #fbfcfd; }
+.cl-codeb-key { display: inline-flex; align-items: center; gap: 0.375rem; }
+.cl-codeb-swatch { width: 18px; height: 12px; border-radius: 2px; background: #e6f4f1; border-left: 3px solid #0f766e; }
+.cl-codeb .tk-kw { color: #8a3a99; }
+.cl-codeb .tk-str { color: #1f7a3a; }
+.cl-codeb .tk-com { color: #6b7d86; font-style: italic; font-weight: 400; }
+.cl-codeb .tk-num { color: #b35900; }
+.cl-codeb .tk-fn { color: #0b5cad; }
+.cl-codeb .tk-dec { color: #8a5a00; }
+
+@media (min-width: 1000px) {
+  .cl-sk-explain { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem; }
+  .cl-sk-iface-row { grid-template-columns: 6.5rem 1fr; }
+}
+
+/* RelayQuest: one arcade cabinet marquee as the page's call to action, in the game's own palette. No blinking. */
+.cl-arcade {
+  --rq-bg: #0c0913; --rq-panel: #17111f; --rq-yel: #ffcc33; --rq-org: #ff8a1f; --rq-ink: #f4ecff; --rq-muted: #d3c6ec;
+  margin: 2rem auto 0; max-width: 60rem; background: var(--rq-bg); color: var(--rq-ink);
+  border: 4px solid #000; border-radius: 6px;
+  box-shadow: 0 0 0 4px var(--rq-yel), 0 0 0 8px #000, 10px 12px 0 8px rgba(255, 138, 31, 0.35);
+}
+.cl-arcade-marq {
+  display: flex; justify-content: space-between; gap: 1rem; padding: 0.625rem 1rem;
+  background: linear-gradient(180deg, var(--rq-yel), var(--rq-org)); border-bottom: 4px solid #000;
+  font: 400 0.625rem/1.2 var(--cl-arcade), ui-monospace, monospace; color: #3a1600; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.cl-arcade-body {
+  display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 1.25rem; padding: 1.75rem 1.25rem 2rem;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 50%, transparent 50%); background-size: 100% 4px;
+}
+.cl-arcade-sprites { display: flex; align-items: flex-end; gap: 0.75rem; }
+.cl-arcade-sprite {
+  display: block; width: 64px; height: 64px; background-image: url(/game/characters.png); background-repeat: no-repeat;
+  image-rendering: pixelated; filter: drop-shadow(4px 4px 0 #000);
+}
+.cl-arcade-title {
+  margin: 0; font: 400 1.75rem/1.2 var(--cl-arcade), ui-monospace, monospace; color: var(--rq-yel);
+  text-transform: uppercase; letter-spacing: 0.06em; text-shadow: 3px 3px 0 var(--rq-org), 6px 6px 0 #000;
+}
+.cl-arcade-text { margin: 0.875rem auto 0; max-width: 34rem; font-size: 1rem; line-height: 1.6; color: var(--rq-muted); }
+.cl-arcade-btn {
+  display: inline-flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 1rem 1.5rem;
+  font: 400 1rem/1.2 var(--cl-arcade), ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none;
+  color: #1a0d00; background: var(--rq-yel); border: 4px solid #000; border-radius: 0;
+  box-shadow: inset -4px -4px 0 var(--rq-org), 6px 6px 0 #000; transition: transform 80ms, box-shadow 80ms;
+}
+.cl-arcade-btn:hover { background: #ffd95c; }
+.cl-arcade-btn:active { transform: translate(4px, 4px); box-shadow: inset -4px -4px 0 var(--rq-org), 2px 2px 0 #000; }
+.cl-arcade-btn:focus-visible { outline: 4px solid #5ef2ff; outline-offset: 4px; }
+.cl-arcade-tri { font-size: 0.875rem; }
+@media (max-width: 899px) {
+  .cl-arcade { box-shadow: 0 0 0 4px var(--rq-yel), 0 0 0 8px #000; margin-left: 8px; margin-right: 8px; }
+  .cl-arcade-btn { font-size: 0.8125rem; padding: 1rem 1.125rem; gap: 0.5rem; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .cl-arcade-btn { transition: none; } }
+@media (min-width: 900px) {
+  .cl-arcade-body { grid-template-columns: auto 1fr auto; justify-items: start; text-align: left; align-items: center; gap: 2rem; padding: 2rem 2.25rem; }
+  .cl-arcade-text { margin-left: 0; }
+  .cl-arcade-title { font-size: 2rem; }
+}
+
+/* Floating RelayQuest invite: bottom-right, no looping motion. One gentle slide-in, none under reduced motion. */
+.cl-rqi {
+  --rq-yel: #ffcc33; --rq-org: #ff8a1f;
+  position: fixed; z-index: 20; right: 1.25rem; bottom: 1.25rem; width: 17.5rem; background: #0c0913; color: #f4ecff;
+  border: 3px solid var(--rq-yel); box-shadow: 0 0 0 3px #000, 5px 5px 0 3px rgba(255, 138, 31, 0.5);
+  animation: cl-rqi-in 420ms ease-out both;
+}
+@keyframes cl-rqi-in { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+.cl-rqi-link { display: flex; align-items: center; gap: 0.625rem; padding: 0.625rem 2rem 0.625rem 0.625rem; color: inherit; text-decoration: none; }
+.cl-rqi-link:hover { background: #17111f; }
+.cl-rqi-link:focus-visible, .cl-rqi-x:focus-visible { outline: 3px solid #5ef2ff; outline-offset: 2px; }
+.cl-rqi .cl-arcade-sprite { flex: none; }
+.cl-rqi-copy { display: grid; gap: 0.375rem; min-width: 0; }
+.cl-rqi-title {
+  font: 400 0.75rem/1.2 var(--cl-arcade), ui-monospace, monospace; color: var(--rq-yel); text-transform: uppercase;
+  letter-spacing: 0.04em; text-shadow: 2px 2px 0 var(--rq-org);
+}
+.cl-rqi-line { font-size: 0.8125rem; line-height: 1.35; color: #d3c6ec; }
+.cl-rqi-x {
+  position: absolute; top: 0.125rem; right: 0.125rem; width: 1.75rem; height: 1.75rem; display: grid; place-items: center;
+  background: transparent; border: 0; color: var(--rq-yel); font-size: 1.25rem; line-height: 1; cursor: pointer;
+}
+.cl-rqi-x:hover { color: #fff; }
+@media (max-width: 520px) {
+  .cl-rqi { right: 0.75rem; left: auto; bottom: 1rem; width: auto; max-width: calc(100vw - 1.5rem); }
+  .cl-rqi-line { display: none; }
+  .cl-rqi-link { padding: 0.375rem 2rem 0.375rem 0.5rem; }
+  .cl-rqi-title { font-size: 0.6875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cl-rqi { animation: none; } }
+
+/* The corner invite stays small and quiet: one row, a soft shadow, no description line. */
+.cl-rqi { width: auto; border-width: 2px; box-shadow: 0 6px 18px -6px rgba(12, 9, 19, 0.45); opacity: 0.94; }
+.cl-rqi:hover, .cl-rqi:focus-within { opacity: 1; }
+.cl-rqi-link { padding: 0.375rem 2rem 0.375rem 0.5rem; gap: 0.5rem; }
+.cl-rqi-title { font-size: 0.6875rem; text-shadow: 1px 1px 0 var(--rq-org); }
+.cl-rqi-x { top: 50%; transform: translateY(-50%); font-size: 1.125rem; }

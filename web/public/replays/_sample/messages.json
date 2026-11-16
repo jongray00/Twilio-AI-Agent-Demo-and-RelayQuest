@@ -1,0 +1,32 @@
+[
+  {
+    "t_ms": 3000,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "body": "Lakeshore Family Health: reminder of your visit Thu Nov 19 at 9:00 AM at Lakeshore North. Reply C to confirm, R to reschedule, X to cancel. Reply STOP to opt out."
+  },
+  {
+    "t_ms": 7000,
+    "direction": "inbound",
+    "from_label": "Patient",
+    "body": "R"
+  },
+  {
+    "t_ms": 9000,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "body": "Pick a new time: 1) Thu 10:40 AM 2) Thu 2:40 PM 3) Fri 9:20 AM"
+  },
+  {
+    "t_ms": 13000,
+    "direction": "inbound",
+    "from_label": "Patient",
+    "body": "2"
+  },
+  {
+    "t_ms": 16000,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "body": "You're set for Thu Nov 19 at 2:40 PM at Lakeshore North. Reply X to cancel."
+  }
+]

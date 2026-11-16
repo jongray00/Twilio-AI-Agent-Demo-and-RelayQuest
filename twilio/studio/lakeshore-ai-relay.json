@@ -1,0 +1,176 @@
+{
+  "description": "Lakeshore AI agent via the Studio ConversationRelay widget (synthetic data)",
+  "states": [
+    {
+      "name": "Trigger",
+      "type": "trigger",
+      "properties": {
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "transitions": [
+        {
+          "event": "incomingMessage"
+        },
+        {
+          "event": "incomingCall",
+          "next": "ai_agent"
+        },
+        {
+          "event": "incomingConversationMessage"
+        },
+        {
+          "event": "incomingRequest"
+        },
+        {
+          "event": "incomingParent"
+        }
+      ]
+    },
+    {
+      "name": "ai_agent",
+      "type": "run-conversation-relay",
+      "transitions": [
+        {
+          "event": "success",
+          "next": "check_handoff"
+        },
+        {
+          "event": "failed",
+          "next": "say_agent_down"
+        }
+      ],
+      "properties": {
+        "url": "wss://everything-fairy-quoted-busy.trycloudflare.com/twilio/relay",
+        "language": "en-US",
+        "interruptible": "any",
+        "dtmfDetection": true,
+        "welcomeGreeting": "Thanks for calling Lakeshore Family Health. I'm Ava, an AI assistant, and this is a demo with synthetic patient data. How can I help?",
+        "welcomeGreetingInterruptible": "any",
+        "offset": {
+          "x": 400,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "check_handoff",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "event": "noMatch",
+          "next": "say_goodbye"
+        },
+        {
+          "event": "match",
+          "next": "say_connecting",
+          "conditions": [
+            {
+              "friendly_name": "handoff requested",
+              "arguments": [
+                "{{widgets.ai_agent.HandoffData}}"
+              ],
+              "type": "is_not_blank",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.ai_agent.HandoffData}}",
+        "offset": {
+          "x": 800,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "say_connecting",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete",
+          "next": "connect_staff"
+        }
+      ],
+      "properties": {
+        "say": "Connecting you with our care team now.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "connect_staff",
+      "type": "connect-call-to",
+      "transitions": [
+        {
+          "event": "callCompleted"
+        },
+        {
+          "event": "hangup"
+        }
+      ],
+      "properties": {
+        "noun": "client",
+        "to": "front_desk",
+        "caller_id": "{{contact.channel.address}}",
+        "timeout": 20,
+        "record": false,
+        "offset": {
+          "x": 0,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_agent_down",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete",
+          "next": "connect_staff"
+        }
+      ],
+      "properties": {
+        "say": "Sorry, our assistant is unavailable. Connecting you with our care team.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 400,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_goodbye",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "Thanks for calling Lakeshore Family Health. Goodbye.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 800,
+          "y": 300
+        }
+      }
+    }
+  ],
+  "initial_state": "Trigger",
+  "flags": {
+    "allow_concurrent_calls": true
+  }
+}

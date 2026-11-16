@@ -1,0 +1,152 @@
+[
+  {
+    "t_ms": 1100,
+    "end_ms": 10715,
+    "speaker": "agent",
+    "text": "Thanks for calling Lakeshore Family Health. I'm an AI assistant, and this call is recorded for quality and scheduling. How can I help you today?"
+  },
+  {
+    "t_ms": 12115,
+    "end_ms": 15031,
+    "speaker": "patient",
+    "text": "Hi, I need to move my appointment."
+  },
+  {
+    "t_ms": 15381,
+    "end_ms": 21150,
+    "speaker": "agent",
+    "text": "Happy to help with that. Can I get your full name and date of birth?"
+  },
+  {
+    "t_ms": 22250,
+    "end_ms": 24750,
+    "speaker": "patient",
+    "text": "Maria Lopez, April twelfth, nineteen eighty-eight."
+  },
+  {
+    "t_ms": 24950,
+    "end_ms": 27642,
+    "speaker": "agent",
+    "text": "One moment while I look that up."
+  },
+  {
+    "t_ms": 28904,
+    "end_ms": 37750,
+    "speaker": "agent",
+    "text": "I see Thursday, November 12 at 2:40 PM with Dr. Patel at Lakeshore North. Would you like to move it or cancel it?"
+  },
+  {
+    "t_ms": 38850,
+    "end_ms": 42183,
+    "speaker": "patient",
+    "text": "Move it please. Mornings are better for me."
+  },
+  {
+    "t_ms": 42383,
+    "end_ms": 44306,
+    "speaker": "agent",
+    "text": "Let me check the schedule."
+  },
+  {
+    "t_ms": 45112,
+    "end_ms": 56650,
+    "speaker": "agent",
+    "text": "I have Thursday, November 12 at 8:00 AM with Dr. Patel at Lakeshore North, or Thursday, November 12 at 8:40 AM with Dr. Patel at Lakeshore North. Which works better?"
+  },
+  {
+    "t_ms": 57750,
+    "end_ms": 59416,
+    "speaker": "patient",
+    "text": "The first one, please."
+  },
+  {
+    "t_ms": 59616,
+    "end_ms": 61154,
+    "speaker": "agent",
+    "text": "Moving that for you."
+  },
+  {
+    "t_ms": 61963,
+    "end_ms": 69270,
+    "speaker": "agent",
+    "text": "Done. You're now booked for Thursday, November 12 at 8:00 AM with Dr. Patel at Lakeshore North. Anything else?"
+  },
+  {
+    "t_ms": 70370,
+    "end_ms": 72036,
+    "speaker": "patient",
+    "text": "No, that's all. Thanks!"
+  },
+  {
+    "t_ms": 72386,
+    "end_ms": 75462,
+    "speaker": "agent",
+    "text": "Thanks for calling Lakeshore. Have a great day."
+  },
+  {
+    "t_ms": 79662,
+    "end_ms": 86585,
+    "speaker": "agent",
+    "text": "Hi, this is the Lakeshore Family Health assistant, and this call is recorded. Am I speaking with James?"
+  },
+  {
+    "t_ms": 87685,
+    "end_ms": 89351,
+    "speaker": "patient",
+    "text": "Yes, this is James."
+  },
+  {
+    "t_ms": 89701,
+    "end_ms": 94701,
+    "speaker": "agent",
+    "text": "Thanks. To confirm it's you, what's your full name and date of birth?"
+  },
+  {
+    "t_ms": 95801,
+    "end_ms": 98301,
+    "speaker": "patient",
+    "text": "James Carter, September thirtieth, nineteen seventy-nine."
+  },
+  {
+    "t_ms": 98501,
+    "end_ms": 99501,
+    "speaker": "agent",
+    "text": "One moment."
+  },
+  {
+    "t_ms": 100304,
+    "end_ms": 108380,
+    "speaker": "agent",
+    "text": "An earlier follow-up opened up: Thursday, November 12 at 2:40 PM with Dr. Patel at Lakeshore North. Would you like it?"
+  },
+  {
+    "t_ms": 109480,
+    "end_ms": 111563,
+    "speaker": "patient",
+    "text": "Yes, I'll take that one."
+  },
+  {
+    "t_ms": 111763,
+    "end_ms": 114070,
+    "speaker": "agent",
+    "text": "Let me grab that for you."
+  },
+  {
+    "t_ms": 114878,
+    "end_ms": 122570,
+    "speaker": "agent",
+    "text": "You're booked for Thursday, November 12 at 2:40 PM with Dr. Patel at Lakeshore North. I've released your later visit."
+  },
+  {
+    "t_ms": 123670,
+    "end_ms": 124920,
+    "speaker": "patient",
+    "text": "Perfect, thank you."
+  },
+  {
+    "t_ms": 125270,
+    "end_ms": 126423,
+    "speaker": "agent",
+    "text": "Thanks, James. Goodbye."
+  }
+]

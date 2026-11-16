@@ -1,0 +1,1153 @@
+[
+  {
+    "t_ms": 0,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "list_appointments",
+    "payload": {
+      "request": {
+        "patient_id": 1
+      }
+    }
+  },
+  {
+    "t_ms": 4,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "list_appointments on Appointment",
+    "payload": {
+      "audit_id": 1,
+      "action": "list_appointments",
+      "resource": "Appointment",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 4,
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "list_appointments",
+    "payload": {
+      "status": 200,
+      "latency_ms": 2.0,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "count": 1,
+        "appointments": [
+          {
+            "appointment_id": 1,
+            "status": "booked",
+            "visit_type": "follow_up",
+            "slot_id": 561,
+            "start": "2026-11-13T14:40:00-06:00",
+            "display": "Friday, November 13 at 2:40 PM with Dr. X at Lakeshore North"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "t_ms": 5,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 1,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 7,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 1,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 7,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 2,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 8,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.6,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 10,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000001",
+      "patient_id": 1,
+      "kind": "reminder:48h",
+      "status": "queued"
+    }
+  },
+  {
+    "t_ms": 16,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000001",
+      "status": "sent",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 1226,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS delivered",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000001",
+      "status": "delivered",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 12520,
+    "type": "sms.received",
+    "component": "messaging",
+    "label": "SMS received",
+    "payload": {
+      "message_sid": "SMin000000000000000000000000000001",
+      "patient_id": 1,
+      "chars": 70
+    }
+  },
+  {
+    "t_ms": 12522,
+    "type": "intent.classified",
+    "component": "agent-llm",
+    "label": "Intent read",
+    "payload": {
+      "intent": "free_text"
+    }
+  },
+  {
+    "t_ms": 15663,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "list_appointments",
+    "payload": {
+      "request": {
+        "patient_id": 1
+      }
+    }
+  },
+  {
+    "t_ms": 15667,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "list_appointments on Appointment",
+    "payload": {
+      "audit_id": 3,
+      "action": "list_appointments",
+      "resource": "Appointment",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 15667,
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "list_appointments",
+    "payload": {
+      "status": 200,
+      "latency_ms": 2.0,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "count": 1,
+        "appointments": [
+          {
+            "appointment_id": 1,
+            "status": "booked",
+            "visit_type": "follow_up",
+            "slot_id": 561,
+            "start": "2026-11-13T14:40:00-06:00",
+            "display": "Friday, November 13 at 2:40 PM with Dr. X at Lakeshore North"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "t_ms": 15668,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "check_insurance",
+    "payload": {
+      "request": {
+        "patient_id": 1,
+        "visit_type": null
+      }
+    }
+  },
+  {
+    "t_ms": 15669,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "check_insurance on Coverage",
+    "payload": {
+      "audit_id": 4,
+      "action": "check_insurance",
+      "resource": "Coverage",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 15670,
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "check_insurance",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.3,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "plan_name": "Midwest Health Choice HMO",
+        "status": "active",
+        "copay_usd": 25,
+        "message": "Your Midwest Health Choice HMO plan is active, with a $25 copay."
+      }
+    }
+  },
+  {
+    "t_ms": 15670,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "get_patient_preferences",
+    "payload": {
+      "request": {
+        "patient_id": 1
+      }
+    }
+  },
+  {
+    "t_ms": 15674,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "get_patient_preferences on Patient",
+    "payload": {
+      "audit_id": 5,
+      "action": "get_patient_preferences",
+      "resource": "Patient",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 15674,
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "get_patient_preferences",
+    "payload": {
+      "status": 200,
+      "latency_ms": 2.3,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "preferred_provider": "Dr. X",
+        "preferred_clinic": "Lakeshore North",
+        "preferred_part_of_day": "morning",
+        "preferred_contact_channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 16982,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "get_visit_type_rules",
+    "payload": {
+      "request": {
+        "visit_type": "follow_up"
+      }
+    }
+  },
+  {
+    "t_ms": 16983,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "get_visit_type_rules on VisitType",
+    "payload": {
+      "audit_id": 6,
+      "action": "get_visit_type_rules",
+      "resource": "VisitType",
+      "resource_id": "follow_up"
+    }
+  },
+  {
+    "t_ms": 16983,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "get_visit_type_rules",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.0,
+      "result": {
+        "ok": true,
+        "visit_type": "follow_up",
+        "specialty": "family medicine",
+        "duration_minutes": 20,
+        "eligible_providers": [
+          "Dr. X",
+          "Dr. Reyes",
+          "Dr. Kim",
+          "Dr. Okafor"
+        ],
+        "prep_notes": "Bring any home readings or notes since your last visit."
+      }
+    }
+  },
+  {
+    "t_ms": 16984,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "get_clinic_info",
+    "payload": {
+      "request": {
+        "clinic": "Lakeshore North"
+      }
+    }
+  },
+  {
+    "t_ms": 16985,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "get_clinic_info on Clinic",
+    "payload": {
+      "audit_id": 7,
+      "action": "get_clinic_info",
+      "resource": "Clinic",
+      "resource_id": "Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 16986,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "get_clinic_info",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.0,
+      "result": {
+        "ok": true,
+        "clinic": "Lakeshore North",
+        "hours": "Monday to Friday, 8 AM to 5 PM",
+        "address": "4100 N Harbor Point Dr, Chicago, IL 60613",
+        "parking": "Free lot behind the building, with accessible spaces by the main door."
+      }
+    }
+  },
+  {
+    "t_ms": 16987,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "find_slots",
+    "payload": {
+      "request": {
+        "visit_type": "follow_up",
+        "clinic": "Lakeshore North",
+        "provider": "X",
+        "after": "2026-11-16T00:00:00-06:00",
+        "before": "2026-11-18T23:59:00-06:00",
+        "part_of_day": "morning"
+      }
+    }
+  },
+  {
+    "t_ms": 16995,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "find_slots on Schedule",
+    "payload": {
+      "audit_id": 8,
+      "action": "find_slots",
+      "resource": "Schedule",
+      "resource_id": null
+    }
+  },
+  {
+    "t_ms": 16995,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "find_slots",
+    "payload": {
+      "status": 200,
+      "latency_ms": 6.9,
+      "result": {
+        "ok": true,
+        "visit_type": "follow_up",
+        "count": 3,
+        "slots": [
+          {
+            "slot_id": 812,
+            "start": "2026-11-16T08:20:00-06:00",
+            "provider": "Dr. X",
+            "clinic": "Lakeshore North",
+            "display": "Monday, November 16 at 8:20 AM with Dr. X at Lakeshore North"
+          },
+          {
+            "slot_id": 813,
+            "start": "2026-11-16T08:40:00-06:00",
+            "provider": "Dr. X",
+            "clinic": "Lakeshore North",
+            "display": "Monday, November 16 at 8:40 AM with Dr. X at Lakeshore North"
+          },
+          {
+            "slot_id": 814,
+            "start": "2026-11-16T09:00:00-06:00",
+            "provider": "Dr. X",
+            "clinic": "Lakeshore North",
+            "display": "Monday, November 16 at 9:00 AM with Dr. X at Lakeshore North"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "t_ms": 17881,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 1,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 17883,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 1,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 17883,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 9,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 17884,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.9,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 17885,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS reply",
+    "payload": {
+      "patient_id": 1,
+      "kind": "reply",
+      "via": "twiml"
+    }
+  },
+  {
+    "t_ms": 31468,
+    "type": "sms.received",
+    "component": "messaging",
+    "label": "SMS received",
+    "payload": {
+      "message_sid": "SMin000000000000000000000000000002",
+      "patient_id": 1,
+      "chars": 28
+    }
+  },
+  {
+    "t_ms": 31470,
+    "type": "intent.classified",
+    "component": "agent-llm",
+    "label": "Intent read",
+    "payload": {
+      "intent": "free_text"
+    }
+  },
+  {
+    "t_ms": 32426,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "hold_slot",
+    "payload": {
+      "request": {
+        "slot_id": 813,
+        "conversation_id": "sms-1-0b5bae4c"
+      }
+    }
+  },
+  {
+    "t_ms": 32430,
+    "type": "slot.held",
+    "component": "scheduling-api",
+    "label": "Slot held",
+    "payload": {
+      "slot_id": 813,
+      "expires_at": "2026-11-11T13:42:34-06:00",
+      "display": "Monday, November 16 at 8:40 AM with Dr. X at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 32431,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "hold_slot on Slot",
+    "payload": {
+      "audit_id": 10,
+      "action": "hold_slot",
+      "resource": "Slot",
+      "resource_id": "813"
+    }
+  },
+  {
+    "t_ms": 32431,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "hold_slot",
+    "payload": {
+      "status": 200,
+      "latency_ms": 3.4,
+      "result": {
+        "ok": true,
+        "held": true,
+        "slot_id": 813,
+        "expires_at": "2026-11-11T13:42:34-06:00",
+        "hold_seconds": 120,
+        "display": "Monday, November 16 at 8:40 AM with Dr. X at Lakeshore North"
+      }
+    }
+  },
+  {
+    "t_ms": 33248,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 1,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 33249,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 1,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 33250,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 11,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 33250,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.0,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 33251,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS reply",
+    "payload": {
+      "patient_id": 1,
+      "kind": "reply",
+      "via": "twiml"
+    }
+  },
+  {
+    "t_ms": 47406,
+    "type": "sms.received",
+    "component": "messaging",
+    "label": "SMS received",
+    "payload": {
+      "message_sid": "SMin000000000000000000000000000003",
+      "patient_id": 1,
+      "chars": 21
+    }
+  },
+  {
+    "t_ms": 47408,
+    "type": "intent.classified",
+    "component": "agent-llm",
+    "label": "Intent read",
+    "payload": {
+      "intent": "free_text"
+    }
+  },
+  {
+    "t_ms": 48358,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "reschedule",
+    "payload": {
+      "request": {
+        "appointment_id": 1,
+        "new_slot_id": 813,
+        "conversation_id": "sms-1-0b5bae4c"
+      }
+    }
+  },
+  {
+    "t_ms": 48363,
+    "type": "appointment.rescheduled",
+    "component": "ehr",
+    "label": "Appointment rescheduled",
+    "payload": {
+      "previous_appointment_id": 1,
+      "appointment_id": 603,
+      "patient_id": 1,
+      "old_slot_id": 561,
+      "slot_id": 813,
+      "old_display": "Friday, November 13 at 2:40 PM with Dr. X at Lakeshore North",
+      "display": "Monday, November 16 at 8:40 AM with Dr. X at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 48366,
+    "type": "waitlist.offered",
+    "component": "waitlist",
+    "label": "Waitlist match",
+    "payload": {
+      "waitlist_entry_id": 1,
+      "patient_id": 2,
+      "slot_id": 561,
+      "visit_type": "follow_up",
+      "display": "Friday, November 13 at 2:40 PM with Dr. X at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 48367,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "reschedule on Appointment",
+    "payload": {
+      "audit_id": 12,
+      "action": "reschedule",
+      "resource": "Appointment",
+      "resource_id": "603"
+    }
+  },
+  {
+    "t_ms": 48367,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "reschedule",
+    "payload": {
+      "status": 200,
+      "latency_ms": 7.6,
+      "result": {
+        "ok": true,
+        "rescheduled": true,
+        "appointment_id": 603,
+        "previous_appointment_id": 1,
+        "display": "Monday, November 16 at 8:40 AM with Dr. X at Lakeshore North",
+        "message": "Done. You're now booked for Monday, November 16 at 8:40 AM with Dr. X at Lakeshore North.",
+        "waitlist_offers": 1
+      }
+    }
+  },
+  {
+    "t_ms": 48374,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 2,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 48375,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 2,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 48376,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 13,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "2"
+    }
+  },
+  {
+    "t_ms": 48376,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.9,
+      "result": {
+        "ok": true,
+        "patient_id": 2,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 48377,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000002",
+      "patient_id": 2,
+      "kind": "waitlist_offer:561:51",
+      "status": "queued"
+    }
+  },
+  {
+    "t_ms": 49660,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "send_confirmation",
+    "payload": {
+      "request": {
+        "appointment_id": 603,
+        "conversation_id": "sms-1-0b5bae4c",
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 49662,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 1,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 49663,
+    "type": "confirmation.sent",
+    "component": "notifications",
+    "label": "Confirmation recorded (sms)",
+    "payload": {
+      "appointment_id": 603,
+      "channel": "sms",
+      "status": "recorded"
+    }
+  },
+  {
+    "t_ms": 49663,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "send_confirmation on Appointment",
+    "payload": {
+      "audit_id": 14,
+      "action": "send_confirmation",
+      "resource": "Appointment",
+      "resource_id": "603"
+    }
+  },
+  {
+    "t_ms": 49664,
+    "type": "tool.result",
+    "component": "notifications",
+    "label": "send_confirmation",
+    "payload": {
+      "status": 200,
+      "latency_ms": 2.1,
+      "result": {
+        "ok": true,
+        "appointment_id": 603,
+        "channel": "sms",
+        "status": "recorded",
+        "display": "Monday, November 16 at 8:40 AM with Dr. X at Lakeshore North",
+        "message": "I've sent your confirmation."
+      }
+    }
+  },
+  {
+    "t_ms": 49665,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "add_to_calendar",
+    "payload": {
+      "request": {
+        "appointment_id": 603,
+        "conversation_id": "sms-1-0b5bae4c"
+      }
+    }
+  },
+  {
+    "t_ms": 49667,
+    "type": "calendar.link_created",
+    "component": "notifications",
+    "label": "Calendar invite link created",
+    "payload": {
+      "appointment_id": 603
+    }
+  },
+  {
+    "t_ms": 49667,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "add_to_calendar on Appointment",
+    "payload": {
+      "audit_id": 15,
+      "action": "add_to_calendar",
+      "resource": "Appointment",
+      "resource_id": "603"
+    }
+  },
+  {
+    "t_ms": 49668,
+    "type": "tool.result",
+    "component": "notifications",
+    "label": "add_to_calendar",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.0,
+      "result": {
+        "ok": true,
+        "appointment_id": 603,
+        "calendar_link": "https://sim.example.test/calendar/603.ics",
+        "display": "Monday, November 16 at 8:40 AM with Dr. X at Lakeshore North",
+        "message": "I've made a calendar invite for you."
+      }
+    }
+  },
+  {
+    "t_ms": 49669,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "notify_care_team",
+    "payload": {
+      "request": {
+        "appointment_id": 603,
+        "note": "Patient moved follow-up visit from Friday, Nov 13 to Monday, Nov 16 at 8:40 AM with Dr. X at Lakeshore North. Patient requested the change by text.",
+        "conversation_id": "sms-1-0b5bae4c"
+      }
+    }
+  },
+  {
+    "t_ms": 49670,
+    "type": "care_team.notified",
+    "component": "care-team",
+    "label": "Note sent to Dr. X's care team",
+    "payload": {
+      "appointment_id": 603,
+      "team": "Dr. X's care team",
+      "note": "Patient moved follow-up visit from Friday, Nov 13 to Monday, Nov 16 at 8:40 AM with Dr. X at Lakeshore North. Patient requested the change by text."
+    }
+  },
+  {
+    "t_ms": 49671,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "notify_care_team on Appointment",
+    "payload": {
+      "audit_id": 16,
+      "action": "notify_care_team",
+      "resource": "Appointment",
+      "resource_id": "603"
+    }
+  },
+  {
+    "t_ms": 49671,
+    "type": "tool.result",
+    "component": "care-team",
+    "label": "notify_care_team",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.0,
+      "result": {
+        "ok": true,
+        "appointment_id": 603,
+        "notified": true,
+        "team": "Dr. X's care team",
+        "message": "I've passed a note to Dr. X's care team."
+      }
+    }
+  },
+  {
+    "t_ms": 49673,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "update_ehr",
+    "payload": {
+      "request": {
+        "appointment_id": 603,
+        "conversation_id": "sms-1-0b5bae4c"
+      }
+    }
+  },
+  {
+    "t_ms": 49674,
+    "type": "ehr.synced",
+    "component": "ehr",
+    "label": "EHR record updated",
+    "payload": {
+      "appointment_id": 603,
+      "ehr_ref": "EHR-000603",
+      "status": "booked"
+    }
+  },
+  {
+    "t_ms": 49675,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "update_ehr on Appointment",
+    "payload": {
+      "audit_id": 17,
+      "action": "update_ehr",
+      "resource": "Appointment",
+      "resource_id": "603"
+    }
+  },
+  {
+    "t_ms": 49675,
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "update_ehr",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.6,
+      "result": {
+        "ok": true,
+        "synced": true,
+        "ehr_ref": "EHR-000603",
+        "appointment_id": 603
+      }
+    }
+  },
+  {
+    "t_ms": 50572,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 1,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 50573,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 1,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 50574,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 18,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 50574,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.0,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 50575,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS reply",
+    "payload": {
+      "patient_id": 1,
+      "kind": "reply",
+      "via": "twiml"
+    }
+  },
+  {
+    "t_ms": 68441,
+    "type": "sms.received",
+    "component": "messaging",
+    "label": "SMS received",
+    "payload": {
+      "message_sid": "SMin000000000000000000000000000004",
+      "patient_id": 1,
+      "chars": 19
+    }
+  },
+  {
+    "t_ms": 68442,
+    "type": "intent.classified",
+    "component": "agent-llm",
+    "label": "Intent read",
+    "payload": {
+      "intent": "free_text"
+    }
+  },
+  {
+    "t_ms": 69263,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 1,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 69265,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 1,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 69265,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 19,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 69266,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.9,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 69267,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS reply",
+    "payload": {
+      "patient_id": 1,
+      "kind": "reply",
+      "via": "twiml"
+    }
+  }
+]

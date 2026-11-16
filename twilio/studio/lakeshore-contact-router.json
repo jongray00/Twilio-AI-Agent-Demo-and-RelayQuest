@@ -1,0 +1,565 @@
+{
+  "description": "Lakeshore contact router (Function lookup, synthetic data)",
+  "states": [
+    {
+      "name": "Trigger",
+      "type": "trigger",
+      "properties": {
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "transitions": [
+        {
+          "event": "incomingMessage"
+        },
+        {
+          "event": "incomingCall",
+          "next": "ask_account"
+        },
+        {
+          "event": "incomingConversationMessage"
+        },
+        {
+          "event": "incomingRequest"
+        },
+        {
+          "event": "incomingParent"
+        }
+      ]
+    },
+    {
+      "name": "ask_account",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "event": "keypress",
+          "next": "lookup_account"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout",
+          "next": "say_no_input"
+        }
+      ],
+      "properties": {
+        "say": "Thanks for calling Lakeshore Family Health. This is a demo with synthetic patient data. Please enter your four digit account number.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "number_of_digits": 4,
+        "timeout": 6,
+        "finish_on_key": "#",
+        "stop_gather": true,
+        "gather_language": "en-US",
+        "speech_timeout": "auto",
+        "loop": 1,
+        "offset": {
+          "x": 400,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "ask_account_retry",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "event": "keypress",
+          "next": "lookup_account"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout",
+          "next": "say_give_up"
+        }
+      ],
+      "properties": {
+        "say": "Let's try once more. Please enter your four digit account number.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "number_of_digits": 4,
+        "timeout": 6,
+        "finish_on_key": "#",
+        "stop_gather": true,
+        "gather_language": "en-US",
+        "speech_timeout": "auto",
+        "loop": 1,
+        "offset": {
+          "x": 800,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "say_no_input",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete",
+          "next": "connect_staff"
+        }
+      ],
+      "properties": {
+        "say": "Sorry, I did not get that. I will connect you with our staff.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "lookup_account",
+      "type": "run-function",
+      "transitions": [
+        {
+          "event": "success",
+          "next": "route_by_tier"
+        },
+        {
+          "event": "fail",
+          "next": "say_crm_down"
+        }
+      ],
+      "properties": {
+        "service_sid": "<serverless service sid>",
+        "environment_sid": "<environment sid>",
+        "function_sid": "<function sid>",
+        "url": "<function url>",
+        "parameters": [
+          {
+            "key": "account_no",
+            "value": "{{widgets.ask_account_retry.Digits | default: widgets.ask_account.Digits}}"
+          },
+          {
+            "key": "call_sid",
+            "value": "{{trigger.call.CallSid}}"
+          }
+        ],
+        "offset": {
+          "x": 0,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "route_by_tier",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "event": "noMatch",
+          "next": "say_crm_down"
+        },
+        {
+          "event": "match",
+          "next": "send_self_service_sms",
+          "conditions": [
+            {
+              "friendly_name": "standard",
+              "arguments": [
+                "{{widgets.lookup_account.parsed.tier}}"
+              ],
+              "type": "equal_to",
+              "value": "standard"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "next": "say_connecting",
+          "conditions": [
+            {
+              "friendly_name": "urgent",
+              "arguments": [
+                "{{widgets.lookup_account.parsed.tier}}"
+              ],
+              "type": "equal_to",
+              "value": "urgent"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "next": "say_connecting",
+          "conditions": [
+            {
+              "friendly_name": "vip",
+              "arguments": [
+                "{{widgets.lookup_account.parsed.tier}}"
+              ],
+              "type": "equal_to",
+              "value": "vip"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "next": "say_crm_down",
+          "conditions": [
+            {
+              "friendly_name": "crm_down",
+              "arguments": [
+                "{{widgets.lookup_account.parsed.tier}}"
+              ],
+              "type": "equal_to",
+              "value": "crm_down"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "next": "check_retry",
+          "conditions": [
+            {
+              "friendly_name": "unknown",
+              "arguments": [
+                "{{widgets.lookup_account.parsed.tier}}"
+              ],
+              "type": "equal_to",
+              "value": "unknown"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.lookup_account.parsed.tier}}",
+        "offset": {
+          "x": 400,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "check_retry",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "event": "noMatch",
+          "next": "say_unknown"
+        },
+        {
+          "event": "match",
+          "next": "say_give_up",
+          "conditions": [
+            {
+              "friendly_name": "second_try",
+              "arguments": [
+                "{{widgets.ask_account_retry.Digits}}"
+              ],
+              "type": "regex",
+              "value": "^\\d{4}$"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.ask_account_retry.Digits}}",
+        "offset": {
+          "x": 800,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_unknown",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete",
+          "next": "ask_account_retry"
+        }
+      ],
+      "properties": {
+        "say": "I could not find that account number.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 1200,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_give_up",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete",
+          "next": "connect_staff"
+        }
+      ],
+      "properties": {
+        "say": "I could not find that account. I will connect you with our staff.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 0,
+          "y": 600
+        }
+      }
+    },
+    {
+      "name": "say_crm_down",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete",
+          "next": "connect_staff"
+        }
+      ],
+      "properties": {
+        "say": "Our records system is busy, so I will connect you with our staff.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 400,
+          "y": 600
+        }
+      }
+    },
+    {
+      "name": "say_connecting",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete",
+          "next": "connect_staff"
+        }
+      ],
+      "properties": {
+        "say": "Thanks, {{widgets.lookup_account.parsed.first_name}}. Connecting you with our care team now.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 800,
+          "y": 600
+        }
+      }
+    },
+    {
+      "name": "connect_staff",
+      "type": "connect-call-to",
+      "transitions": [
+        {
+          "event": "callCompleted",
+          "next": "check_staff_answered"
+        },
+        {
+          "event": "hangup"
+        }
+      ],
+      "properties": {
+        "noun": "client",
+        "to": "front_desk",
+        "caller_id": "{{contact.channel.address}}",
+        "timeout": 20,
+        "record": false,
+        "offset": {
+          "x": 1200,
+          "y": 600
+        }
+      }
+    },
+    {
+      "name": "check_staff_answered",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "event": "noMatch",
+          "next": "say_staff_unavailable"
+        },
+        {
+          "event": "match",
+          "next": "say_goodbye",
+          "conditions": [
+            {
+              "friendly_name": "answered",
+              "arguments": [
+                "{{widgets.connect_staff.DialCallStatus}}"
+              ],
+              "type": "equal_to",
+              "value": "completed"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.connect_staff.DialCallStatus}}",
+        "offset": {
+          "x": 0,
+          "y": 900
+        }
+      }
+    },
+    {
+      "name": "say_staff_unavailable",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete",
+          "next": "check_has_link"
+        }
+      ],
+      "properties": {
+        "say": "Sorry, our care team is with other patients. If I have your account, I will text you a link to manage your visit online. If this is urgent, please call back or hang up and dial 9 1 1.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 400,
+          "y": 900
+        }
+      }
+    },
+    {
+      "name": "check_has_link",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "event": "noMatch",
+          "next": "say_goodbye"
+        },
+        {
+          "event": "match",
+          "next": "send_missed_sms",
+          "conditions": [
+            {
+              "friendly_name": "has_link",
+              "arguments": [
+                "{{widgets.lookup_account.parsed.self_service_url}}"
+              ],
+              "type": "regex",
+              "value": "^https?://"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.lookup_account.parsed.self_service_url}}",
+        "offset": {
+          "x": 800,
+          "y": 900
+        }
+      }
+    },
+    {
+      "name": "send_missed_sms",
+      "type": "send-message",
+      "transitions": [
+        {
+          "event": "sent",
+          "next": "say_goodbye"
+        },
+        {
+          "event": "failed",
+          "next": "say_goodbye"
+        }
+      ],
+      "properties": {
+        "from": "{{flow.channel.address}}",
+        "to": "{{contact.channel.address}}",
+        "body": "Lakeshore Family Health (synthetic demo): sorry we missed you. Manage your visit: {{widgets.lookup_account.parsed.self_service_url}}",
+        "offset": {
+          "x": 1200,
+          "y": 900
+        }
+      }
+    },
+    {
+      "name": "say_goodbye",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "Goodbye.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 0,
+          "y": 1200
+        }
+      }
+    },
+    {
+      "name": "send_self_service_sms",
+      "type": "send-message",
+      "transitions": [
+        {
+          "event": "sent",
+          "next": "say_sms_sent"
+        },
+        {
+          "event": "failed",
+          "next": "say_sms_failed"
+        }
+      ],
+      "properties": {
+        "from": "{{flow.channel.address}}",
+        "to": "{{contact.channel.address}}",
+        "body": "Lakeshore Family Health (synthetic demo): manage your visit here: {{widgets.lookup_account.parsed.self_service_url}}",
+        "offset": {
+          "x": 400,
+          "y": 1200
+        }
+      }
+    },
+    {
+      "name": "say_sms_sent",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "Thanks, {{widgets.lookup_account.parsed.first_name}}. I have texted you a link to manage your visit online. Goodbye.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 800,
+          "y": 1200
+        }
+      }
+    },
+    {
+      "name": "say_sms_failed",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete",
+          "next": "connect_staff"
+        }
+      ],
+      "properties": {
+        "say": "I could not send the text, so I will connect you with our staff.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 1200,
+          "y": 1200
+        }
+      }
+    }
+  ],
+  "initial_state": "Trigger",
+  "flags": {
+    "allow_concurrent_calls": true
+  }
+}

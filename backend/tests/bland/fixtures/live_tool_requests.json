@@ -1,0 +1,124 @@
+{
+  "_source": "captured live 2026-11-10 from Bland's Pathway Chat webhook nodes through a logging proxy (not docs-derived); ids are chat ids on synthetic patients; X-Tool-Secret redacted; no phone numbers present",
+  "requests": {
+    "find_slots": {
+      "method": "POST",
+      "path": "/bland/tools/find_slots",
+      "headers": {
+        "host": "<tunnel-host>",
+        "user-agent": "Bland/1.0",
+        "content-length": "108",
+        "accept": "*/*",
+        "accept-encoding": "gzip",
+        "accept-language": "*",
+        "content-type": "application/json",
+        "x-webhook-signature": ""
+      },
+      "raw_body": "{\"call_id\":\"fc2d5952-dc93-4682-92ec-aa5a24b5d082\",\"visit_type\":\"cardiology_consult\",\"part_of_day\":\"morning\"}",
+      "backend_status": 200
+    },
+    "verify_patient": {
+      "method": "POST",
+      "path": "/bland/tools/verify_patient",
+      "headers": {
+        "host": "<tunnel-host>",
+        "user-agent": "Bland/1.0",
+        "content-length": "94",
+        "accept": "*/*",
+        "accept-encoding": "gzip",
+        "accept-language": "*",
+        "content-type": "application/json",
+        "x-webhook-signature": ""
+      },
+      "raw_body": "{\"call_id\":\"982496f5-a976-42f2-9e36-0dd2a4579d5b\",\"name\":\"Patricia Miller\",\"dob\":\"1973-10-30\"}",
+      "backend_status": 200
+    },
+    "hold_slot": {
+      "method": "POST",
+      "path": "/bland/tools/hold_slot",
+      "headers": {
+        "host": "<tunnel-host>",
+        "user-agent": "Bland/1.0",
+        "content-length": "63",
+        "accept": "*/*",
+        "accept-encoding": "gzip",
+        "accept-language": "*",
+        "content-type": "application/json",
+        "x-webhook-signature": ""
+      },
+      "raw_body": "{\"call_id\":\"88cc1306-c3c0-43f4-941d-526f961f153b\",\"slot_id\":68}",
+      "backend_status": 200
+    },
+    "book": {
+      "method": "POST",
+      "path": "/bland/tools/book",
+      "headers": {
+        "host": "<tunnel-host>",
+        "user-agent": "Bland/1.0",
+        "content-length": "104",
+        "accept": "*/*",
+        "accept-encoding": "gzip",
+        "accept-language": "*",
+        "content-type": "application/json",
+        "x-webhook-signature": ""
+      },
+      "raw_body": "{\"call_id\":\"88cc1306-c3c0-43f4-941d-526f961f153b\",\"patient_id\":18,\"slot_id\":68,\"visit_type\":\"follow_up\"}",
+      "backend_status": 200
+    },
+    "handoff": {
+      "method": "POST",
+      "path": "/bland/tools/handoff",
+      "headers": {
+        "host": "<tunnel-host>",
+        "user-agent": "Bland/1.0",
+        "content-length": "142",
+        "accept": "*/*",
+        "accept-encoding": "gzip",
+        "accept-language": "*",
+        "content-type": "application/json",
+        "x-webhook-signature": ""
+      },
+      "raw_body": "{\"call_id\":\"220e64c5-4ad7-442f-85e8-53cb755a9d1e\",\"reason\":\"verification_failed\",\"summary\":\"Caller could not be verified after two attempts.\"}",
+      "backend_status": 200
+    },
+    "list_appointments": {
+      "method": "POST",
+      "path": "/bland/tools/list_appointments",
+      "headers": {
+        "host": "<tunnel-host>",
+        "user-agent": "Bland/1.0",
+        "content-length": "65",
+        "accept": "*/*",
+        "accept-encoding": "gzip",
+        "accept-language": "*",
+        "content-type": "application/json",
+        "x-webhook-signature": ""
+      },
+      "raw_body": "{\"call_id\":\"982496f5-a976-42f2-9e36-0dd2a4579d5b\",\"patient_id\":5}",
+      "backend_status": 200
+    },
+    "reschedule": {
+      "method": "POST",
+      "path": "/bland/tools/reschedule",
+      "headers": {
+        "host": "<tunnel-host>",
+        "user-agent": "Bland/1.0",
+        "content-length": "89",
+        "accept": "*/*",
+        "accept-encoding": "gzip",
+        "accept-language": "*",
+        "content-type": "application/json",
+        "x-webhook-signature": ""
+      },
+      "raw_body": "{\"call_id\":\"fc2d5952-dc93-4682-92ec-aa5a24b5d082\",\"appointment_id\":477,\"new_slot_id\":225}",
+      "backend_status": 200
+    },
+    "find_slots_with_unresolved_variable": {
+      "method": "POST",
+      "path": "/bland/tools/find_slots",
+      "raw_body": "{\"call_id\":\"1f03489a-0a82-43c5-8546-45c8d3fb94d3\",\"callID\":\"1f03489a-0a82-43c5-8546-45c8d3fb94d3\",\"visit_type\":\"follow_up\",\"clinic\":\"north\",\"phone\":\"{{from}}\"}",
+      "note": "{{from}} is not a resolved variable in chat; Bland sends it literally",
+      "backend_status": 200
+    }
+  }
+}

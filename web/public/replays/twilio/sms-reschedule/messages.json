@@ -1,0 +1,68 @@
+[
+  {
+    "t_ms": 8,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Maria L.",
+    "body": "Hi Maria, it's Lakeshore Family Health. See you Friday at 2:40 PM with Dr. X. Need to move it? Text back and I'll help. Reply STOP to opt out."
+  },
+  {
+    "t_ms": 12520,
+    "direction": "inbound",
+    "from_label": "Maria L.",
+    "body": "Hi, I can't make that time anymore. Can we move it to early next week?"
+  },
+  {
+    "t_ms": 17884,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Maria L.",
+    "body": "Hi Maria, I checked Dr. X's morning times at Lakeshore North for early next week. Here are three options on Monday, November 16:\n\n1. 8:20 AM\n2. 8:40 AM\n3. 9:00 AM\n\nWhich one works for you?"
+  },
+  {
+    "t_ms": 31468,
+    "direction": "inbound",
+    "from_label": "Maria L.",
+    "body": "The second one works for me."
+  },
+  {
+    "t_ms": 33251,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Maria L.",
+    "body": "Great choice, Maria. I'm holding Monday, November 16 at 8:40 AM with Dr. X at Lakeshore North. Should I go ahead and move your visit from Friday to this time? The hold lasts two minutes, so reply yes soon."
+  },
+  {
+    "t_ms": 47406,
+    "direction": "inbound",
+    "from_label": "Maria L.",
+    "body": "Yes please, go ahead."
+  },
+  {
+    "t_ms": 48377,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "James C.",
+    "body": "Lakeshore Family Health: an earlier opening is available Friday, November 13 at 2:40 PM with Dr. X at Lakeshore North. Reply YES to take it. Ignore this message to stay on the waitlist."
+  },
+  {
+    "t_ms": 50575,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Maria L.",
+    "body": "You're all set, Maria. Your visit with Dr. X is now Monday, November 16 at 8:40 AM at Lakeshore North, 4100 N Harbor Point Dr. I sent a text confirmation and added it to your calendar. Your $25 copay still applies. Bring any home readings or notes from since your last visit."
+  },
+  {
+    "t_ms": 68440,
+    "direction": "inbound",
+    "from_label": "Maria L.",
+    "body": "Perfect, thank you!"
+  },
+  {
+    "t_ms": 69266,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Maria L.",
+    "body": "You're welcome, Maria! See you Monday at 8:40. Take care."
+  }
+]

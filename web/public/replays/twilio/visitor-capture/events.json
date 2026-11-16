@@ -1,0 +1,890 @@
+[
+ {
+  "t": "2026-11-15T14:00:04.595+00:00",
+  "t_ms": 0,
+  "type": "call.started",
+  "component": "voice-agent",
+  "label": "Call started",
+  "payload": {
+   "channel": "voice",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:04.596+00:00",
+  "t_ms": 1,
+  "type": "tac.session",
+  "component": "tac",
+  "label": "TAC session started",
+  "payload": {
+   "channel": "voice",
+   "kind": "orchestrator",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:04.599+00:00",
+  "t_ms": 4,
+  "type": "caller.identified",
+  "component": "voice-agent",
+  "label": "Caller signed in",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:04.599+00:00",
+  "t_ms": 4,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "list_appointments",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:04.601+00:00",
+  "t_ms": 6,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "list_appointments on Appointment",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:04.602+00:00",
+  "t_ms": 7,
+  "type": "tool.result",
+  "component": "ehr",
+  "label": "list_appointments",
+  "payload": {
+   "status": 200,
+   "latency_ms": 1.2,
+   "tool": "list_appointments",
+   "ok": true,
+   "count": 1,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:05.254+00:00",
+  "t_ms": 659,
+  "type": "call.limited",
+  "component": "voice-agent",
+  "label": "Call capped",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:17.341+00:00",
+  "t_ms": 12746,
+  "type": "voice.turn",
+  "component": "voice-agent",
+  "label": "Voice turn",
+  "payload": {
+   "latency_ms": 3679.2,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:19.235+00:00",
+  "t_ms": 14640,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "list_appointments",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:19.238+00:00",
+  "t_ms": 14643,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "list_appointments on Appointment",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:19.239+00:00",
+  "t_ms": 14644,
+  "type": "tool.result",
+  "component": "ehr",
+  "label": "list_appointments",
+  "payload": {
+   "status": 200,
+   "latency_ms": 1.6,
+   "tool": "list_appointments",
+   "ok": true,
+   "count": 1,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.385+00:00",
+  "t_ms": 15790,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "check_insurance",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.387+00:00",
+  "t_ms": 15792,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "check_insurance on Coverage",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.388+00:00",
+  "t_ms": 15793,
+  "type": "tool.result",
+  "component": "ehr",
+  "label": "check_insurance",
+  "payload": {
+   "status": 200,
+   "latency_ms": 0.5,
+   "tool": "check_insurance",
+   "ok": true,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.389+00:00",
+  "t_ms": 15794,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "get_patient_preferences",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.391+00:00",
+  "t_ms": 15796,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "get_patient_preferences on Patient",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.392+00:00",
+  "t_ms": 15797,
+  "type": "tool.result",
+  "component": "ehr",
+  "label": "get_patient_preferences",
+  "payload": {
+   "status": 200,
+   "latency_ms": 1.8,
+   "tool": "get_patient_preferences",
+   "ok": true,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.392+00:00",
+  "t_ms": 15797,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "get_visit_type_rules",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.393+00:00",
+  "t_ms": 15798,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "get_visit_type_rules on VisitType",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.393+00:00",
+  "t_ms": 15798,
+  "type": "tool.result",
+  "component": "scheduling-api",
+  "label": "get_visit_type_rules",
+  "payload": {
+   "status": 200,
+   "latency_ms": 0.0,
+   "tool": "get_visit_type_rules",
+   "ok": true,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.394+00:00",
+  "t_ms": 15799,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "get_clinic_info",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.395+00:00",
+  "t_ms": 15800,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "get_clinic_info on Clinic",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:20.396+00:00",
+  "t_ms": 15801,
+  "type": "tool.result",
+  "component": "scheduling-api",
+  "label": "get_clinic_info",
+  "payload": {
+   "status": 200,
+   "latency_ms": 0.0,
+   "tool": "get_clinic_info",
+   "ok": true,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:22.161+00:00",
+  "t_ms": 17566,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "find_slots",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:22.170+00:00",
+  "t_ms": 17575,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "find_slots on Schedule",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:22.171+00:00",
+  "t_ms": 17576,
+  "type": "tool.result",
+  "component": "scheduling-api",
+  "label": "find_slots",
+  "payload": {
+   "status": 200,
+   "latency_ms": 7.6,
+   "tool": "find_slots",
+   "ok": true,
+   "count": 3,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:22.710+00:00",
+  "t_ms": 18115,
+  "type": "llm.first_token",
+  "component": "agent-llm",
+  "label": "First token",
+  "payload": {
+   "latency_ms": 5370.6,
+   "channel": "voice",
+   "count": 4,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:22.995+00:00",
+  "t_ms": 18400,
+  "type": "voice.turn",
+  "component": "voice-agent",
+  "label": "Voice turn",
+  "payload": {
+   "latency_ms": 5372.0,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:31.531+00:00",
+  "t_ms": 26936,
+  "type": "voice.interrupt",
+  "component": "voice-agent",
+  "label": "Caller interrupted",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:34.940+00:00",
+  "t_ms": 30345,
+  "type": "voice.turn",
+  "component": "voice-agent",
+  "label": "Voice turn",
+  "payload": {
+   "latency_ms": 949.8,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:36.671+00:00",
+  "t_ms": 32076,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "hold_slot",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:36.675+00:00",
+  "t_ms": 32080,
+  "type": "slot.held",
+  "component": "scheduling-api",
+  "label": "Slot held",
+  "payload": {
+   "display": "Monday, November 16 at 8:20 AM with Dr. Okafor at Lakeshore North",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:36.676+00:00",
+  "t_ms": 32081,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "hold_slot on Slot",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:36.676+00:00",
+  "t_ms": 32081,
+  "type": "tool.result",
+  "component": "scheduling-api",
+  "label": "hold_slot",
+  "payload": {
+   "status": 200,
+   "latency_ms": 3.9,
+   "tool": "hold_slot",
+   "ok": true,
+   "display": "Monday, November 16 at 8:20 AM with Dr. Okafor at Lakeshore North",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:37.763+00:00",
+  "t_ms": 33168,
+  "type": "verify.simulated",
+  "component": "verify",
+  "label": "Identity check (simulated)",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:37.766+00:00",
+  "t_ms": 33171,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "reschedule",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:37.769+00:00",
+  "t_ms": 33174,
+  "type": "appointment.rescheduled",
+  "component": "ehr",
+  "label": "Appointment rescheduled",
+  "payload": {
+   "old_display": "Wednesday, November 18 at 9:40 AM with Dr. X at Lakeshore North",
+   "display": "Monday, November 16 at 8:20 AM with Dr. Okafor at Lakeshore North",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:37.773+00:00",
+  "t_ms": 33178,
+  "type": "waitlist.offered",
+  "component": "waitlist",
+  "label": "Waitlist match",
+  "payload": {
+   "display": "Wednesday, November 18 at 9:40 AM with Dr. X at Lakeshore North",
+   "patient_label": "James C."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:37.773+00:00",
+  "t_ms": 33178,
+  "type": "waitlist.offered",
+  "component": "waitlist",
+  "label": "Waitlist match",
+  "payload": {
+   "display": "Wednesday, November 18 at 9:40 AM with Dr. X at Lakeshore North",
+   "patient_label": "Zachary M."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:37.774+00:00",
+  "t_ms": 33179,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "reschedule on Appointment",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:37.774+00:00",
+  "t_ms": 33179,
+  "type": "tool.result",
+  "component": "scheduling-api",
+  "label": "reschedule",
+  "payload": {
+   "status": 200,
+   "latency_ms": 7.1,
+   "tool": "reschedule",
+   "ok": true,
+   "display": "Monday, November 16 at 8:20 AM with Dr. Okafor at Lakeshore North",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.772+00:00",
+  "t_ms": 35177,
+  "type": "booking.confirmed",
+  "component": "tools",
+  "label": "Booking confirmed",
+  "payload": {
+   "display": "Monday, November 16 at 8:20 AM with Dr. Okafor at Lakeshore North",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.773+00:00",
+  "t_ms": 35178,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "add_to_calendar",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.775+00:00",
+  "t_ms": 35180,
+  "type": "calendar.link_created",
+  "component": "notifications",
+  "label": "Calendar invite link created",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.776+00:00",
+  "t_ms": 35181,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "add_to_calendar on Appointment",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.776+00:00",
+  "t_ms": 35181,
+  "type": "tool.result",
+  "component": "notifications",
+  "label": "add_to_calendar",
+  "payload": {
+   "status": 200,
+   "latency_ms": 1.1,
+   "tool": "add_to_calendar",
+   "ok": true,
+   "display": "Monday, November 16 at 8:20 AM with Dr. Okafor at Lakeshore North",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.777+00:00",
+  "t_ms": 35182,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "notify_care_team",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.779+00:00",
+  "t_ms": 35184,
+  "type": "care_team.notified",
+  "component": "care-team",
+  "label": "Note sent to Dr. Okafor's care team",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.779+00:00",
+  "t_ms": 35184,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "notify_care_team on Appointment",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.779+00:00",
+  "t_ms": 35184,
+  "type": "tool.result",
+  "component": "care-team",
+  "label": "notify_care_team",
+  "payload": {
+   "status": 200,
+   "latency_ms": 1.1,
+   "tool": "notify_care_team",
+   "ok": true,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.782+00:00",
+  "t_ms": 35187,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "update_ehr",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.783+00:00",
+  "t_ms": 35188,
+  "type": "ehr.synced",
+  "component": "ehr",
+  "label": "EHR record updated",
+  "payload": {
+   "status": "booked",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.784+00:00",
+  "t_ms": 35189,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "update_ehr on Appointment",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:39.785+00:00",
+  "t_ms": 35190,
+  "type": "tool.result",
+  "component": "ehr",
+  "label": "update_ehr",
+  "payload": {
+   "status": 200,
+   "latency_ms": 0.8,
+   "tool": "update_ehr",
+   "ok": true,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:40.453+00:00",
+  "t_ms": 35858,
+  "type": "llm.first_token",
+  "component": "agent-llm",
+  "label": "First token",
+  "payload": {
+   "latency_ms": 5513.6,
+   "channel": "voice",
+   "count": 4,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:40.660+00:00",
+  "t_ms": 36065,
+  "type": "voice.turn",
+  "component": "voice-agent",
+  "label": "Voice turn",
+  "payload": {
+   "latency_ms": 5515.1,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:53.225+00:00",
+  "t_ms": 48630,
+  "type": "llm.first_token",
+  "component": "agent-llm",
+  "label": "First token",
+  "payload": {
+   "latency_ms": 659.3,
+   "channel": "voice",
+   "count": 1,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:53.479+00:00",
+  "t_ms": 48884,
+  "type": "voice.turn",
+  "component": "voice-agent",
+  "label": "Voice turn",
+  "payload": {
+   "latency_ms": 660.7,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:53.533+00:00",
+  "t_ms": 48938,
+  "type": "voice.interrupt",
+  "component": "voice-agent",
+  "label": "Caller interrupted",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:57.175+00:00",
+  "t_ms": 52580,
+  "type": "tool.called",
+  "component": "scheduling-api",
+  "label": "handoff_to_front_desk",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:57.178+00:00",
+  "t_ms": 52583,
+  "type": "handoff.requested",
+  "component": "handoff",
+  "label": "Handoff to front desk",
+  "payload": {
+   "reason": "other",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:57.178+00:00",
+  "t_ms": 52583,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "handoff_to_front_desk on Handoff",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:57.179+00:00",
+  "t_ms": 52584,
+  "type": "tool.result",
+  "component": "handoff",
+  "label": "handoff_to_front_desk",
+  "payload": {
+   "status": 200,
+   "latency_ms": 2.4,
+   "tool": "handoff_to_front_desk",
+   "ok": true,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:00:57.181+00:00",
+  "t_ms": 52586,
+  "type": "voice.turn",
+  "component": "voice-agent",
+  "label": "Voice turn",
+  "payload": {
+   "latency_ms": 1531.2,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:00.567+00:00",
+  "t_ms": 55972,
+  "type": "memory.saved",
+  "component": "memory",
+  "label": "Call saved to Memory",
+  "payload": {
+   "channel": "voice",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:00.568+00:00",
+  "t_ms": 55973,
+  "type": "call.ended",
+  "component": "voice-agent",
+  "label": "Call ended",
+  "payload": {
+   "outcome": "handoff",
+   "status": "in-progress",
+   "reason": "other",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:00.907+00:00",
+  "t_ms": 56312,
+  "type": "studio.started",
+  "component": "studio",
+  "label": "Flow started",
+  "payload": {
+   "status": "active",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:00.931+00:00",
+  "t_ms": 56336,
+  "type": "studio.step",
+  "component": "studio",
+  "label": "Trigger -> ask_account",
+  "payload": {
+   "kind": "incomingCall",
+   "status": "transitioned",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:05.645+00:00",
+  "t_ms": 61050,
+  "type": "studio.step",
+  "component": "studio",
+  "label": "ask_account -> front_desk",
+  "payload": {
+   "kind": "keypress",
+   "status": "transitioned",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:06.713+00:00",
+  "t_ms": 62118,
+  "type": "audit.written",
+  "component": "audit",
+  "label": "read on patient",
+  "payload": {
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:06.714+00:00",
+  "t_ms": 62119,
+  "type": "crm.lookup",
+  "component": "crm",
+  "label": "Account lookup",
+  "payload": {
+   "kind": "urgent",
+   "status": 200,
+   "latency_ms": 4.1,
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:06.716+00:00",
+  "t_ms": 62121,
+  "type": "frontdesk.answered",
+  "component": "studio",
+  "label": "Front desk answered",
+  "payload": {
+   "kind": "urgent",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:07.051+00:00",
+  "t_ms": 62456,
+  "type": "studio.step",
+  "component": "studio",
+  "label": "front_desk -> route_by_tier",
+  "payload": {
+   "kind": "success",
+   "status": "transitioned",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:07.076+00:00",
+  "t_ms": 62481,
+  "type": "studio.step",
+  "component": "studio",
+  "label": "route_by_tier -> say_summary",
+  "payload": {
+   "kind": "match",
+   "status": "transitioned",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:17.664+00:00",
+  "t_ms": 73069,
+  "type": "studio.step",
+  "component": "studio",
+  "label": "say_summary -> Ended",
+  "payload": {
+   "kind": "audioComplete",
+   "status": "transitioned",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:17.735+00:00",
+  "t_ms": 73140,
+  "type": "studio.ended",
+  "component": "studio",
+  "label": "Flow ended (FLOW_END)",
+  "payload": {
+   "status": "ended",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:17.746+00:00",
+  "t_ms": 73151,
+  "type": "call.status",
+  "component": "call",
+  "label": "completed 72 s",
+  "payload": {
+   "status": "completed",
+   "channel": "status-callback",
+   "patient_label": "Maria L."
+  }
+ },
+ {
+  "t": "2026-11-15T14:01:17.879+00:00",
+  "t_ms": 73284,
+  "type": "call.status",
+  "component": "call",
+  "label": "completed 72 s",
+  "payload": {
+   "status": "completed",
+   "channel": "event-streams",
+   "patient_label": "Maria L."
+  }
+ }
+]

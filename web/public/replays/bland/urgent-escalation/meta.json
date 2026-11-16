@@ -1,0 +1,14 @@
+{
+  "scenario": "urgent-escalation",
+  "title": "Urgent symptom escalation",
+  "story": "Midway through booking, the caller mentions chest pain. A global node takes over from any step: the agent advises calling 911, records a handoff with a one sentence summary, and passes the caller to the front desk. No booking is made.",
+  "metric": "Handoff recorded 70 seconds into the call, no booking made",
+  "talking_points": [
+    "Safety is a global node reachable from every step, not a prompt hope.",
+    "No medical advice: it says 911, records the handoff, and passes the caller on.",
+    "The handoff record carries a one sentence summary so the front desk starts informed."
+  ],
+  "simulated": true,
+  "duration_ms": 81067,
+  "schedule_title": "Dr. Patel, Lakeshore North"
+}

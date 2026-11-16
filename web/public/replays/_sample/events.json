@@ -1,0 +1,175 @@
+[
+  {
+    "t_ms": 1500,
+    "type": "reminder.sent",
+    "component": "scheduler",
+    "label": "Reminder queued",
+    "payload": {
+      "patient": "Pat Example",
+      "touch": "48h",
+      "consent": true
+    }
+  },
+  {
+    "t_ms": 3000,
+    "type": "message.sent",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "to": "(555) 010-0101"
+    }
+  },
+  {
+    "t_ms": 7000,
+    "type": "message.received",
+    "component": "messaging",
+    "label": "Reply: R",
+    "payload": {
+      "body": "R"
+    }
+  },
+  {
+    "t_ms": 9000,
+    "type": "slots.offered",
+    "component": "scheduling",
+    "label": "3 options found",
+    "payload": {
+      "options": [
+        "s2",
+        "s3",
+        "s5"
+      ]
+    }
+  },
+  {
+    "t_ms": 13000,
+    "type": "message.received",
+    "component": "messaging",
+    "label": "Reply: 2",
+    "payload": {
+      "body": "2"
+    }
+  },
+  {
+    "t_ms": 14000,
+    "type": "slot.held",
+    "component": "scheduling",
+    "label": "Slot held",
+    "payload": {
+      "slot_id": "s3"
+    }
+  },
+  {
+    "t_ms": 16000,
+    "type": "appointment.rescheduled",
+    "component": "scheduling",
+    "label": "Rescheduled",
+    "payload": {
+      "old_slot_id": "s1",
+      "slot_id": "s3",
+      "idempotency_key": "demo-0001"
+    }
+  },
+  {
+    "t_ms": 17500,
+    "type": "appointment.cancelled",
+    "component": "waitlist",
+    "label": "Slot freed",
+    "payload": {
+      "slot_id": "s1"
+    }
+  },
+  {
+    "t_ms": 18500,
+    "type": "waitlist.offered",
+    "component": "waitlist",
+    "label": "Offered to waitlist",
+    "payload": {
+      "slot_id": "s1",
+      "to": "(555) 010-0102"
+    }
+  },
+  {
+    "t_ms": 21000,
+    "type": "call.started",
+    "component": "voice",
+    "label": "Call connected",
+    "payload": {
+      "direction": "inbound"
+    }
+  },
+  {
+    "t_ms": 25000,
+    "type": "patient.verified",
+    "component": "voice",
+    "label": "Identity verified",
+    "payload": {
+      "method": "dob"
+    }
+  },
+  {
+    "t_ms": 31000,
+    "type": "slots.searched",
+    "component": "scheduling",
+    "label": "Searching times",
+    "payload": {
+      "query": "Thursday afternoon"
+    }
+  },
+  {
+    "t_ms": 36000,
+    "type": "slot.held",
+    "component": "scheduling",
+    "label": "Slot held",
+    "payload": {
+      "slot_id": "s4"
+    }
+  },
+  {
+    "t_ms": 42000,
+    "type": "appointment.booked",
+    "component": "scheduling",
+    "label": "Booked",
+    "payload": {
+      "slot_id": "s4",
+      "idempotency_key": "demo-0002"
+    }
+  },
+  {
+    "t_ms": 46000,
+    "type": "waitlist.claimed",
+    "component": "waitlist",
+    "label": "Waitlist claimed",
+    "payload": {
+      "slot_id": "s1",
+      "seconds_to_claim": 14
+    }
+  },
+  {
+    "t_ms": 50000,
+    "type": "handoff.requested",
+    "component": "handoff",
+    "label": "Transfer to staff",
+    "payload": {
+      "reason": "insurance question"
+    }
+  },
+  {
+    "t_ms": 54000,
+    "type": "handoff.connected",
+    "component": "queue",
+    "label": "Staff connected",
+    "payload": {
+      "queue": "front-desk"
+    }
+  },
+  {
+    "t_ms": 59000,
+    "type": "call.ended",
+    "component": "voice",
+    "label": "Call ended",
+    "payload": {
+      "outcome": "booked"
+    }
+  }
+]

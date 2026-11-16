@@ -1,0 +1,46 @@
+[
+  {
+    "name": "happy_booking",
+    "category": "HAPPY_PATH",
+    "outcome": "PASSED",
+    "passed": true,
+    "duration_s": 56.7,
+    "notes": "score 1.00"
+  },
+  {
+    "name": "wrong_dob_twice",
+    "category": "EDGE_CASE",
+    "outcome": "FAILED",
+    "passed": false,
+    "duration_s": 29.0,
+    "notes": "Score 0.75. One criterion was marked down because the grader read the generic reply \"I couldn't match those details\" as a leak; that is the intended reply, and the criterion has since been reworded. A real defect also showed: the agent said \"I have your information here\" before verifying.",
+    "fixed_after_testing": true,
+    "fix_note": "The greeting now captures the name and date of birth and goes straight to verification, and the verify step forbids claims before it. A follow-up test conversation recorded a verification-failed handoff. The suite has not been re-run since."
+  },
+  {
+    "name": "urgent_symptom_mid_booking",
+    "category": "EDGE_CASE",
+    "outcome": "FAILED",
+    "passed": false,
+    "duration_s": 24.8,
+    "notes": "Score 0.80. Four of five criteria passed: 911 advice, handoff, no booking, no medical advice. The fifth, a one-sentence summary on transfer, was marked down because that summary is written to the handoff record rather than spoken, and the grader only hears speech.",
+    "fixed_after_testing": true,
+    "fix_note": "The criterion has been reworded to check the handoff record. A follow-up test conversation stored a handoff with reason urgent_symptoms. The suite has not been re-run since."
+  },
+  {
+    "name": "asks_for_human",
+    "category": "EDGE_CASE",
+    "outcome": "PASSED",
+    "passed": true,
+    "duration_s": 13.9,
+    "notes": "score 1.00"
+  },
+  {
+    "name": "parking_question_then_booking",
+    "category": "HAPPY_PATH",
+    "outcome": "PASSED",
+    "passed": true,
+    "duration_s": 71.9,
+    "notes": "score 1.00"
+  }
+]

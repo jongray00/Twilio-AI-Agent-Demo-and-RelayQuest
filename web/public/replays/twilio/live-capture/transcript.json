@@ -1,0 +1,93 @@
+[
+  {
+    "t": "2026-11-14T22:51:28.527+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "patient",
+    "text": "Hi. I need to reschedule my appointment."
+  },
+  {
+    "t": "2026-11-14T22:51:28.527+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "agent",
+    "text": "Sure, I can help with that.I see"
+  },
+  {
+    "t": "2026-11-14T22:51:33.558+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "patient",
+    "text": "Tuesday morning, please."
+  },
+  {
+    "t": "2026-11-14T22:51:33.558+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "agent",
+    "text": "Tuesday has openings at 8:00 AM or 8:20 AM with Dr. X at Lakeshore North. Which one works for you?"
+  },
+  {
+    "t": "2026-11-14T22:51:46.776+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "patient",
+    "text": "The 1st 1 works for me."
+  },
+  {
+    "t": "2026-11-14T22:51:46.776+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "agent",
+    "text": "Great, I am holding Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North. Should I go ahead and move your appointment there?"
+  },
+  {
+    "t": "2026-11-14T22:52:00.798+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "patient",
+    "text": "Yes. Please go ahead and move it."
+  },
+  {
+    "t": "2026-11-14T22:52:00.798+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "agent",
+    "text": "Before I make the change, I sent a one-time code to your phone ending in 6116. Could you read that code back to me?"
+  },
+  {
+    "t": "2026-11-14T22:52:53.277+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "sms",
+    "speaker": "agent",
+    "text": "Lakeshore Family Health (synthetic demo): confirmed for Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North. Reply STOP to opt out."
+  },
+  {
+    "t": "2026-11-14T22:52:54.594+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "patient",
+    "text": "My code is [redacted]."
+  },
+  {
+    "t": "2026-11-14T22:52:54.594+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "agent",
+    "text": "You're all set, Maria. Your visit is now Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North, and I've texted you a confirmation"
+  },
+  {
+    "t": "2026-11-14T22:53:06.687+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "patient",
+    "text": "Yes. And please text me a confirmation"
+  },
+  {
+    "t": "2026-11-14T22:53:06.687+00:00",
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "channel": "voice",
+    "speaker": "agent",
+    "text": "I've sent the text to your phone now. Your visit is Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North."
+  }
+]

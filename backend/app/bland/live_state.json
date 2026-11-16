@@ -1,0 +1,24 @@
+{
+  "kb_id": "75b5a204-d2b0-45e9-993e-c66372372d81",
+  "pathway_id": "6dd32e7f-5e78-47ec-8abc-12f9e75f9619",
+  "tools": {
+    "add_to_calendar": "ac5ae75b-aab9-47a6-864a-50407bf65da9",
+    "book": "395fee26-f576-4d5d-bbc1-281d4b1b47d3",
+    "cancel": "35483511-8d73-43f4-8942-08f54b628a0f",
+    "check_insurance": "327c4d16-54c5-4a3b-b391-bfd4a1fbcd2b",
+    "claim_waitlist": "c36df090-ef29-4d89-a72f-2ea194684333",
+    "find_slots": "8738fe36-667b-46fa-a2ab-bbefe18db398",
+    "get_clinic_info": "65ec6e36-d3f9-4957-846e-f1ee1d8fe7af",
+    "get_patient_preferences": "35876d57-ec6c-4154-ae0d-269534e1d542",
+    "get_visit_type_rules": "b9236869-2b43-4d25-a1a7-ecba61b15193",
+    "handoff": "e18fe4d0-8e80-4474-be5c-b1947ed321dd",
+    "hold_slot": "c4df4110-95b5-458c-bb07-f455b6465418",
+    "list_appointments": "ede884a9-aed1-44f5-918a-0758d3b9f888",
+    "notify_care_team": "78871e4a-31cb-4ba8-ba18-0617e706e254",
+    "reschedule": "a46745be-6c65-4def-a102-1a0b2c991cfb",
+    "send_confirmation": "08e90591-32a6-4a68-9f9f-6cc676fcdfaf",
+    "update_ehr": "901da7c9-b2e0-492a-822f-6ac0448d7059",
+    "verify_patient": "d6bf553a-accf-49ac-94d9-26ac0d5ff278"
+  },
+  "web_agent_id": "3468b476-8b08-44da-a7d1-b013c1834267"
+}

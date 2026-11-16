@@ -1,0 +1,14 @@
+{
+  "scenario": "reschedule-waitlist",
+  "title": "Reschedule and waitlist backfill",
+  "story": "A patient moves her afternoon visit to the morning. The freed slot is offered to the first waitlisted patient by outbound call, consent and calling window checked, and he takes it. The first yes wins and his later visit is released.",
+  "metric": "Freed slot refilled 53 seconds after the reschedule, no staff involved",
+  "talking_points": [
+    "A reschedule is atomic: the new time is booked before the old one is released.",
+    "The freed slot triggers a waitlist offer only after a voice consent check and inside the calling window.",
+    "First to say yes wins through a database unique index, and a later visit is released automatically."
+  ],
+  "simulated": true,
+  "duration_ms": 128526,
+  "schedule_title": "Dr. Patel, Lakeshore North"
+}

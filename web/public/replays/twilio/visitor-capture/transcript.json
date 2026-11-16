@@ -1,0 +1,68 @@
+[
+ {
+  "t": "2026-11-15T14:00:13.661+00:00",
+  "t_ms": 9067,
+  "speaker": "patient",
+  "text": "Yes."
+ },
+ {
+  "t": "2026-11-15T14:00:17.623+00:00",
+  "t_ms": 13028,
+  "speaker": "patient",
+  "text": "I need to move my appointment."
+ },
+ {
+  "t": "2026-11-15T14:00:22.995+00:00",
+  "t_ms": 18400,
+  "speaker": "agent",
+  "text": "Let me check what's open with Dr. Okafor, your preferred doctor. I can offer Monday, November 16 at 8:20 AM or 8:40 AM. Which would you like"
+ },
+ {
+  "t": "2026-11-15T14:00:33.990+00:00",
+  "t_ms": 29395,
+  "speaker": "patient",
+  "text": "The 1st time you offered works, Yes."
+ },
+ {
+  "t": "2026-11-15T14:00:35.144+00:00",
+  "t_ms": 30550,
+  "speaker": "patient",
+  "text": "Please move it."
+ },
+ {
+  "t": "2026-11-15T14:00:40.660+00:00",
+  "t_ms": 36065,
+  "speaker": "agent",
+  "text": "Your visit is moved to Monday, November 16 at 8:20 AM with Dr. Okafor at Lakeshore North. The confirmation is on your screen, and I added a calendar invite too."
+ },
+ {
+  "t": "2026-11-15T14:00:52.818+00:00",
+  "t_ms": 48223,
+  "speaker": "patient",
+  "text": "Thank you."
+ },
+ {
+  "t": "2026-11-15T14:00:55.649+00:00",
+  "t_ms": 51055,
+  "speaker": "patient",
+  "text": "Can I take ibuprofen with my blood pressure medicine?"
+ },
+ {
+  "t": "2026-11-15T14:00:57.181+00:00",
+  "t_ms": 52586,
+  "speaker": "agent",
+  "text": "I'm connecting you with our front desk now."
+ },
+ {
+  "t": "2026-11-15T14:01:00.931+00:00",
+  "t_ms": 56336,
+  "speaker": "staff",
+  "text": "Please confirm your four digit account number on the keypad."
+ },
+ {
+  "t": "2026-11-15T14:01:07.076+00:00",
+  "t_ms": 62481,
+  "speaker": "staff",
+  "text": "This is Sam at the front desk. Patient asked whether ibuprofen can be taken with blood pressure medicine. Not urgent. AI cannot give medical advice."
+ }
+]

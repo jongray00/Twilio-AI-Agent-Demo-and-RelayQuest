@@ -1,0 +1,14 @@
+{
+  "scenario": "inbound-booking",
+  "title": "Inbound booking",
+  "story": "A signed-in patient asks for a follow-up. The agent already has her record, so it greets her by name and talks it through: coverage, preferences, visit rules and clinic details first, then two open times, the booking, and the confirmation, calendar invite, care-team note and chart update. No hold music, no human.",
+  "metric": "Booked 72 seconds after the call connected",
+  "talking_points": [
+    "The pathway is three loose stages (greet, help, wrap-up). The patient is signed in, so the record is read before the first word and nobody is asked for a date of birth. The agent decides which tools to run, and every call shows up on the diagram.",
+    "Every booking goes through the same idempotent hold and book tools the rest of the clinic systems use, so a retry can never double-book.",
+    "Only date, time, clinic and provider are read back. Date of birth is never spoken or stored in events."
+  ],
+  "simulated": true,
+  "duration_ms": 103767,
+  "schedule_title": "Dr. Patel, Lakeshore North"
+}

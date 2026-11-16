@@ -1,0 +1,62 @@
+[
+  {
+    "t_ms": 21500,
+    "end_ms": 24500,
+    "speaker": "agent",
+    "text": "Thanks for calling Lakeshore Family Health. How can I help?"
+  },
+  {
+    "t_ms": 24800,
+    "end_ms": 28000,
+    "speaker": "patient",
+    "text": "I need to book a check-up for later this week."
+  },
+  {
+    "t_ms": 28300,
+    "end_ms": 31000,
+    "speaker": "agent",
+    "text": "Happy to help. Can I confirm your date of birth first?"
+  },
+  {
+    "t_ms": 31200,
+    "end_ms": 34000,
+    "speaker": "patient",
+    "text": "March 3rd, 1985."
+  },
+  {
+    "t_ms": 34500,
+    "end_ms": 38000,
+    "speaker": "agent",
+    "text": "Thanks. I have Thursday at 4:20 PM with Dr. Rivera. Shall I hold it?"
+  },
+  {
+    "t_ms": 38500,
+    "end_ms": 40500,
+    "speaker": "patient",
+    "text": "Yes please."
+  },
+  {
+    "t_ms": 41000,
+    "end_ms": 45000,
+    "speaker": "agent",
+    "text": "Booked: Thursday, November 19 at 4:20 PM at Lakeshore North."
+  },
+  {
+    "t_ms": 47000,
+    "end_ms": 49500,
+    "speaker": "patient",
+    "text": "Does that visit take my insurance?"
+  },
+  {
+    "t_ms": 50000,
+    "end_ms": 53500,
+    "speaker": "agent",
+    "text": "I'll connect you with the front desk for that question."
+  },
+  {
+    "t_ms": 54500,
+    "end_ms": 57500,
+    "speaker": "staff",
+    "text": "Front desk here, I can help with insurance."
+  }
+]

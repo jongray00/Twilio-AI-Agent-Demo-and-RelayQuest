@@ -1,0 +1,14 @@
+{
+  "scenario": "_sample",
+  "title": "Sample replay: reschedule and waitlist",
+  "story": "A reminder text, a reschedule by reply, then a scheduling call that books a slot and refills a cancellation from the waitlist. Fake data for developing the player.",
+  "metric": "Slot refilled in 14 s",
+  "talking_points": [
+    "Reminder goes out only after a consent check.",
+    "Every booking action goes through one idempotent scheduling service.",
+    "A cancelled slot is offered to the waitlist and claimed without staff effort."
+  ],
+  "simulated": true,
+  "duration_ms": 60000,
+  "schedule_title": "Clinic schedule"
+}

@@ -1,0 +1,774 @@
+[
+  {
+    "t_ms": 0,
+    "type": "call.started",
+    "component": "bland-tools",
+    "label": "Chat started",
+    "payload": {
+      "direction": "inbound",
+      "channel": "chat"
+    }
+  },
+  {
+    "t_ms": 613,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "list_appointments",
+    "payload": {
+      "request": {
+        "patient_id": 1
+      }
+    }
+  },
+  {
+    "t_ms": 616,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "list_appointments on Appointment",
+    "payload": {
+      "audit_id": 277,
+      "action": "list_appointments",
+      "resource": "Appointment",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 616,
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "list_appointments",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.3,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "count": 1,
+        "appointments": [
+          {
+            "appointment_id": 1,
+            "status": "booked",
+            "visit_type": "follow_up",
+            "slot_id": 561,
+            "start": "2026-11-12T14:40:00-06:00",
+            "display": "Thursday, November 12 at 2:40 PM with Dr. Patel at Lakeshore North"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "t_ms": 1708,
+    "type": "pathway.node",
+    "component": "llm-pathways",
+    "label": "Greet",
+    "payload": {
+      "node": "Greet"
+    }
+  },
+  {
+    "t_ms": 31344,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested check_insurance",
+    "payload": {
+      "tool": "check_insurance",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 31347,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "check_insurance",
+    "payload": {
+      "request": {
+        "patient_id": 1,
+        "visit_type": "follow_up"
+      }
+    }
+  },
+  {
+    "t_ms": 31350,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "check_insurance on Coverage",
+    "payload": {
+      "audit_id": 278,
+      "action": "check_insurance",
+      "resource": "Coverage",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 31350,
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "check_insurance",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.6,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "plan_name": "Midwest Health Choice HMO",
+        "status": "active",
+        "copay_usd": 25,
+        "message": "Your Midwest Health Choice HMO plan is active, with a $25 copay.",
+        "visit_type": "follow_up"
+      }
+    }
+  },
+  {
+    "t_ms": 31352,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested get_patient_preferences",
+    "payload": {
+      "tool": "get_patient_preferences",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 31352,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "get_patient_preferences",
+    "payload": {
+      "request": {
+        "patient_id": 1
+      }
+    }
+  },
+  {
+    "t_ms": 31357,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "get_patient_preferences on Patient",
+    "payload": {
+      "audit_id": 279,
+      "action": "get_patient_preferences",
+      "resource": "Patient",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 31357,
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "get_patient_preferences",
+    "payload": {
+      "status": 200,
+      "latency_ms": 2.5,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "preferred_provider": "Dr. Patel",
+        "preferred_clinic": "Lakeshore North",
+        "preferred_part_of_day": "morning",
+        "preferred_contact_channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 31358,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested get_visit_type_rules",
+    "payload": {
+      "tool": "get_visit_type_rules",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 31359,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "get_visit_type_rules",
+    "payload": {
+      "request": {
+        "visit_type": "follow_up"
+      }
+    }
+  },
+  {
+    "t_ms": 31360,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "get_visit_type_rules on VisitType",
+    "payload": {
+      "audit_id": 280,
+      "action": "get_visit_type_rules",
+      "resource": "VisitType",
+      "resource_id": "follow_up"
+    }
+  },
+  {
+    "t_ms": 31360,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "get_visit_type_rules",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.0,
+      "result": {
+        "ok": true,
+        "visit_type": "follow_up",
+        "specialty": "family medicine",
+        "duration_minutes": 20,
+        "eligible_providers": [
+          "Dr. Patel",
+          "Dr. Reyes",
+          "Dr. Kim",
+          "Dr. Okafor"
+        ],
+        "prep_notes": "Bring any home readings or notes since your last visit."
+      }
+    }
+  },
+  {
+    "t_ms": 31361,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested get_clinic_info",
+    "payload": {
+      "tool": "get_clinic_info",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 31361,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "get_clinic_info",
+    "payload": {
+      "request": {
+        "clinic": "north"
+      }
+    }
+  },
+  {
+    "t_ms": 31362,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "get_clinic_info on Clinic",
+    "payload": {
+      "audit_id": 281,
+      "action": "get_clinic_info",
+      "resource": "Clinic",
+      "resource_id": "Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 31362,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "get_clinic_info",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.0,
+      "result": {
+        "ok": true,
+        "clinic": "Lakeshore North",
+        "hours": "Monday to Friday, 8 AM to 5 PM",
+        "address": "4100 N Harbor Point Dr, Chicago, IL 60613",
+        "parking": "Free lot behind the building, with accessible spaces by the main door."
+      }
+    }
+  },
+  {
+    "t_ms": 31363,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested find_slots",
+    "payload": {
+      "tool": "find_slots",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 31363,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "find_slots",
+    "payload": {
+      "request": {
+        "visit_type": "follow_up",
+        "clinic": "north",
+        "provider": null,
+        "after": null,
+        "before": null,
+        "part_of_day": "afternoon"
+      }
+    }
+  },
+  {
+    "t_ms": 31370,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "find_slots on Schedule",
+    "payload": {
+      "audit_id": 282,
+      "action": "find_slots",
+      "resource": "Schedule",
+      "resource_id": null
+    }
+  },
+  {
+    "t_ms": 31371,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "find_slots",
+    "payload": {
+      "status": 200,
+      "latency_ms": 5.2,
+      "result": {
+        "ok": true,
+        "visit_type": "follow_up",
+        "count": 3,
+        "slots": [
+          {
+            "slot_id": 634,
+            "start": "2026-11-12T12:00:00-06:00",
+            "provider": "Dr. Okafor",
+            "clinic": "Lakeshore North",
+            "display": "Thursday, November 12 at 12:00 PM with Dr. Okafor at Lakeshore North"
+          },
+          {
+            "slot_id": 554,
+            "start": "2026-11-12T12:20:00-06:00",
+            "provider": "Dr. Patel",
+            "clinic": "Lakeshore North",
+            "display": "Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North"
+          },
+          {
+            "slot_id": 636,
+            "start": "2026-11-12T12:40:00-06:00",
+            "provider": "Dr. Okafor",
+            "clinic": "Lakeshore North",
+            "display": "Thursday, November 12 at 12:40 PM with Dr. Okafor at Lakeshore North"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "t_ms": 32128,
+    "type": "pathway.node",
+    "component": "llm-pathways",
+    "label": "Help: offer times",
+    "payload": {
+      "node": "Help: offer times"
+    }
+  },
+  {
+    "t_ms": 54073,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested hold_slot",
+    "payload": {
+      "tool": "hold_slot",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 54074,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "hold_slot",
+    "payload": {
+      "request": {
+        "slot_id": 554
+      }
+    }
+  },
+  {
+    "t_ms": 54076,
+    "type": "slot.held",
+    "component": "scheduling-api",
+    "label": "Slot held",
+    "payload": {
+      "slot_id": 554,
+      "expires_at": "2026-11-12T09:06:40-06:00",
+      "display": "Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 54077,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "hold_slot on Slot",
+    "payload": {
+      "audit_id": 283,
+      "action": "hold_slot",
+      "resource": "Slot",
+      "resource_id": "554"
+    }
+  },
+  {
+    "t_ms": 54077,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "hold_slot",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.9,
+      "result": {
+        "ok": true,
+        "held": true,
+        "slot_id": 554,
+        "expires_at": "2026-11-12T09:06:40-06:00",
+        "hold_seconds": 120,
+        "display": "Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North"
+      }
+    }
+  },
+  {
+    "t_ms": 54740,
+    "type": "pathway.node",
+    "component": "llm-pathways",
+    "label": "Help: confirm",
+    "payload": {
+      "node": "Help: confirm"
+    }
+  },
+  {
+    "t_ms": 71865,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested book",
+    "payload": {
+      "tool": "book",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 71866,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "book",
+    "payload": {
+      "request": {
+        "patient_id": 1,
+        "slot_id": 554,
+        "visit_type": "follow_up"
+      }
+    }
+  },
+  {
+    "t_ms": 71868,
+    "type": "appointment.booked",
+    "component": "ehr",
+    "label": "Appointment booked",
+    "payload": {
+      "appointment_id": 615,
+      "patient_id": 1,
+      "slot_id": 554,
+      "visit_type": "follow_up",
+      "display": "Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 71868,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "book on Appointment",
+    "payload": {
+      "audit_id": 284,
+      "action": "book",
+      "resource": "Appointment",
+      "resource_id": "615"
+    }
+  },
+  {
+    "t_ms": 71869,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "book",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.8,
+      "result": {
+        "ok": true,
+        "booked": true,
+        "appointment_id": 615,
+        "status": "booked",
+        "display": "Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North",
+        "message": "You're all set for Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North."
+      }
+    }
+  },
+  {
+    "t_ms": 72516,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested send_confirmation",
+    "payload": {
+      "tool": "send_confirmation",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 72516,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "send_confirmation",
+    "payload": {
+      "request": {
+        "appointment_id": 615,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 72518,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 1,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 72519,
+    "type": "confirmation.sent",
+    "component": "notifications",
+    "label": "Confirmation recorded (sms)",
+    "payload": {
+      "appointment_id": 615,
+      "channel": "sms",
+      "status": "recorded"
+    }
+  },
+  {
+    "t_ms": 72519,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "send_confirmation on Appointment",
+    "payload": {
+      "audit_id": 285,
+      "action": "send_confirmation",
+      "resource": "Appointment",
+      "resource_id": "615"
+    }
+  },
+  {
+    "t_ms": 72520,
+    "type": "tool.result",
+    "component": "notifications",
+    "label": "send_confirmation",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.8,
+      "result": {
+        "ok": true,
+        "appointment_id": 615,
+        "channel": "sms",
+        "status": "recorded",
+        "display": "Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North",
+        "message": "I've sent your confirmation."
+      }
+    }
+  },
+  {
+    "t_ms": 72522,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested add_to_calendar",
+    "payload": {
+      "tool": "add_to_calendar",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 72523,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "add_to_calendar",
+    "payload": {
+      "request": {
+        "appointment_id": 615
+      }
+    }
+  },
+  {
+    "t_ms": 72524,
+    "type": "calendar.link_created",
+    "component": "notifications",
+    "label": "Calendar invite link created",
+    "payload": {
+      "appointment_id": 615
+    }
+  },
+  {
+    "t_ms": 72525,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "add_to_calendar on Appointment",
+    "payload": {
+      "audit_id": 286,
+      "action": "add_to_calendar",
+      "resource": "Appointment",
+      "resource_id": "615"
+    }
+  },
+  {
+    "t_ms": 72525,
+    "type": "tool.result",
+    "component": "notifications",
+    "label": "add_to_calendar",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.3,
+      "result": {
+        "ok": true,
+        "appointment_id": 615,
+        "calendar_link": "https://adelaide-victory-bell-movie.trycloudflare.com/calendar/615.ics",
+        "display": "Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North",
+        "message": "I've made a calendar invite for you."
+      }
+    }
+  },
+  {
+    "t_ms": 72527,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested notify_care_team",
+    "payload": {
+      "tool": "notify_care_team",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 72527,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "notify_care_team",
+    "payload": {
+      "request": {
+        "appointment_id": 615,
+        "note": "Patient booked a follow-up appointment with Dr. Patel at Lakeshore North for Thursday, November 12 at 12:20 PM."
+      }
+    }
+  },
+  {
+    "t_ms": 72529,
+    "type": "care_team.notified",
+    "component": "care-team",
+    "label": "Note sent to Dr. Patel's care team",
+    "payload": {
+      "appointment_id": 615,
+      "team": "Dr. Patel's care team",
+      "note": "Patient booked a follow-up appointment with Dr. Patel at Lakeshore North for Thursday, November 12 at 12:20 PM."
+    }
+  },
+  {
+    "t_ms": 72530,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "notify_care_team on Appointment",
+    "payload": {
+      "audit_id": 287,
+      "action": "notify_care_team",
+      "resource": "Appointment",
+      "resource_id": "615"
+    }
+  },
+  {
+    "t_ms": 72530,
+    "type": "tool.result",
+    "component": "care-team",
+    "label": "notify_care_team",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.4,
+      "result": {
+        "ok": true,
+        "appointment_id": 615,
+        "notified": true,
+        "team": "Dr. Patel's care team",
+        "message": "I've passed a note to Dr. Patel's care team."
+      }
+    }
+  },
+  {
+    "t_ms": 72533,
+    "type": "tool.requested",
+    "component": "bland-tools",
+    "label": "Bland requested update_ehr",
+    "payload": {
+      "tool": "update_ehr",
+      "call_id": "ffc9086f-284b-4483-93c1-9c9a527b1403"
+    }
+  },
+  {
+    "t_ms": 72533,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "update_ehr",
+    "payload": {
+      "request": {
+        "appointment_id": 615
+      }
+    }
+  },
+  {
+    "t_ms": 72534,
+    "type": "ehr.synced",
+    "component": "ehr",
+    "label": "EHR record updated",
+    "payload": {
+      "appointment_id": 615,
+      "ehr_ref": "EHR-000615",
+      "status": "booked"
+    }
+  },
+  {
+    "t_ms": 72535,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "update_ehr on Appointment",
+    "payload": {
+      "audit_id": 288,
+      "action": "update_ehr",
+      "resource": "Appointment",
+      "resource_id": "615"
+    }
+  },
+  {
+    "t_ms": 72535,
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "update_ehr",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.7,
+      "result": {
+        "ok": true,
+        "synced": true,
+        "ehr_ref": "EHR-000615",
+        "appointment_id": 615
+      }
+    }
+  },
+  {
+    "t_ms": 73171,
+    "type": "pathway.node",
+    "component": "llm-pathways",
+    "label": "Wrap-up",
+    "payload": {
+      "node": "Wrap-up"
+    }
+  },
+  {
+    "t_ms": 98575,
+    "type": "pathway.node",
+    "component": "llm-pathways",
+    "label": "End call",
+    "payload": {
+      "node": "End call"
+    }
+  }
+]

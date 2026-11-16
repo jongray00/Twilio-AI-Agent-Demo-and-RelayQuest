@@ -1,0 +1,20 @@
+.superpowers/
+# secrets: copied to the server by hand, never committed
+.env
+.env.*
+!.env.example
+# local data and runtime
+backend/data/*.db
+backend/data/*.db-*
+.run/
+# dependencies and build output
+node_modules/
+.venv/
+.next/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+*.tsbuildinfo
+.DS_Store

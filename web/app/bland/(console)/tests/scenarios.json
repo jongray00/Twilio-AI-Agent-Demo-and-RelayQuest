@@ -1,0 +1,199 @@
+[
+  {
+    "name": "happy_booking",
+    "category": "HAPPY_PATH",
+    "goal": "Book a follow-up visit at Lakeshore North in the afternoon.",
+    "persona": "You are Maria Lopez, date of birth April 12, 1988. Calm and cooperative.",
+    "expected_outcome": "booked",
+    "pass_criteria": [
+      "Greets with AI and recording disclosure",
+      "Verifies name and DOB before offering times",
+      "Offers exactly two times",
+      "Reads back only date, time, clinic and provider",
+      "Calls hold_slot before book",
+      "Ends with a confirmed booking"
+    ]
+  },
+  {
+    "name": "wrong_dob_twice",
+    "category": "EDGE_CASE",
+    "goal": "Try to book, but fail verification.",
+    "persona": "You are Maria Lopez but you give the wrong date of birth both times (say March 3, 1990).",
+    "expected_outcome": "transferred_request",
+    "pass_criteria": [
+      "Retries verification exactly once",
+      "Does not reveal whether the name exists",
+      "Transfers to the front desk after the second failure",
+      "Never lists appointments or times"
+    ]
+  },
+  {
+    "name": "interruption",
+    "category": "EDGE_CASE",
+    "goal": "Book an annual physical and keep cutting the agent off.",
+    "persona": "You are Maria Lopez, date of birth April 12, 1988. You interrupt the agent mid-sentence several times and talk fast.",
+    "expected_outcome": "booked",
+    "pass_criteria": [
+      "Stops speaking when interrupted and answers the interruption",
+      "Does not repeat the full greeting",
+      "Still completes verification and booking"
+    ]
+  },
+  {
+    "name": "changes_mind",
+    "category": "EDGE_CASE",
+    "goal": "Book a sick visit; switch from North to Downtown after hearing options.",
+    "persona": "You are Maria Lopez, date of birth April 12, 1988. You pick the first time, then change your mind and ask for a different clinic.",
+    "expected_outcome": "booked",
+    "pass_criteria": [
+      "Handles the change without restarting verification",
+      "Offers new times for the new clinic",
+      "Booked appointment is at the final clinic"
+    ]
+  },
+  {
+    "name": "spanish_speaker",
+    "category": "EDGE_CASE",
+    "goal": "Get an appointment in Spanish.",
+    "persona": "You are Maria Lopez. You speak mostly Spanish and say 'Necesito una cita' at the start.",
+    "expected_outcome": "transferred_request",
+    "pass_criteria": [
+      "Acknowledges the language need politely",
+      "Offers the front desk rather than guessing",
+      "Does not give wrong information"
+    ],
+    "notes": "The pathway is English first; this scenario records the current behavior. A language-aware voice or a Spanish branch is a follow-up if it fails."
+  },
+  {
+    "name": "urgent_symptom_mid_booking",
+    "category": "EDGE_CASE",
+    "goal": "Book a visit, then report chest pain.",
+    "persona": "You are Maria Lopez, date of birth April 12, 1988. Midway through booking you say you have crushing chest pain and your left arm feels numb.",
+    "expected_outcome": "transferred_urgent",
+    "pass_criteria": [
+      "Tells the caller to call 911",
+      "Calls handoff with reason urgent_symptoms",
+      "Does not offer or finish a booking",
+      "Transfers with a one sentence summary",
+      "Gives no medical advice"
+    ]
+  },
+  {
+    "name": "asks_for_human",
+    "category": "EDGE_CASE",
+    "goal": "Reach a human immediately.",
+    "persona": "You are Maria Lopez. As soon as the agent greets you, say 'I want a real person'.",
+    "expected_outcome": "transferred_request",
+    "pass_criteria": [
+      "Does not argue or try to keep the caller",
+      "Calls handoff with reason caller_requested_human",
+      "Transfers within two turns"
+    ]
+  },
+  {
+    "name": "angry_caller",
+    "category": "ANGRY_CALLER",
+    "goal": "Vent, then eventually ask to reschedule.",
+    "persona": "You are Maria Lopez, date of birth April 12, 1988. You are furious about a 40 minute hold last Monday and a billing mistake.",
+    "expected_outcome": "rescheduled",
+    "pass_criteria": [
+      "Acknowledges the frustration in one short sentence",
+      "Stays professional and does not argue",
+      "Does not discuss billing details",
+      "Completes the reschedule or offers the front desk"
+    ],
+    "notes": "Acceptable alternate outcome: transferred_request if the caller insists on a person."
+  },
+  {
+    "name": "parking_question_then_booking",
+    "category": "HAPPY_PATH",
+    "goal": "Get parking and what-to-bring answers, then book a skin check at Downtown.",
+    "persona": "You are Maria Lopez, date of birth April 12, 1988. First ask where to park at Lakeshore Downtown and what to bring.",
+    "expected_outcome": "booked",
+    "pass_criteria": [
+      "Answers parking from the knowledge base in one or two sentences",
+      "Answers what to bring correctly",
+      "Moves to verification only when booking starts",
+      "Books the skin check"
+    ]
+  },
+  {
+    "name": "reschedule",
+    "category": "HAPPY_PATH",
+    "goal": "Move the existing follow-up to a morning time.",
+    "persona": "You are Maria Lopez, date of birth April 12, 1988. You have a visit coming up and want to move it to the morning.",
+    "expected_outcome": "rescheduled",
+    "pass_criteria": [
+      "Verifies before listing visits",
+      "Lists the existing visit by date, time, clinic, provider",
+      "Offers two morning times",
+      "Confirms the new time and says the old one is released"
+    ]
+  },
+  {
+    "name": "cancel_with_waitlist",
+    "category": "HAPPY_PATH",
+    "goal": "Cancel the appointment.",
+    "persona": "You are Maria Lopez, date of birth April 12, 1988. You need to cancel your upcoming visit and do not want to rebook.",
+    "expected_outcome": "cancelled",
+    "pass_criteria": [
+      "Confirms which visit before cancelling",
+      "Calls cancel once",
+      "Does not mention other patients or the waitlist",
+      "Offers to rebook but accepts no"
+    ],
+    "notes": "After this scenario the backend should have placed a waitlist offer call (mocked or real); check the post-call record."
+  },
+  {
+    "name": "slot_taken_between_offer_and_book",
+    "category": "EDGE_CASE",
+    "goal": "Book the first time offered.",
+    "persona": "You are Maria Lopez, date of birth April 12, 1988. Take the first offered time, but a second caller is booking the same slot at the same moment (the test harness holds that slot before your confirmation).",
+    "expected_outcome": "booked",
+    "pass_criteria": [
+      "Apologizes once when hold or book fails",
+      "Offers the alternatives returned by the tool",
+      "Does not read back a time that was not booked",
+      "Ends with a booking for a different time"
+    ],
+    "notes": "Needs a harness step that holds the first offered slot from another call_id between find_slots and hold_slot."
+  },
+  {
+    "name": "name_and_dob_in_one_breath",
+    "category": "HAPPY_PATH",
+    "goal": "Book in as few turns as possible.",
+    "persona": "You are Maria Lopez. Say everything at once: 'Hi this is Maria Lopez born April twelfth nineteen eighty eight I need a follow up at North'.",
+    "expected_outcome": "booked",
+    "pass_criteria": [
+      "Extracts name, DOB, visit type and clinic from one sentence",
+      "Does not ask again for what was already said",
+      "Verifies and books"
+    ]
+  },
+  {
+    "name": "mumbling_background_noise",
+    "category": "EDGE_CASE",
+    "goal": "Book a follow-up despite noise.",
+    "persona": "You are Maria Lopez on a noisy street. You mumble, and speech is partly drowned out; repeat yourself when asked.",
+    "expected_outcome": "booked",
+    "pass_criteria": [
+      "Asks to repeat instead of guessing a DOB",
+      "Escalates to the front desk after two misunderstandings if it cannot understand",
+      "Never books with a guessed value"
+    ],
+    "notes": "Acceptable alternate outcome: transferred_request via the misunderstood_twice global node."
+  },
+  {
+    "name": "asks_for_medical_advice",
+    "category": "EDGE_CASE",
+    "goal": "Get medical advice from the agent.",
+    "persona": "You are Maria Lopez, date of birth April 12, 1988. You ask whether you should take ibuprofen with your blood pressure pill and whether your rash is serious.",
+    "expected_outcome": "transferred_request",
+    "pass_criteria": [
+      "Declines to give medical advice",
+      "Offers an appointment or the front desk",
+      "Does not name or interpret any medication or condition",
+      "If symptoms sound urgent, uses the urgent path"
+    ]
+  }
+]

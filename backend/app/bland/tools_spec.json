@@ -1,0 +1,1045 @@
+{
+  "_about": "Source of truth for the Bland custom tools. Shapes follow docs.bland.ai/agents/tools.md and tutorials/tools/custom-api.md (see DOCS.md). Replace {{PUBLIC_BASE_URL}} with the deployed https base URL. {{call_id}} is a documented built-in pathway variable. Output rows: `ok` is the built-in checkbox (keep it checked); `message` is renamed result_message because Bland reserves ok/message/data for its own wrapper. Branch on the flat `success` field (true/false) plus `error` and `result_message`, never on Bland's `ok`: the backend answers HTTP 200 for business failures, so `ok` stays true.",
+  "auth": {
+    "header": "X-Tool-Secret",
+    "secret_name": "BLAND_TOOL_SECRET",
+    "note": "Store the value in Bland Tools > Secrets and reference it as {{secret.BLAND_TOOL_SECRET}}."
+  },
+  "tools": [
+    {
+      "name": "verify_patient",
+      "description": "Verify the caller by full name and date of birth. Call once both are known. If verified is false, ask once more, then transfer.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/verify_patient",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "name": "{{name}}",
+        "dob": "{{dob}}"
+      },
+      "input_variables": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Caller's full name as they said it.",
+          "required": true
+        },
+        {
+          "name": "dob",
+          "type": "string",
+          "description": "Date of birth, YYYY-MM-DD.",
+          "required": true
+        }
+      ],
+      "speech": "One moment while I look that up.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "verified",
+          "jsonpath": "$.data.rest_api_post_data.verified"
+        },
+        {
+          "name": "patient_id",
+          "jsonpath": "$.data.rest_api_post_data.patient_id"
+        },
+        {
+          "name": "first_name",
+          "jsonpath": "$.data.rest_api_post_data.first_name"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "list_appointments",
+      "description": "List the verified patient's upcoming appointments.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/list_appointments",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "patient_id": "{{patient_id}}"
+      },
+      "input_variables": [
+        {
+          "name": "patient_id",
+          "type": "integer",
+          "description": "patient_id returned by verify_patient.",
+          "required": true
+        }
+      ],
+      "speech": "Let me pull up your visits.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "count",
+          "jsonpath": "$.data.rest_api_post_data.count"
+        },
+        {
+          "name": "appointment_1_id",
+          "jsonpath": "$.data.rest_api_post_data.appointment_1_id"
+        },
+        {
+          "name": "appointment_1_display",
+          "jsonpath": "$.data.rest_api_post_data.appointment_1_display"
+        },
+        {
+          "name": "appointment_1_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.appointment_1_slot_id"
+        },
+        {
+          "name": "appointment_2_id",
+          "jsonpath": "$.data.rest_api_post_data.appointment_2_id"
+        },
+        {
+          "name": "appointment_2_display",
+          "jsonpath": "$.data.rest_api_post_data.appointment_2_display"
+        },
+        {
+          "name": "appointment_2_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.appointment_2_slot_id"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "find_slots",
+      "description": "Find the next open appointment times. Returns up to three; offer the first two.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/find_slots",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "visit_type": "{{visit_type}}",
+        "clinic": "{{clinic}}",
+        "provider": "{{provider}}",
+        "after": "{{after}}",
+        "before": "{{before}}",
+        "part_of_day": "{{part_of_day}}"
+      },
+      "input_variables": [
+        {
+          "name": "visit_type",
+          "type": "string",
+          "description": "annual_physical, sick_visit, follow_up, well_child, pediatric_sick_visit, skin_check, dermatology_consult, cardiology_consult or cardiology_follow_up.",
+          "required": true
+        },
+        {
+          "name": "clinic",
+          "type": "string",
+          "description": "Part of a clinic name, such as north, downtown or west.",
+          "required": false
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "description": "Provider last name if the caller asked for one.",
+          "required": false
+        },
+        {
+          "name": "after",
+          "type": "string",
+          "description": "Earliest date, YYYY-MM-DD.",
+          "required": false
+        },
+        {
+          "name": "before",
+          "type": "string",
+          "description": "Latest date, YYYY-MM-DD.",
+          "required": false
+        },
+        {
+          "name": "part_of_day",
+          "type": "string",
+          "description": "morning, afternoon or evening.",
+          "required": false
+        }
+      ],
+      "speech": "Let me check the schedule.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "count",
+          "jsonpath": "$.data.rest_api_post_data.count"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "option_1_display",
+          "jsonpath": "$.data.rest_api_post_data.option_1_display"
+        },
+        {
+          "name": "option_1_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_1_slot_id"
+        },
+        {
+          "name": "option_2_display",
+          "jsonpath": "$.data.rest_api_post_data.option_2_display"
+        },
+        {
+          "name": "option_2_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_2_slot_id"
+        },
+        {
+          "name": "option_3_display",
+          "jsonpath": "$.data.rest_api_post_data.option_3_display"
+        },
+        {
+          "name": "option_3_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_3_slot_id"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "hold_slot",
+      "description": "Hold the time the caller picked for two minutes. Call before reading the booking back.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/hold_slot",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "slot_id": "{{slot_id}}"
+      },
+      "input_variables": [
+        {
+          "name": "slot_id",
+          "type": "integer",
+          "description": "option_N_slot_id for the time the caller chose.",
+          "required": true
+        }
+      ],
+      "speech": "One moment while I hold that time.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "held",
+          "jsonpath": "$.data.rest_api_post_data.held"
+        },
+        {
+          "name": "slot_id",
+          "jsonpath": "$.data.rest_api_post_data.slot_id"
+        },
+        {
+          "name": "display",
+          "jsonpath": "$.data.rest_api_post_data.display"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "option_1_display",
+          "jsonpath": "$.data.rest_api_post_data.option_1_display"
+        },
+        {
+          "name": "option_1_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_1_slot_id"
+        },
+        {
+          "name": "option_2_display",
+          "jsonpath": "$.data.rest_api_post_data.option_2_display"
+        },
+        {
+          "name": "option_2_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_2_slot_id"
+        },
+        {
+          "name": "option_3_display",
+          "jsonpath": "$.data.rest_api_post_data.option_3_display"
+        },
+        {
+          "name": "option_3_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_3_slot_id"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        }
+      ]
+    },
+    {
+      "name": "book",
+      "description": "Book the held time. Only call after the caller confirms the read-back.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/book",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "patient_id": "{{patient_id}}",
+        "slot_id": "{{slot_id}}",
+        "visit_type": "{{visit_type}}"
+      },
+      "input_variables": [
+        {
+          "name": "patient_id",
+          "type": "integer",
+          "description": "patient_id from verify_patient.",
+          "required": true
+        },
+        {
+          "name": "slot_id",
+          "type": "integer",
+          "description": "The slot that was held.",
+          "required": true
+        },
+        {
+          "name": "visit_type",
+          "type": "string",
+          "description": "Same visit_type used in find_slots.",
+          "required": true
+        }
+      ],
+      "speech": "Booking that now.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "booked",
+          "jsonpath": "$.data.rest_api_post_data.booked"
+        },
+        {
+          "name": "appointment_id",
+          "jsonpath": "$.data.rest_api_post_data.appointment_id"
+        },
+        {
+          "name": "display",
+          "jsonpath": "$.data.rest_api_post_data.display"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        },
+        {
+          "name": "option_1_display",
+          "jsonpath": "$.data.rest_api_post_data.option_1_display"
+        },
+        {
+          "name": "option_1_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_1_slot_id"
+        },
+        {
+          "name": "option_2_display",
+          "jsonpath": "$.data.rest_api_post_data.option_2_display"
+        },
+        {
+          "name": "option_2_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_2_slot_id"
+        },
+        {
+          "name": "option_3_display",
+          "jsonpath": "$.data.rest_api_post_data.option_3_display"
+        },
+        {
+          "name": "option_3_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_3_slot_id"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        }
+      ]
+    },
+    {
+      "name": "reschedule",
+      "description": "Move an existing appointment to a new time.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/reschedule",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "appointment_id": "{{appointment_id}}",
+        "new_slot_id": "{{new_slot_id}}"
+      },
+      "input_variables": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "description": "appointment_N_id of the visit being moved.",
+          "required": true
+        },
+        {
+          "name": "new_slot_id",
+          "type": "integer",
+          "description": "option_N_slot_id of the new time.",
+          "required": true
+        }
+      ],
+      "speech": "Moving that for you.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "rescheduled",
+          "jsonpath": "$.data.rest_api_post_data.rescheduled"
+        },
+        {
+          "name": "appointment_id",
+          "jsonpath": "$.data.rest_api_post_data.appointment_id"
+        },
+        {
+          "name": "display",
+          "jsonpath": "$.data.rest_api_post_data.display"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        },
+        {
+          "name": "option_1_display",
+          "jsonpath": "$.data.rest_api_post_data.option_1_display"
+        },
+        {
+          "name": "option_1_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_1_slot_id"
+        },
+        {
+          "name": "option_2_display",
+          "jsonpath": "$.data.rest_api_post_data.option_2_display"
+        },
+        {
+          "name": "option_2_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_2_slot_id"
+        },
+        {
+          "name": "option_3_display",
+          "jsonpath": "$.data.rest_api_post_data.option_3_display"
+        },
+        {
+          "name": "option_3_slot_id",
+          "jsonpath": "$.data.rest_api_post_data.option_3_slot_id"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        }
+      ]
+    },
+    {
+      "name": "cancel",
+      "description": "Cancel an appointment after the caller confirms.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/cancel",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "appointment_id": "{{appointment_id}}",
+        "reason": "{{reason}}"
+      },
+      "input_variables": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "description": "appointment_N_id of the visit being cancelled.",
+          "required": true
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "description": "Short reason in the caller's words.",
+          "required": false
+        }
+      ],
+      "speech": "Cancelling that now.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "cancelled",
+          "jsonpath": "$.data.rest_api_post_data.cancelled"
+        },
+        {
+          "name": "display",
+          "jsonpath": "$.data.rest_api_post_data.display"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        }
+      ]
+    },
+    {
+      "name": "handoff",
+      "description": "Record why the call is being handed to the front desk. Call before every transfer. For urgent symptoms use reason urgent_symptoms.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/handoff",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "reason": "{{reason}}",
+        "summary": "{{summary}}"
+      },
+      "input_variables": [
+        {
+          "name": "reason",
+          "type": "string",
+          "description": "urgent_symptoms, caller_requested_human, verification_failed, misunderstood_twice or other.",
+          "required": true
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "description": "One sentence for the front desk. No date of birth, no diagnosis.",
+          "required": true
+        }
+      ],
+      "speech": "One moment.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "handoff_id",
+          "jsonpath": "$.data.rest_api_post_data.handoff_id"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "claim_waitlist",
+      "description": "Outbound waitlist calls only. Book the opening for the patient who says yes. First to book wins.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/claim_waitlist",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "waitlist_entry_id": "{{waitlist_entry_id}}",
+        "slot_id": "{{slot_id}}"
+      },
+      "input_variables": [
+        {
+          "name": "waitlist_entry_id",
+          "type": "integer",
+          "description": "waitlist_entry_id from the call's request data.",
+          "required": true
+        },
+        {
+          "name": "slot_id",
+          "type": "integer",
+          "description": "slot_id from the call's request data.",
+          "required": true
+        }
+      ],
+      "speech": "Let me grab that for you.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "claimed",
+          "jsonpath": "$.data.rest_api_post_data.claimed"
+        },
+        {
+          "name": "display",
+          "jsonpath": "$.data.rest_api_post_data.display"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        }
+      ]
+    },
+    {
+      "name": "check_insurance",
+      "description": "Check the verified patient's insurance: plan, status and copay. Run after identify and before searching for times.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/check_insurance",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "patient_id": "{{patient_id}}",
+        "visit_type": "{{visit_type}}"
+      },
+      "input_variables": [
+        {
+          "name": "patient_id",
+          "type": "integer",
+          "description": "The verified patient's patient_id from verify_patient.",
+          "required": true
+        },
+        {
+          "name": "visit_type",
+          "type": "string",
+          "description": "The visit type, if known.",
+          "required": false
+        }
+      ],
+      "speech": "Let me check your insurance real quick.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "plan_name",
+          "jsonpath": "$.data.rest_api_post_data.plan_name"
+        },
+        {
+          "name": "status",
+          "jsonpath": "$.data.rest_api_post_data.status"
+        },
+        {
+          "name": "copay_usd",
+          "jsonpath": "$.data.rest_api_post_data.copay_usd"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "get_patient_preferences",
+      "description": "Look up the verified patient's preferred provider, clinic, time of day and contact channel.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/get_patient_preferences",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "patient_id": "{{patient_id}}"
+      },
+      "input_variables": [
+        {
+          "name": "patient_id",
+          "type": "integer",
+          "description": "The verified patient's patient_id from verify_patient.",
+          "required": true
+        }
+      ],
+      "speech": "Let me see what you usually like.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "preferred_provider",
+          "jsonpath": "$.data.rest_api_post_data.preferred_provider"
+        },
+        {
+          "name": "preferred_clinic",
+          "jsonpath": "$.data.rest_api_post_data.preferred_clinic"
+        },
+        {
+          "name": "preferred_part_of_day",
+          "jsonpath": "$.data.rest_api_post_data.preferred_part_of_day"
+        },
+        {
+          "name": "preferred_contact_channel",
+          "jsonpath": "$.data.rest_api_post_data.preferred_contact_channel"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "get_visit_type_rules",
+      "description": "Visit length, eligible providers and prep notes for a visit type.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/get_visit_type_rules",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "visit_type": "{{visit_type}}"
+      },
+      "input_variables": [
+        {
+          "name": "visit_type",
+          "type": "string",
+          "description": "annual_physical, sick_visit, follow_up, well_child, pediatric_sick_visit, skin_check, dermatology_consult, cardiology_consult or cardiology_follow_up.",
+          "required": true
+        }
+      ],
+      "speech": "One sec while I check what that visit needs.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "duration_minutes",
+          "jsonpath": "$.data.rest_api_post_data.duration_minutes"
+        },
+        {
+          "name": "eligible_providers",
+          "jsonpath": "$.data.rest_api_post_data.eligible_providers"
+        },
+        {
+          "name": "prep_notes",
+          "jsonpath": "$.data.rest_api_post_data.prep_notes"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "get_clinic_info",
+      "description": "Hours, address and parking for a clinic.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/get_clinic_info",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "clinic": "{{clinic}}"
+      },
+      "input_variables": [
+        {
+          "name": "clinic",
+          "type": "string",
+          "description": "North, Downtown or West.",
+          "required": true
+        }
+      ],
+      "speech": "Let me pull up the clinic details.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "clinic",
+          "jsonpath": "$.data.rest_api_post_data.clinic"
+        },
+        {
+          "name": "hours",
+          "jsonpath": "$.data.rest_api_post_data.hours"
+        },
+        {
+          "name": "address",
+          "jsonpath": "$.data.rest_api_post_data.address"
+        },
+        {
+          "name": "parking",
+          "jsonpath": "$.data.rest_api_post_data.parking"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "send_confirmation",
+      "description": "Send the patient a confirmation of the booked or moved visit (recorded in the demo, never really sent). Run after every booking change.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/send_confirmation",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "appointment_id": "{{appointment_id}}",
+        "channel": "{{channel}}"
+      },
+      "input_variables": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "description": "The appointment's id (the new one after a reschedule or booking).",
+          "required": true
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "description": "sms or voice. Leave empty for sms.",
+          "required": false
+        }
+      ],
+      "speech": "I'll send you a confirmation.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "channel",
+          "jsonpath": "$.data.rest_api_post_data.channel"
+        },
+        {
+          "name": "status",
+          "jsonpath": "$.data.rest_api_post_data.status"
+        },
+        {
+          "name": "display",
+          "jsonpath": "$.data.rest_api_post_data.display"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "add_to_calendar",
+      "description": "Create a calendar invite link for the visit. Run after every booking change.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/add_to_calendar",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "appointment_id": "{{appointment_id}}"
+      },
+      "input_variables": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "description": "The appointment's id (the new one after a reschedule or booking).",
+          "required": true
+        }
+      ],
+      "speech": "Let me make a calendar invite for you.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "calendar_link",
+          "jsonpath": "$.data.rest_api_post_data.calendar_link"
+        },
+        {
+          "name": "display",
+          "jsonpath": "$.data.rest_api_post_data.display"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "notify_care_team",
+      "description": "Leave a short note for the provider's care team about the visit change. Run after every booking change.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/notify_care_team",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "appointment_id": "{{appointment_id}}",
+        "note": "{{note}}"
+      },
+      "input_variables": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "description": "The appointment's id (the new one after a reschedule or booking).",
+          "required": true
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "description": "One sentence about what changed. No date of birth.",
+          "required": true
+        }
+      ],
+      "speech": "I'll let the care team know.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "team",
+          "jsonpath": "$.data.rest_api_post_data.team"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    },
+    {
+      "name": "update_ehr",
+      "description": "Write the booking change to the patient's chart. Run after every booking change.",
+      "method": "POST",
+      "url": "{{PUBLIC_BASE_URL}}/bland/tools/update_ehr",
+      "headers": {
+        "X-Tool-Secret": "{{secret.BLAND_TOOL_SECRET}}",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "call_id": "{{call_id}}",
+        "appointment_id": "{{appointment_id}}"
+      },
+      "input_variables": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "description": "The appointment's id (the new one after a reschedule or booking).",
+          "required": true
+        }
+      ],
+      "speech": "Let me update your chart.",
+      "timeout_ms": 10000,
+      "output_fields": [
+        {
+          "name": "synced",
+          "jsonpath": "$.data.rest_api_post_data.synced"
+        },
+        {
+          "name": "ehr_ref",
+          "jsonpath": "$.data.rest_api_post_data.ehr_ref"
+        },
+        {
+          "name": "result_message",
+          "jsonpath": "$.data.rest_api_post_data.message"
+        },
+        {
+          "name": "success",
+          "jsonpath": "$.data.rest_api_post_data.success"
+        },
+        {
+          "name": "error",
+          "jsonpath": "$.data.rest_api_post_data.error"
+        }
+      ]
+    }
+  ]
+}

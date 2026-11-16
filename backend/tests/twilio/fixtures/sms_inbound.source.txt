@@ -1,0 +1,2 @@
+_source: docs example, not captured live
+Field names from https://www.twilio.com/docs/messaging/guides/webhook-request (MessageSid, SmsSid, AccountSid, MessagingServiceSid, From, To, Body, NumMedia, NumSegments). Values are synthetic.

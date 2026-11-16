@@ -1,0 +1,12 @@
+{
+  "scenario": "visitor-capture",
+  "title": "A recorded run of this demo",
+  "story": "One real visitor voice call: Maria moves her visit, the identity check is simulated, the new time is confirmed on screen, she asks a medical question, Ava hands her to the front desk, she enters account 1001 on the keypad and Sam reads the summary.",
+  "simulated": false,
+  "call": "call-CA03051eddca6d8ea5cdc6f0b5c5e48a8c",
+  "captured_at": "2026-11-15T14:02:16+00:00",
+  "duration_ms": 74784,
+  "event_count": 78,
+  "transcript_count": 11,
+  "note": "Events and Ava's lines are as captured. The front desk lines are the Studio flow's spoken text, placed at the steps that say them."
+}

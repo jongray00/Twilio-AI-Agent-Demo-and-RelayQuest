@@ -1,0 +1,80 @@
+[
+  {
+    "t_ms": 1708,
+    "end_ms": 20169,
+    "speaker": "agent",
+    "text": "Hi Maria, I'm your AI assistant and this call is recorded for quality and scheduling. You have an upcoming visit on Thursday, November 12 at 2:40 PM with Dr. Patel at Lakeshore North. Do you need to move that or is there something else I can help with?"
+  },
+  {
+    "t_ms": 21719,
+    "end_ms": 28802,
+    "speaker": "patient",
+    "text": "Hi, I'd like to book a follow-up appointment. Lakeshore North in the afternoon if you have it."
+  },
+  {
+    "t_ms": 32128,
+    "end_ms": 34435,
+    "speaker": "agent",
+    "text": "Sure, one moment while I check."
+  },
+  {
+    "t_ms": 34685,
+    "end_ms": 46608,
+    "speaker": "agent",
+    "text": "I have Thursday, November 12 at 12:00 PM with Dr. Okafor at Lakeshore North or Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North. Which do you prefer?"
+  },
+  {
+    "t_ms": 48158,
+    "end_ms": 51491,
+    "speaker": "patient",
+    "text": "The 12:20 with Dr. Patel works for me."
+  },
+  {
+    "t_ms": 54740,
+    "end_ms": 57432,
+    "speaker": "agent",
+    "text": "I have that time held for you."
+  },
+  {
+    "t_ms": 57682,
+    "end_ms": 66528,
+    "speaker": "agent",
+    "text": "I have Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North. Should I go ahead and book that for you?"
+  },
+  {
+    "t_ms": 68078,
+    "end_ms": 69744,
+    "speaker": "patient",
+    "text": "Yes, please book it."
+  },
+  {
+    "t_ms": 73171,
+    "end_ms": 75863,
+    "speaker": "agent",
+    "text": "I am booking it for you now."
+  },
+  {
+    "t_ms": 76113,
+    "end_ms": 78805,
+    "speaker": "agent",
+    "text": "All set, I'm sending your confirmation now."
+  },
+  {
+    "t_ms": 79055,
+    "end_ms": 92516,
+    "speaker": "agent",
+    "text": "The visit is now Thursday, November 12 at 12:20 PM with Dr. Patel at Lakeshore North, and I sent a confirmation, made a calendar invite and let the care team know. Is there anything else?"
+  },
+  {
+    "t_ms": 94066,
+    "end_ms": 96149,
+    "speaker": "patient",
+    "text": "No, that's everything. Thank you!"
+  },
+  {
+    "t_ms": 98575,
+    "end_ms": 101267,
+    "speaker": "agent",
+    "text": "You're welcome, Maria. Have a great day."
+  }
+]

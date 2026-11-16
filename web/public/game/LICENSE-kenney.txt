@@ -1,0 +1,19 @@
+Town tiles by Kenney (kenney.nl), CC0.
+
+Files in this folder:
+  town.png        Kenney "Tiny Town" 1.1, Tilemap/tilemap_packed.png (16x16 tiles, 12 x 11)
+  characters.png  Kenney "Tiny Dungeon", Tilemap/tilemap_packed.png (16x16 tiles, 12 x 11; character sprites, recoloured in game)
+Downloaded from https://kenney.nl/assets/tiny-town and https://kenney.nl/assets/tiny-dungeon on 2026-11-14.
+
+License: Creative Commons Zero, CC0
+http://creativecommons.org/publicdomain/zero/1.0/
+
+This content is free to use in personal, educational and commercial projects.
+Support Kenney by crediting Kenney or www.kenney.nl (this is not mandatory).
+
+CC0 1.0 Universal summary: the person who associated a work with this deed has dedicated the work to the
+public domain by waiving all of his or her rights to the work worldwide under copyright law, including all
+related and neighboring rights, to the extent allowed by law. You can copy, modify, distribute and perform
+the work, even for commercial purposes, all without asking permission.
+
+The water, gates, phone box, radio mast and effects in Lakeshore Town are drawn in code for this demo.

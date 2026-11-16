@@ -1,0 +1,56 @@
+[
+  {
+    "t_ms": 8,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Maria L.",
+    "body": "Hi Maria, it's Lakeshore Family Health. See you Friday at 2:40 PM with Dr. X. Need to move it? Text back and I'll help. Reply STOP to opt out."
+  },
+  {
+    "t_ms": 12517,
+    "direction": "inbound",
+    "from_label": "Maria L.",
+    "body": "Hi, I can't make that time anymore. Can I move it to early next week?"
+  },
+  {
+    "t_ms": 19023,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Maria L.",
+    "body": "Sure, Maria. I checked Dr. X at Lakeshore North for early next week, and these morning times are open on Monday, November 16:\n1. 8:00 AM\n2. 8:20 AM\n3. 9:00 AM\n\nWhich one works for you? Your $25 copay stays the same."
+  },
+  {
+    "t_ms": 34319,
+    "direction": "inbound",
+    "from_label": "Maria L.",
+    "body": "Actually, could you call me instead? Easier to talk it through."
+  },
+  {
+    "t_ms": 34333,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Maria L.",
+    "body": "Lakeshore Family Health: our AI assistant is calling you now. If you miss it, a team member will call you."
+  },
+  {
+    "t_ms": 99196,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "James C.",
+    "body": "Lakeshore Family Health: an earlier opening is available Friday, November 13 at 2:40 PM with Dr. X at Lakeshore North. Reply YES to take it. Ignore this message to stay on the waitlist."
+  },
+  {
+    "t_ms": 99201,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Jose R.",
+    "body": "Lakeshore Family Health: an earlier opening is available Friday, November 13 at 2:40 PM with Dr. X at Lakeshore North. Reply YES to take it. Ignore this message to stay on the waitlist."
+  },
+  {
+    "t_ms": 99206,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Susan S.",
+    "body": "Lakeshore Family Health: an earlier opening is available Friday, November 13 at 2:40 PM with Dr. X at Lakeshore North. Reply YES to take it. Ignore this message to stay on the waitlist."
+  }
+]

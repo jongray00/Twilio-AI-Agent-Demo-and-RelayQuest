@@ -1,0 +1,53 @@
+{
+  "_source": "docs example, not captured live (superseded for shape by live_post_call.json)",
+  "_docs": "https://docs.bland.ai/tutorials/post-call-webhooks.md (field list); values are synthetic",
+  "call_id": "12345678-1234-1234-1234-123456789012",
+  "c_id": "12345678-1234-1234-1234-123456789012",
+  "call_length": 1.4,
+  "to": "+15550100100",
+  "from": "+15550100001",
+  "completed": true,
+  "created_at": "2026-11-11T16:00:00.000+00:00",
+  "started_at": "2026-11-11T16:00:02.000Z",
+  "end_at": "2026-11-11T16:01:26.000Z",
+  "inbound": true,
+  "queue_status": "complete",
+  "max_duration": 5,
+  "error_message": null,
+  "variables": {
+    "from": "+15550100001",
+    "to": "+15550100100"
+  },
+  "answered_by": "human",
+  "record": true,
+  "recording_url": "https://example.invalid/recording.mp3",
+  "metadata": {},
+  "summary": "Caller booked a follow-up visit.",
+  "price": 0.12,
+  "call_ended_by": "ASSISTANT",
+  "status": "completed",
+  "pathway_id": "b71c4c5c-0000-0000-0000-000000000000",
+  "pathway_tags": [
+    "Greeting",
+    "Verify",
+    "Book",
+    "Wrap-up"
+  ],
+  "concatenated_transcript": "assistant: Thanks for calling Lakeshore.\nuser: I need a follow-up.",
+  "transcripts": [
+    {
+      "id": 1,
+      "user": "assistant",
+      "text": "Thanks for calling Lakeshore.",
+      "created_at": "2026-11-11T16:00:03.000000+00:00"
+    },
+    {
+      "id": 2,
+      "user": "user",
+      "text": "I need a follow-up.",
+      "created_at": "2026-11-11T16:00:07.000000+00:00"
+    }
+  ],
+  "corrected_duration": "84",
+  "disposition_tag": "COMPLETED_ACTION"
+}

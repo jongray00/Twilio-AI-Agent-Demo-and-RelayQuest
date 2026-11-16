@@ -1,0 +1,40 @@
+{
+  "title": "Clinic schedule",
+  "rows": [
+    {
+      "slot_id": "s1",
+      "time": "9:00 AM",
+      "provider": "Dr. Rivera",
+      "label": "Pat Example",
+      "status": "booked"
+    },
+    {
+      "slot_id": "s2",
+      "time": "10:40 AM",
+      "provider": "Dr. Chen",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": "s3",
+      "time": "2:40 PM",
+      "provider": "Dr. Rivera",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": "s4",
+      "time": "4:20 PM",
+      "provider": "Dr. Rivera",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": "s5",
+      "time": "9:20 AM (Fri)",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    }
+  ]
+}

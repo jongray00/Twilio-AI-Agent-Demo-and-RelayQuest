@@ -1,0 +1,76 @@
+[
+  {
+    "t_ms": 4,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Maria L.",
+    "body": "Lakeshore Family Health: reminder of your visit Thu Nov 12 at 2:40 PM at Lakeshore North. Reply C to confirm, R to reschedule, X to cancel. Reply STOP to opt out."
+  },
+  {
+    "t_ms": 12995,
+    "direction": "inbound",
+    "from_label": "Maria L.",
+    "body": "X"
+  },
+  {
+    "t_ms": 13013,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Maria L.",
+    "body": "Lakeshore Family Health: your visit on Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North is cancelled. Call us any time to book a new one."
+  },
+  {
+    "t_ms": 13020,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "James C.",
+    "body": "Lakeshore Family Health: an earlier opening is available Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North. Reply YES to take it. Ignore this message to stay on the waitlist."
+  },
+  {
+    "t_ms": 13026,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Danielle J.",
+    "body": "Lakeshore Family Health: an earlier opening is available Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North. Reply YES to take it. Ignore this message to stay on the waitlist."
+  },
+  {
+    "t_ms": 13031,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Heather S.",
+    "body": "Lakeshore Family Health: an earlier opening is available Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North. Reply YES to take it. Ignore this message to stay on the waitlist."
+  },
+  {
+    "t_ms": 13037,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Kevin S.",
+    "body": "Lakeshore Family Health: an earlier opening is available Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North. Reply YES to take it. Ignore this message to stay on the waitlist."
+  },
+  {
+    "t_ms": 27495,
+    "direction": "inbound",
+    "from_label": "James C.",
+    "body": "YES"
+  },
+  {
+    "t_ms": 27510,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "James C.",
+    "body": "Lakeshore Family Health: you are booked for Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North. Your visit on Thursday, November 19 at 9:20 AM with Dr. X at Lakeshore North was released."
+  },
+  {
+    "t_ms": 43995,
+    "direction": "inbound",
+    "from_label": "Danielle J.",
+    "body": "YES"
+  },
+  {
+    "t_ms": 44003,
+    "direction": "outbound",
+    "from_label": "Lakeshore Family Health",
+    "to_label": "Danielle J.",
+    "body": "Sorry, that opening was already filled. You're still on the waitlist."
+  }
+]

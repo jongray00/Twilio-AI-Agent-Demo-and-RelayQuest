@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #1b2b2d;
+  --color-primary: #0f5257;
+  --color-primary-dark: #0a3b3f;
+  --color-accent: #2a9d8f;
+  /* Accent as text: #2a9d8f is 3.32:1 on white; this is 5.75:1 on white, 4.88:1 on accent/15. Fills keep --color-accent. */
+  --color-accent-text: #1b7268;
+  --color-panel: #f3f5f6;
+  --color-panel-border: #e1e6e8;
+  --color-muted: #5b6b6e;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Unlayered so it beats the utility layer: every text-accent uses the AA-safe token, bg-accent/border-accent are untouched. */
+.text-accent {
+  color: var(--color-accent-text);
+}
+
+/* Replay player: the node what/why panel overlays the diagram instead of reflowing it. */
+.replay-overlay aside {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 20;
+  max-height: 65%;
+  overflow-y: auto;
+}
+@media (min-width: 640px) {
+  .replay-overlay aside {
+    left: auto;
+    width: min(20rem, calc(100% - 1rem));
+  }
+}
+
+/* Activity feed: a new line slides in at the top. */
+@keyframes feed-in {
+  from { opacity: 0; transform: translateY(-6px); background: #e3f4f1; }
+  to { opacity: 1; transform: none; background: transparent; }
+}
+.feed-in { animation: feed-in 600ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .feed-in { animation: none; } }

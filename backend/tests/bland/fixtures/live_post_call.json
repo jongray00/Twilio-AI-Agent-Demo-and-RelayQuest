@@ -1,0 +1,241 @@
+{
+ "_source": "captured live 2026-11-10 via GET /v1/calls/{call_id} for a real outbound call that Jon answered (73 s). This is the call-details response; the post-call webhook body itself was not stored. Phone numbers scrubbed, recording url and variable snapshots elided.",
+ "_stored_webhook_record": {
+  "status": "completed",
+  "outcome": "transferred_request",
+  "duration_s": 73.0,
+  "disposition_tag": "NEEDS_MORE_INFO",
+  "note": "read from our bland_call table; disposition_tag was in the webhook but is NOT in the GET response"
+ },
+ "call_id": "fc5fe018-bff5-4fc0-82fd-097819f87c6e",
+ "c_id": "fc5fe018-bff5-4fc0-82fd-097819f87c6e",
+ "redaction": [],
+ "created_at": "2026-11-10T18:00:14.937Z",
+ "updated_at": "2026-11-10T18:01:48.401Z",
+ "call_length": 1.21666666666667,
+ "to": "(555) 01x-xxxx",
+ "from": "(555) 01x-xxxx",
+ "inbound": false,
+ "max_duration": 2,
+ "metadata": {
+  "demo": "lakeshore"
+ },
+ "variables": {
+  "now": "Tuesday, November 10, 2026 10:00 AM",
+  "now_utc": "Tuesday, November 10, 2026 6:00 PM",
+  "short_from": "<scrubbed>",
+  "short_to": "<scrubbed>",
+  "from": "<scrubbed>",
+  "to": "<scrubbed>",
+  "call_id": "fc5fe018-bff5-4fc0-82fd-097819f87c6e",
+  "phone_number": "<scrubbed>",
+  "language": "English",
+  "metadata": {
+   "demo": "lakeshore"
+  },
+  "timestamp": "2026-11-10T10:00:27-08:00",
+  "timezone": "America/Los_Angeles",
+  "direction": "outbound",
+  "visit_type": null,
+  "clinic": null,
+  "part_of_day": null,
+  "name": "Santa Claus",
+  "dob": null,
+  "BlandStatusCode": 200,
+  "verified": null,
+  "patient_id": null,
+  "first_name": null,
+  "success": true,
+  "error": null,
+  "result_message": "I'm connecting you with our front desk team.",
+  "handoff_id": 1,
+  "media_plane": "bland",
+  "media_plane_node": "10.14.69.246:8085"
+ },
+ "start_time": null,
+ "completed": true,
+ "queue_status": "complete",
+ "error_message": null,
+ "answered_by": "human",
+ "batch_id": null,
+ "started_at": "2026-11-10T18:00:18.000Z",
+ "record": true,
+ "recording_url": "<recording-url>",
+ "summary": "The caller requested to reschedule an appointment. The agent attempted to verify identity by asking for the caller's full name and date of birth, but the initial details provided (\"Dan Gray\" and incomplete numbers) did not match any records. The caller then jokingly identified as \"Santa Claus\" and provided a birthdate of December 25, 1990, which the system ignored as it was already transferring the call. The AI assistant proceeded to connect the caller to a human agent without successfully verifying the correct patient details.",
+ "local_dialing": false,
+ "price": 0.171,
+ "call_ended_by": "USER",
+ "analysis": null,
+ "analysis_schema": null,
+ "transferred_to": null,
+ "transferred_at": null,
+ "pathway_tags": [],
+ "status": "completed",
+ "recording_expiration": null,
+ "pathway_id": "6dd32e7f-5e78-47ec-8abc-12f9e75f9619",
+ "citation_schema_ids": [],
+ "disposition_ids": [],
+ "agent_experiment_id": null,
+ "external_id": null,
+ "agent_version_id": null,
+ "warm_transfer_call": null,
+ "is_proxy_agent_call": false,
+ "persona_id": null,
+ "contact_id": null,
+ "warm_transfer_calls": null,
+ "pathway_version": 1,
+ "pathway_logs": [
+  {
+   "role": null,
+   "text": null,
+   "decision": null,
+   "pathway_info": null,
+   "created_at": "2026-11-10T18:00:27.352Z",
+   "chosen_node_id": "greeting",
+   "tag": null
+  },
+  {
+   "role": null,
+   "text": null,
+   "decision": null,
+   "pathway_info": "<elided: variables snapshot>",
+   "created_at": "2026-11-10T18:00:27.352Z",
+   "chosen_node_id": null,
+   "tag": null
+  },
+  {
+   "role": "user",
+   "text": "<Call Connected>",
+   "decision": null,
+   "pathway_info": null,
+   "created_at": "2026-11-10T18:00:27.354Z",
+   "chosen_node_id": null,
+   "tag": null
+  },
+  {
+   "role": null,
+   "text": null,
+   "decision": null,
+   "pathway_info": "<elided: variables snapshot>",
+   "created_at": "2026-11-10T18:00:27.355Z",
+   "chosen_node_id": null,
+   "tag": null
+  },
+  {
+   "role": null,
+   "text": null,
+   "decision": "{\"Global Prompt\":\"\",\"Current Node Prompt/Text\":\"Thanks for calling Lakeshore Family Health. I'm an AI assistant, and this call is recorded for quality and scheduling. How can I help you today?\",\"Dialogue Example\":\"\",\"Current Node Name\":\"Greeting\",\"Current Node ID\":\"greeting\",\"Conversation History\":[{\"role\":\"user\",\"content\":\"<Call Connected>\"}],\"Condition Achieved\":false,\"Chosen Pathway\":\"N/A\",\"Previous Node ID\":\"N/A\",\"Previous Node Name\":\"N/A\",\"Current Node Temperature\":0.2,\"Current Variables\":{\"to\":\"(555) 01x-xxxx\",\"now\":\"Tuesday, November 10, 2026 10:00 AM\",\"from\":\"(555) 01x-xxxx\",\"callID\":\"fc5fe018-bff5-4fc0-82fd-097819f87c6e\",\"call_id\":\"fc5fe018-bff5-4fc0-82fd-097819f87c6e\",\"channel\":\"voice\",\"now_utc\":\"Tuesday, November 10, 2026 6:00 PM\",\"language\":\"English\",\"metadata\":{\"demo\":\"lakeshore\"},\"short_to\":\"(555) 01x-xxxx\",\"timezone\":\"America/Los_Angeles\",\"direction\":\"outbound\",\"timestamp\":\"2026-11-10T10:00:27-08:00\",\"short_from\":\"(555) 01x-xxxx\",\"phone_number\":\"(555) 01x-xxxx\",\"channel_group\":\"voice\",\"conversation_channel\":\"voice\"},\"Is Looping\":false,\"Assistant Response\":\"Thanks for calling Lakeshore Family Health. I'm an AI assistant, and this call is recorded for quality and scheduling. How can I help you today?\"}",
+   "pathway_info": null,
+   "created_at": "2026-11-10T18:00:27.359Z",
+   "chosen_node_id": null,
+   "tag": null
+  },
+  {
+   "role": null,
+   "text": null,
+   "decision": null,
+   "pathway_info": "<elided: variables snapshot>",
+   "created_at": "2026-11-10T18:00:27.684Z",
+   "chosen_node_id": null,
+   "tag": null
+  },
+  {
+   "role": "assistant",
+   "text": "Thanks for calling Lakeshore Family Health. I'm an AI assistant, and this call is recorded for quality and scheduling. How can I help you today?",
+   "decision": null,
+   "pathway_info": null,
+   "created_at": "2026-11-10T18:00:35.957Z",
+   "chosen_node_id": null,
+   "tag": null
+  },
+  {
+   "role": "user",
+   "text": "Reschedule my appointment.",
+   "decision": null,
+   "pathway_info": null,
+   "created_at": "2026-11-10T18:00:40.516Z",
+   "chosen_node_id": null,
+   "tag": null
+  }
+ ],
+ "is_canary": false,
+ "concatenated_transcript": "assistant: Thanks for calling Lakeshore Family Health. I'm an AI assistant, and this call is recorded for quality and scheduling. How can I help you today? \n user: Reschedule my appointment. \n assistant: I can help with that. May I have your full name and date of birth? \n user: Dan Gray. \n assistant: Thanks, Dan. And- \n user: One one. One one. \n assistant: I'm looking that up. I wasn't able to match those details. Could you please provide your full name and date of birth again? \n user: Full name is Santa Claus. \n assistant: I'm looking that up. I'm checking that now. Connecting you now. One moment. \n user: My birthday is twelve twenty five nineteen ninety. <Block interruptions enabled. This message was ignored> \n assistant: Connecting you now. One moment. \n assistant: Connecting you now. One moment. \n ",
+ "transcripts": [
+  {
+   "id": 1100034390,
+   "user": "assistant",
+   "text": "Thanks for calling Lakeshore Family Health. I'm an AI assistant, and this call is recorded for quality and scheduling. How can I help you today?",
+   "created_at": "2026-11-10T18:00:29.396Z"
+  },
+  {
+   "id": 1100035422,
+   "user": "user",
+   "text": "Reschedule my appointment.",
+   "created_at": "2026-11-10T18:00:40.516Z"
+  },
+  {
+   "id": 1100035943,
+   "user": "assistant",
+   "text": "I can help with that. May I have your full name and date of birth?",
+   "created_at": "2026-11-10T18:00:45.828Z"
+  },
+  {
+   "id": 1100036372,
+   "user": "user",
+   "text": "Dan Gray.",
+   "created_at": "2026-11-10T18:00:50.593Z"
+  },
+  {
+   "id": 1100036587,
+   "user": "assistant",
+   "text": "Thanks, Dan. And-",
+   "created_at": "2026-11-10T18:00:52.927Z"
+  },
+  {
+   "id": 1100036974,
+   "user": "user",
+   "text": "One one. One one.",
+   "created_at": "2026-11-10T18:00:57.174Z"
+  },
+  {
+   "id": 1100037063,
+   "user": "assistant",
+   "text": "I'm looking that up. I wasn't able to match those details. Could you please provide your full name and date of birth again?",
+   "created_at": "2026-11-10T18:00:58.077Z"
+  },
+  {
+   "id": 1100038059,
+   "user": "user",
+   "text": "Full name is Santa Claus.",
+   "created_at": "2026-11-10T18:01:08.902Z"
+  },
+  {
+   "id": 1100038191,
+   "user": "assistant",
+   "text": "I'm looking that up. I'm checking that now. Connecting you now. One moment.",
+   "created_at": "2026-11-10T18:01:10.321Z"
+  },
+  {
+   "id": 1100038471,
+   "user": "user",
+   "text": "My birthday is twelve twenty five nineteen ninety. <Block interruptions enabled. This message was ignored>",
+   "created_at": "2026-11-10T18:01:13.266Z"
+  },
+  {
+   "id": 1100039582,
+   "user": "assistant",
+   "text": "Connecting you now. One moment.",
+   "created_at": "2026-11-10T18:01:24.427Z"
+  },
+  {
+   "id": 1100040955,
+   "user": "assistant",
+   "text": "Connecting you now. One moment.",
+   "created_at": "2026-11-10T18:01:36.778Z"
+  }
+ ],
+ "dispositions": [],
+ "voice_id": "29158307-9893-4149-8a75-bc9ce313d64e",
+ "agent_dispositions": [],
+ "_pathway_logs_note": "real list of 51 dicts (docs say string or null); first 8 kept, pathway_info elided"
+}

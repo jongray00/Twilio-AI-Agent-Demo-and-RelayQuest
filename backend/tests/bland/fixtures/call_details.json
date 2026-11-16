@@ -1,0 +1,45 @@
+{
+  "_source": "docs example, not captured live",
+  "_docs": "https://docs.bland.ai/api-v1/get/calls-id.md (example JSON and field table); values synthetic",
+  "call_id": "12345678-1234-1234-1234-123456789012",
+  "call_length": 0.75,
+  "started_at": "2026-11-11T16:00:00+00:00",
+  "end_at": "2026-11-11T16:00:45.000Z",
+  "status": "completed",
+  "queue_status": "complete",
+  "answered_by": "human",
+  "summary": "Caller asked about parking.",
+  "concatenated_transcript": "user: Hello? \n assistant: Hi there!",
+  "transcripts": [
+    {
+      "id": 7395694,
+      "created_at": "2026-11-11T16:00:03.568385+00:00",
+      "text": "Thanks for calling Lakeshore Family Health. This call may be recorded. How can I help?",
+      "user": "assistant"
+    },
+    {
+      "id": 7395695,
+      "created_at": "2026-11-11T16:00:11.100000+00:00",
+      "text": "Hi, I need to book a follow-up.",
+      "user": "user"
+    },
+    {
+      "id": 7395696,
+      "created_at": "2026-11-11T16:00:14.000000+00:00",
+      "text": "tool call",
+      "user": "agent-action"
+    }
+  ],
+  "variables": {
+    "from": "+15550100001",
+    "to": "+15550100100"
+  },
+  "metadata": {},
+  "recording_url": "https://example.invalid/recording.wav",
+  "pathway_id": "b1693602-c05e-4b5c-b187-d0189a42aebf",
+  "pathway_logs": null,
+  "pathway_version": 1,
+  "error_message": null,
+  "corrected_duration": "45",
+  "inbound": true
+}

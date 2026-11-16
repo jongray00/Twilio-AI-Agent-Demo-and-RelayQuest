@@ -1,0 +1,381 @@
+[
+  {
+    "id": 522,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:04.444+00:00",
+    "type": "studio.started",
+    "component": "studio",
+    "label": "Flow started",
+    "payload": {
+      "status": "active",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 523,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:04.470+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "Trigger -> ask_account",
+    "payload": {
+      "kind": "incomingCall",
+      "status": "transitioned",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 526,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:08.934+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "ask_account -> lookup_account",
+    "payload": {
+      "kind": "keypress",
+      "status": "transitioned",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 524,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:09.166+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "read on patient",
+    "payload": {
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 525,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:09.166+00:00",
+    "type": "crm.lookup",
+    "component": "crm",
+    "label": "Account lookup",
+    "payload": {
+      "kind": "vip",
+      "status": 200,
+      "latency_ms": 3.1,
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 528,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:09.471+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "lookup_account -> route_by_tier",
+    "payload": {
+      "kind": "success",
+      "status": "transitioned",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 527,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:09.490+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "route_by_tier -> say_connecting",
+    "payload": {
+      "kind": "match",
+      "status": "transitioned",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 529,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:13.351+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "say_connecting -> connect_staff",
+    "payload": {
+      "kind": "audioComplete",
+      "status": "transitioned",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 530,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:13.570+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "connect_staff -> check_staff_answered",
+    "payload": {
+      "kind": "callCompleted",
+      "status": "transitioned",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 531,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:13.572+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "check_staff_answered -> say_staff_unavailable",
+    "payload": {
+      "kind": "noMatch",
+      "status": "transitioned",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 532,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:25.856+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "say_staff_unavailable -> check_has_link",
+    "payload": {
+      "kind": "audioComplete",
+      "status": "transitioned",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 534,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:25.858+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "check_has_link -> say_goodbye",
+    "payload": {
+      "kind": "noMatch",
+      "status": "transitioned",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 536,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:26.779+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "say_goodbye -> Ended",
+    "payload": {
+      "kind": "audioComplete",
+      "status": "transitioned",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 535,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:26.850+00:00",
+    "type": "studio.ended",
+    "component": "studio",
+    "label": "Flow ended (FLOW_END)",
+    "payload": {
+      "status": "ended",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 533,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:26.863+00:00",
+    "type": "call.status",
+    "component": "call",
+    "label": "completed 22 s",
+    "payload": {
+      "status": "completed",
+      "channel": "status-callback",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 537,
+    "conversation_id": "call-CA52628f82143483b5d5ae0fe83d702c90",
+    "t": "2026-11-14T22:36:27.046+00:00",
+    "type": "call.status",
+    "component": "call",
+    "label": "completed 22 s",
+    "payload": {
+      "status": "completed",
+      "channel": "event-streams",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 539,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:36.097+00:00",
+    "type": "studio.started",
+    "component": "studio",
+    "label": "Flow started",
+    "payload": {
+      "status": "active",
+      "patient_label": "Danielle J."
+    }
+  },
+  {
+    "id": 538,
+    "conversation_id": "studio-FN7cc639b65b1325996d380b10404c8065",
+    "t": "2026-11-14T22:36:36.122+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "Trigger -> ask_account",
+    "payload": {
+      "kind": "incomingCall",
+      "status": "transitioned"
+    }
+  },
+  {
+    "id": 543,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:40.584+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "ask_account -> lookup_account",
+    "payload": {
+      "kind": "keypress",
+      "status": "transitioned",
+      "patient_label": "Danielle J."
+    }
+  },
+  {
+    "id": 540,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:40.721+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "read on patient",
+    "payload": {
+      "patient_label": "Danielle J."
+    }
+  },
+  {
+    "id": 541,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:40.722+00:00",
+    "type": "crm.lookup",
+    "component": "crm",
+    "label": "Account lookup",
+    "payload": {
+      "kind": "standard",
+      "status": 200,
+      "latency_ms": 2.9,
+      "patient_label": "Danielle J."
+    }
+  },
+  {
+    "id": 542,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:40.998+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "lookup_account -> route_by_tier",
+    "payload": {
+      "kind": "success",
+      "status": "transitioned",
+      "patient_label": "Danielle J."
+    }
+  },
+  {
+    "id": 546,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:41.017+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "route_by_tier -> send_self_service_sms",
+    "payload": {
+      "kind": "match",
+      "status": "transitioned",
+      "patient_label": "Danielle J."
+    }
+  },
+  {
+    "id": 544,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:41.243+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "send_self_service_sms -> say_sms_sent",
+    "payload": {
+      "kind": "sent",
+      "status": "transitioned",
+      "patient_label": "Danielle J."
+    }
+  },
+  {
+    "id": 545,
+    "conversation_id": "sms-SM17927160d501bea36168daa5e7f9acec",
+    "t": "2026-11-14T22:36:41.575+00:00",
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "sent",
+    "payload": {
+      "status": "sent"
+    }
+  },
+  {
+    "id": 547,
+    "conversation_id": "sms-SM17927160d501bea36168daa5e7f9acec",
+    "t": "2026-11-14T22:36:45.219+00:00",
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "delivered",
+    "payload": {
+      "status": "delivered"
+    }
+  },
+  {
+    "id": 550,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:47.735+00:00",
+    "type": "studio.step",
+    "component": "studio",
+    "label": "say_sms_sent -> Ended",
+    "payload": {
+      "kind": "audioComplete",
+      "status": "transitioned",
+      "patient_label": "Danielle J."
+    }
+  },
+  {
+    "id": 549,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:47.805+00:00",
+    "type": "studio.ended",
+    "component": "studio",
+    "label": "Flow ended (FLOW_END)",
+    "payload": {
+      "status": "ended",
+      "patient_label": "Danielle J."
+    }
+  },
+  {
+    "id": 548,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:47.838+00:00",
+    "type": "call.status",
+    "component": "call",
+    "label": "completed 11 s",
+    "payload": {
+      "status": "completed",
+      "channel": "status-callback",
+      "patient_label": "Danielle J."
+    }
+  },
+  {
+    "id": 551,
+    "conversation_id": "call-CAeac4574f19763bcc92c3585e3a904186",
+    "t": "2026-11-14T22:36:48.014+00:00",
+    "type": "call.status",
+    "component": "call",
+    "label": "completed 11 s",
+    "payload": {
+      "status": "completed",
+      "channel": "event-streams",
+      "patient_label": "Danielle J."
+    }
+  }
+]

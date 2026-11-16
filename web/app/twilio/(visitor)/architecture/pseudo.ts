@@ -1,0 +1,525 @@
+// The whiteboard's code panel: real-but-trimmed code for each step of the sketch (8 to 16 lines), with the actual Twilio calls and message shapes.
+// Copied from the health app's "How it works" module (app/pseudo.ts) and extended with the browser, status and
+// fallback steps the sketch draws. Plain names, plain-English comments. Lines marked `tw` call a Twilio API or carry a Twilio message, and only those are
+// highlighted. Each step names the Twilio APIs it shows (`apis`); scripts/test-health-app.mjs checks that every
+// one of them appears on a highlighted line. The real code is in backend/app/twilio (web.py, agent.py,
+// tac_agent.py, verify.py), twilio/studio and twilio/functions.
+
+export type PseudoLine = { t: string; tw?: true };
+export type PseudoStep = {
+  id: string;
+  /** Short name for the step selector. */
+  title: string;
+  /** Where the real code lives. */
+  where: string;
+  apis: string[];
+  lines: PseudoLine[];
+};
+
+const c = (t: string): PseudoLine => ({ t });
+const tw = (t: string): PseudoLine => ({ t, tw: true });
+
+export const PSEUDO: PseudoStep[] = [
+  {
+    id: "token",
+    title: "Sign in",
+    where: "backend web.py",
+    apis: ["AccessToken", "ChatGrant", "VoiceGrant"],
+    lines: [
+      c("# POST /twilio/visitor/start: one token for chat and calls"),
+      c("def mint_token(identity: str) -> str:"),
+      tw("    token = AccessToken(ACCOUNT_SID, API_KEY_SID, API_KEY_SECRET,"),
+      c("                        identity=identity, ttl=3600)"),
+      c(""),
+      c("    # Chat: our Conversations service"),
+      tw("    token.add_grant(ChatGrant(service_sid=CONVERSATIONS_SERVICE_SID))"),
+      c("    # Calls: outgoing only, through our TwiML App"),
+      tw("    token.add_grant(VoiceGrant(outgoing_application_sid=TWIML_APP_SID,"),
+      tw("                               incoming_allow=False))"),
+      c("    return token.to_jwt()   # the secrets stay in env vars"),
+    ],
+  },
+  {
+    id: "chat-webhook",
+    title: "Message in",
+    where: "backend web.py",
+    apis: ["onMessageAdded", "X-Twilio-Signature"],
+    lines: [
+      c("# Conversations service webhook: POST /twilio/web/conversations-webhook"),
+      c("@router.post(\"/conversations-webhook\")"),
+      c("async def conversations_webhook(request: Request, background: BackgroundTasks):"),
+      tw("    check_signature(request, request.headers[\"X-Twilio-Signature\"])"),
+      c("    form = await request.form()"),
+      tw("    if form[\"EventType\"] != \"onMessageAdded\":"),
+      c("        return Response(status_code=200)"),
+      c("    # Only the visitor's own messages start a turn, never Ava's"),
+      c("    if form[\"Author\"] == visitor_identity(form[\"ConversationSid\"]):"),
+      c("        background.add_task(answer, form[\"ConversationSid\"], form[\"Body\"])"),
+      c("    return Response(status_code=200)   # reply fast; Ava answers separately"),
+    ],
+  },
+  {
+    id: "chat-turn",
+    title: "Ava thinks",
+    where: "backend agent.py",
+    apis: ["messages.create"],
+    lines: [
+      c("# One chat turn: the model plans, calls tools, then replies"),
+      c("def answer(conversation_sid: str, body: str):"),
+      c("    history = load_history(conversation_sid) + [{\"role\": \"user\", \"content\": body}]"),
+      c("    while True:"),
+      c("        step = claude.messages.create(model=MODEL, system=AVA_PROMPT,"),
+      c("                                      messages=history, tools=TOOLS, max_tokens=600)"),
+      c("        if step.stop_reason != \"tool_use\":"),
+      c("            break"),
+      c("        history += run_tools(step)   # appends tool_result blocks"),
+      c(""),
+      c("    # The reply goes back into the same Conversation"),
+      tw("    service.conversations(conversation_sid).messages.create("),
+      tw("        author=\"Ava\", body=text_of(step)[:1600])"),
+    ],
+  },
+  {
+    id: "tools",
+    title: "Tool calls",
+    where: "backend agent.py",
+    apis: ["handoffData"],
+    lines: [
+      c("# Tool definitions passed to the model (JSON schema)"),
+      c("TOOLS = [{"),
+      c("    \"name\": \"book\","),
+      c("    \"description\": \"Book a held slot. Only after the patient is verified.\","),
+      c("    \"input_schema\": {\"type\": \"object\","),
+      c("                     \"properties\": {\"slot_id\": {\"type\": \"integer\"}},"),
+      c("                     \"required\": [\"slot_id\"]},"),
+      c("}, ...]   # also find_slots, hold_slot, reschedule, cancel, handoff_to_front_desk"),
+      c(""),
+      c("# The model answers with a tool_use block; we reply with a tool_result"),
+      c("{\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"book\", \"input\": {\"slot_id\": 42}}"),
+      c("{\"type\": \"tool_result\", \"tool_use_id\": \"toolu_01\", \"content\": \"{\\\"booked\\\": true}\"}"),
+      c(""),
+      c("# handoff_to_front_desk ends the AI session; see the Handoff step"),
+      tw("handoff = {\"reason\": \"billing\", \"summary\": \"...\"}   # becomes handoffData"),
+    ],
+  },
+  {
+    id: "verify",
+    title: "Verify gate",
+    where: "backend verify.py",
+    apis: ["verifications.create", "verification_checks.create"],
+    lines: [
+      c("service = client.verify.v2.services(VERIFY_SERVICE_SID)"),
+      c(""),
+      c("def send_code(to: str, channel: str = \"sms\"):"),
+      tw("    return service.verifications.create(to=to, channel=channel)"),
+      c(""),
+      c("def check_code(to: str, code: str) -> bool:"),
+      tw("    check = service.verification_checks.create(to=to, code=code)"),
+      c("    return check.status == \"approved\""),
+      c(""),
+      c("# On this demo the gate is simulated for website visitors:"),
+      c("# no code is sent to anyone"),
+      c("if is_visitor(conversation_id):"),
+      c("    return mark_checked(simulated=True)"),
+    ],
+  },
+  {
+    id: "chat-reply",
+    title: "Reply out",
+    where: "backend gateway.py, web ChatPanel.tsx",
+    apis: ["messages.create", "messageAdded"],
+    lines: [
+      c("# Backend: post Ava's reply into the visitor's Conversation"),
+      c("service = client.conversations.v1.services(CONVERSATIONS_SERVICE_SID)"),
+      tw("msg = service.conversations(conversation_sid).messages.create("),
+      tw("    author=\"Ava\", body=reply[:1600])"),
+      c(""),
+      c("// Browser: the Conversations SDK pushes it over its own socket"),
+      tw("conversation.on(\"messageAdded\", (message) => {"),
+      c("  show(message.author, message.body)"),
+      c("})"),
+    ],
+  },
+  {
+    id: "twiml",
+    title: "Call answered",
+    where: "backend tac_agent.py",
+    apis: ["ConversationRelay", "conversation_relay"],
+    lines: [
+      c("# device.connect() reaches our TwiML App voice URL (POST /twilio/tac/twiml)"),
+      c("response = VoiceResponse()"),
+      c("connect = response.connect(action=f\"{PUBLIC_URL}/twilio/tac/after-relay\")"),
+      tw("connect.conversation_relay("),
+      c("    url=f\"wss://{HOST}/twilio/tac/ws\","),
+      c("    welcome_greeting=\"Thanks for calling Lakeshore. How can I help?\","),
+      c("    interruptible=\"any\")"),
+      c("return Response(str(response), media_type=\"text/xml\")"),
+      c(""),
+      c("# The TwiML Twilio receives:"),
+      tw("# <Response><Connect action=\"https://.../after-relay\">"),
+      tw("#   <ConversationRelay url=\"wss://.../ws\" interruptible=\"any\""),
+      tw("#     welcomeGreeting=\"Thanks for calling Lakeshore...\"/>"),
+      c("# </Connect></Response>"),
+    ],
+  },
+  {
+    id: "cap",
+    title: "Time limit",
+    where: "backend gateway.py",
+    apis: ["time_limit", "calls("],
+    lines: [
+      c("# A closed tab can never leave a call running:"),
+      c("# cap every website call at 5 minutes"),
+      c("def limit_call(call_sid: str, seconds: int = 300):"),
+      tw("    client.calls(call_sid).update(time_limit=seconds)"),
+      c(""),
+      c("# Called from the voice webhook, as soon as the CallSid is known"),
+      c("limit_call(form[\"CallSid\"])"),
+      c(""),
+      c("# Twilio ends the call itself when the limit passes."),
+      c("# CallStatus arrives as \"completed\" on the status callback"),
+    ],
+  },
+  {
+    id: "relay",
+    title: "Relay socket",
+    where: "Agent Connect, tac_agent.py",
+    apis: ["setup", "prompt", "interrupt", "\"text\""],
+    lines: [
+      c("# ConversationRelay sends JSON frames over the WebSocket"),
+      tw("{\"type\": \"setup\", \"callSid\": \"CA...\", \"from\": \"client:visitor_1\"}"),
+      tw("{\"type\": \"prompt\", \"voicePrompt\": \"I need to move my visit\", \"lang\": \"en-US\", \"last\": true}"),
+      tw("{\"type\": \"interrupt\", \"utteranceUntilInterrupt\": \"Sure, let me\"}   # caller talked over Ava"),
+      c(""),
+      c("# We answer token by token; Twilio speaks each one as it arrives"),
+      tw("await ws.send_json({\"type\": \"text\", \"token\": \"Sure, \", \"last\": False})"),
+      tw("await ws.send_json({\"type\": \"text\", \"token\": \"\", \"last\": True})   # end of reply"),
+    ],
+  },
+  {
+    id: "memory",
+    title: "Memory",
+    where: "Agent Connect, tac_agent.py",
+    apis: ["memory_mode", "session.conversation_id"],
+    lines: [
+      c("# Orchestrator keeps each conversation; Memory recalls the caller"),
+      c("voice = VoiceChannel(tac, ConversationRelayProviderConfig("),
+      tw("    memory_mode=\"once\",   # recall once, at the start of the call"),
+      c("    default_twiml_options=...))"),
+      c(""),
+      c("async def on_message(message: str, session, memory):"),
+      tw("    key = session.conversation_id   # one conversation per patient"),
+      c("    recalled = memory.summary if memory else \"\""),
+      c("    system = AVA_PROMPT + \"\\nWhat we know about this caller:\\n\" + recalled"),
+    ],
+  },
+  {
+    id: "agent-connect",
+    title: "Ava speaks",
+    where: "Agent Connect, tac_agent.py",
+    apis: ["on_message_ready", "send_response"],
+    lines: [
+      c("tac = TAC(config=TACConfig.from_env())   # keys come from env vars"),
+      c(""),
+      c("# Agent Connect calls this for every caller prompt"),
+      c("async def on_message(message: str, session, memory):"),
+      c("    system = await with_memory(session, memory)"),
+      c("    reply = agent_turn(session.call_sid, message, system)   # Claude + tools"),
+      tw("    await voice.send_response(session.conversation_id, reply)"),
+      c(""),
+      tw("tac.on_message_ready(on_message)"),
+      tw("tac.on_interrupt(on_interrupt)   # the caller talked over Ava"),
+    ],
+  },
+  {
+    id: "relay-end",
+    title: "Handoff",
+    where: "backend tac_agent.py",
+    apis: ["\"end\"", "handoffData", "HandoffData"],
+    lines: [
+      c("# Ava hands off: end the AI session and pass a summary along"),
+      c("data = {**handoff, \"conversation_id\": conversation_id}"),
+      tw("await ws.send_json({\"type\": \"end\", \"handoffData\": json.dumps(data)})"),
+      c(""),
+      c("# Twilio then POSTs to the <Connect action> URL"),
+      c("@router.post(\"/after-relay\")"),
+      c("def after_relay(p: dict = Depends(verify_twilio_signature)):"),
+      tw("    raw = p.get(\"HandoffData\")   # the JSON string we sent above"),
+      c("    data = json.loads(raw) if raw else {}"),
+      c("    save_for_front_desk(p[\"CallSid\"], data)"),
+      c("    return front_desk_twiml(...)   # next step: Studio"),
+    ],
+  },
+  {
+    id: "redirect",
+    title: "To Studio",
+    where: "backend tac_agent.py",
+    apis: ["redirect"],
+    lines: [
+      c("# Same call, next stop: the Studio front desk flow"),
+      c("FLOW_URL = f\"https://webhooks.twilio.com/v1/Accounts/{ACCOUNT_SID}/Flows/{FLOW_SID}\""),
+      c(""),
+      c("response = VoiceResponse()"),
+      tw("response.redirect(FLOW_URL, method=\"POST\")"),
+      c("return Response(str(response), media_type=\"text/xml\")"),
+      c(""),
+      c("# The TwiML Twilio receives:"),
+      tw("# <Response><Redirect method=\"POST\">https://webhooks.twilio.com/.../Flows/FW...</Redirect></Response>"),
+    ],
+  },
+  {
+    id: "studio-gather",
+    title: "Keypad",
+    where: "Studio flow lakeshore-front-desk",
+    apis: ["gather-input-on-call"],
+    lines: [
+      c("// Studio widget: ask for the account number on the keypad"),
+      c("{"),
+      c("  \"name\": \"ask_account\","),
+      tw("  \"type\": \"gather-input-on-call\","),
+      c("  \"properties\": {"),
+      c("    \"say\": \"Please confirm your four digit account number on the keypad.\","),
+      c("    \"number_of_digits\": 4, \"finish_on_key\": \"#\", \"timeout\": 6"),
+      c("  },"),
+      c("  \"transitions\": ["),
+      c("    { \"event\": \"keypress\", \"next\": \"front_desk\" },"),
+      c("    { \"event\": \"timeout\", \"next\": \"ask_account_retry\" }"),
+      c("  ]"),
+      c("}"),
+    ],
+  },
+  {
+    id: "studio-function",
+    title: "Run Function",
+    where: "Studio flow lakeshore-front-desk",
+    apis: ["run-function"],
+    lines: [
+      c("// Studio widget: call the front-desk Function"),
+      c("{"),
+      c("  \"name\": \"front_desk\","),
+      tw("  \"type\": \"run-function\","),
+      c("  \"properties\": {"),
+      c("    \"url\": \"https://<service>.twil.io/front-desk\","),
+      c("    \"parameters\": ["),
+      c("      { \"key\": \"account\", \"value\": \"{{widgets.ask_account.Digits}}\" },"),
+      c("      { \"key\": \"call_sid\", \"value\": \"{{trigger.call.CallSid}}\" }"),
+      c("    ]"),
+      c("  },"),
+      c("  \"transitions\": [{ \"event\": \"success\", \"next\": \"route_by_tier\" }]"),
+      c("}"),
+    ],
+  },
+  {
+    id: "function",
+    title: "Function",
+    where: "Twilio Function front-desk",
+    apis: ["exports.handler", "X-Records-Key"],
+    lines: [
+      c("// Twilio Function: asks our backend about this call"),
+      tw("exports.handler = async function (context, event, callback) {"),
+      c("  const url = new URL('/twilio/crm/front-desk', context.CRM_API_URL);"),
+      c("  url.searchParams.set('call_sid', event.call_sid);"),
+      c("  url.searchParams.set('account', event.account);"),
+      c("  try {"),
+      c("    const res = await fetch(url, {"),
+      tw("      headers: { 'X-Records-Key': context.CRM_API_KEY },   // secret from the Function env"),
+      c("    });"),
+      c("    if (!res.ok) throw new Error(`CRM answered ${res.status}`);"),
+      tw("    return callback(null, await res.json());   // { tier, summary, callback }"),
+      c("  } catch (err) {"),
+      c("    return callback(null, { tier: 'unknown' });   // Studio takes the holding branch"),
+      c("  }"),
+      c("};"),
+    ],
+  },
+  {
+    id: "studio-say",
+    title: "Front desk",
+    where: "Studio flow lakeshore-front-desk",
+    apis: ["say-play"],
+    lines: [
+      c("// Studio widget: the front desk reads the summary Ava left"),
+      c("{"),
+      c("  \"name\": \"say_summary\","),
+      tw("  \"type\": \"say-play\","),
+      c("  \"properties\": {"),
+      c("    \"say\": \"This is Sam at the front desk. {{widgets.front_desk.parsed.summary}}\","),
+      c("    \"voice\": \"Polly.Joanna-Neural\""),
+      c("  }"),
+      c("}"),
+      c("// route_by_tier sends vip and urgent here, standard to say_callback"),
+    ],
+  },
+  {
+    id: "send",
+    title: "Message out",
+    where: "web ChatPanel.tsx",
+    apis: ["Client", "sendMessage"],
+    lines: [
+      c("import { Client } from \"@twilio/conversations\";"),
+      c(""),
+      c("// Sign in with the token from /twilio/visitor/start"),
+      tw("const client = new Client(session.token);"),
+      c("client.on(\"tokenAboutToExpire\", refreshToken);"),
+      tw("const conv = await client.getConversationBySid(session.conversationSid);"),
+      c(""),
+      c("// You press Send"),
+      tw("await conv.sendMessage(text);"),
+    ],
+  },
+  {
+    id: "model",
+    title: "Ask Claude",
+    where: "backend llm/adapter.py",
+    apis: ["send_response"],
+    lines: [
+      c("# Our own adapter: the model vendor sits behind one function"),
+      c("async def stream_chat(system: str, history: list, tools: list):"),
+      c("    async with claude.messages.stream(model=MODEL, system=system,"),
+      c("                                      messages=history, tools=tools,"),
+      c("                                      max_tokens=300) as stream:"),
+      c("        async for event in stream:"),
+      c("            if event.type == \"text\":"),
+      c("                yield {\"type\": \"text\", \"text\": event.text}"),
+      c("            elif event.type == \"content_block_stop\" and is_tool_use(event):"),
+      c("                yield {\"type\": \"tool_use\", **event.content_block.model_dump()}"),
+      c(""),
+      c("# The voice path joins the words, then Agent Connect speaks them"),
+      tw("await voice.send_response(session.conversation_id, \"\".join(words))"),
+    ],
+  },
+  {
+    id: "chat-show",
+    title: "Reply shows",
+    where: "web ChatPanel.tsx",
+    apis: ["messageAdded"],
+    lines: [
+      c("// Every message added to the thread, yours or Ava's"),
+      tw("conv.on(\"messageAdded\", (message) => {"),
+      c("  setMessages((all) => [...all, {"),
+      c("    author: message.author,"),
+      c("    body: message.body,"),
+      c("    at: message.dateCreated,"),
+      c("  }]);"),
+      c("});"),
+      c(""),
+      c("// No polling: the SDK pushes it over its own WebSocket"),
+    ],
+  },
+  {
+    id: "call",
+    title: "Call starts",
+    where: "web voice.ts",
+    apis: ["Device", "connect", "sendDigits"],
+    lines: [
+      c("import { Device } from \"@twilio/voice-sdk\";"),
+      c(""),
+      c("// The same token carries a VoiceGrant for our TwiML App"),
+      tw("const device = new Device(token, { closeProtection: false });"),
+      tw("const call = await device.connect();   // asks the TwiML App what to do"),
+      c(""),
+      c("call.on(\"accept\", () => setStatus(\"connected\"));"),
+      c("call.on(\"disconnect\", () => setStatus(\"ended\"));"),
+      c(""),
+      c("// The keypad sends real tones on the same call"),
+      tw("call.sendDigits(digit);   // \"1\" ... \"9\", \"#\""),
+    ],
+  },
+  {
+    id: "voice-webhook",
+    title: "Call webhook",
+    where: "backend tac_agent.py",
+    apis: ["X-Twilio-Signature", "RequestValidator", "time_limit"],
+    lines: [
+      c("# Twilio asks the TwiML App's voice URL what to do"),
+      c("@router.post(\"/twiml\")"),
+      c("async def twiml(request: Request):"),
+      c("    raw = (await request.form()).multi_items()"),
+      tw("    sig = request.headers[\"X-Twilio-Signature\"]"),
+      tw("    if not RequestValidator(AUTH_TOKEN).validate(str(request.url), dict(raw), sig):"),
+      c("        return Response(status_code=403)   # not from Twilio"),
+      c(""),
+      c("    call_sid = dict(raw)[\"CallSid\"]"),
+      c("    # A closed tab can never leave a call running"),
+      tw("    client.calls(call_sid).update(time_limit=300)"),
+      c("    return conversation_relay_twiml()   # see Call answered"),
+    ],
+  },
+  {
+    id: "status",
+    title: "Status",
+    where: "backend feed.py",
+    apis: ["CallStatus", "Event Streams", "RequestValidator"],
+    lines: [
+      c("# Twilio reports call progress as it happens"),
+      c("@router.post(\"/call-status\")"),
+      c("async def call_status(request: Request):"),
+      c("    form = await verified_form(request)   # RequestValidator on the form"),
+      tw("    log(form[\"CallSid\"], form[\"CallStatus\"], form.get(\"CallDuration\"))"),
+      c("    return Response(status_code=200)      # a plain 200 is all Twilio needs"),
+      c(""),
+      tw("# Event Streams posts a JSON list of CloudEvents, signed over the raw body"),
+      c("@router.post(\"/event-stream\")"),
+      c("async def event_stream(request: Request):"),
+      tw("    ok = RequestValidator(AUTH_TOKEN).validate(url_with_body_sha, raw, signature)"),
+      c("    for event in json.loads(raw): record(event)   # late and out of order"),
+    ],
+  },
+  {
+    id: "fallback",
+    title: "Fallback",
+    where: "Twilio Function fallback",
+    apis: ["exports.handler", "Twilio.twiml.VoiceResponse"],
+    lines: [
+      c("// Twilio calls this when our voice URL errors, or is slow (15 s)"),
+      tw("exports.handler = function (context, event, callback) {"),
+      c("  console.log('fallback used', event.ErrorCode, event.ErrorUrl, event.CallSid);"),
+      tw("  const twiml = new Twilio.twiml.VoiceResponse();"),
+      c("  if (String(event.From).startsWith('client:visitor_')) {"),
+      c("    twiml.say('Sorry, the live demo is unavailable right now.');"),
+      c("    twiml.hangup();"),
+      c("    return callback(null, twiml);"),
+      c("  }"),
+      c("  twiml.say('Our scheduling system is unavailable, so I am connecting you with staff.');"),
+      c("  twiml.dial({ timeout: 20 }).client(context.FRONT_DESK_CLIENT);"),
+      tw("  return callback(null, twiml);"),
+      c("};"),
+    ],
+  },
+];
+
+export const PSEUDO_BY_ID = Object.fromEntries(PSEUDO.map((s) => [s.id, s])) as Record<string, PseudoStep>;
+
+/** Python and JavaScript tokens for a light syntax highlight: [kind, text] pairs covering the line (copied from app/codemap.ts). */
+export type Tok = [kind: "kw" | "str" | "com" | "num" | "fn" | "dec" | "txt", text: string];
+export type Lang = "python" | "javascript";
+
+const KW: Record<Lang, Set<string>> = {
+  python: new Set("def async await return if elif else for in not and or is None True False try except finally with as import from class raise while break continue yield lambda pass".split(" ")),
+  javascript: new Set("const let var function async await return if else try catch finally new throw exports".split(" ")),
+};
+
+/** The language a step is written in: browser and Function steps are JavaScript, the rest Python. */
+export const langOf = (s: PseudoStep): Lang => (/^(web |Twilio Function|Studio flow)/.test(s.where) ? "javascript" : "python");
+
+export function tokenize(line: string, lang: Lang): Tok[] {
+  const out: Tok[] = [];
+  const re = /(#.*$|\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(@[\w.]+)|(\b\d[\d_.]*\b)|([A-Za-z_]\w*)(?=\s*\()|([A-Za-z_]\w*)|(\s+|.)/g;
+  for (const m of line.matchAll(re)) {
+    const [t, com, str, dec, num, fn, word] = m;
+    if (com && (lang === "python" ? com.startsWith("#") : com.startsWith("//"))) out.push(["com", t]);
+    else if (com) out.push(["txt", t]);
+    else if (str) out.push(["str", t]);
+    else if (dec && lang === "python") out.push(["dec", t]);
+    else if (num) out.push(["num", t]);
+    else if (fn) out.push([KW[lang].has(fn) ? "kw" : "fn", t]);
+    else if (word) out.push([KW[lang].has(word) ? "kw" : "txt", t]);
+    else out.push(["txt", t]);
+  }
+  return out.reduce<Tok[]>((acc, tk) => {
+    const last = acc[acc.length - 1];
+    if (last && last[0] === "txt" && tk[0] === "txt") last[1] += tk[1];
+    else acc.push([tk[0], tk[1]]);
+    return acc;
+  }, []);
+}

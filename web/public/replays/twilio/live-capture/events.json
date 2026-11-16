@@ -1,0 +1,1105 @@
+[
+  {
+    "id": 868,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:10.205+00:00",
+    "type": "call.started",
+    "component": "voice-agent",
+    "label": "Call started",
+    "payload": {
+      "channel": "voice",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 869,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:10.206+00:00",
+    "type": "tac.session",
+    "component": "tac",
+    "label": "TAC session started",
+    "payload": {
+      "channel": "voice",
+      "kind": "orchestrator",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 870,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:10.208+00:00",
+    "type": "caller.identified",
+    "component": "voice-agent",
+    "label": "Caller signed in",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 871,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:10.209+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "list_appointments",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 872,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:10.215+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "list_appointments on Appointment",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 873,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:10.215+00:00",
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "list_appointments",
+    "payload": {
+      "status": 200,
+      "latency_ms": 4.4,
+      "tool": "list_appointments",
+      "ok": true,
+      "count": 1,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 874,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:22.657+00:00",
+    "type": "memory.recalled",
+    "component": "memory",
+    "label": "Memory recalled",
+    "payload": {
+      "count": 20,
+      "kind": "summaries:5",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 875,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:25.276+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "list_appointments",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 876,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:25.279+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "list_appointments on Appointment",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 877,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:25.280+00:00",
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "list_appointments",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.6,
+      "tool": "list_appointments",
+      "ok": true,
+      "count": 1,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 878,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.294+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "check_insurance",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 879,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.296+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "check_insurance on Coverage",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 880,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.297+00:00",
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "check_insurance",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.7,
+      "tool": "check_insurance",
+      "ok": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 881,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.298+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "get_patient_preferences",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 882,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.301+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "get_patient_preferences on Patient",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 883,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.302+00:00",
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "get_patient_preferences",
+    "payload": {
+      "status": 200,
+      "latency_ms": 2.4,
+      "tool": "get_patient_preferences",
+      "ok": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 884,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.302+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "get_visit_type_rules",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 885,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.303+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "get_visit_type_rules on VisitType",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 886,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.304+00:00",
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "get_visit_type_rules",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.0,
+      "tool": "get_visit_type_rules",
+      "ok": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 887,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.304+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "get_clinic_info",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 888,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.305+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "get_clinic_info on Clinic",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 889,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:26.306+00:00",
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "get_clinic_info",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.0,
+      "tool": "get_clinic_info",
+      "ok": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 890,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:27.624+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "find_slots",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 891,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:27.633+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "find_slots on Schedule",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 892,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:27.633+00:00",
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "find_slots",
+    "payload": {
+      "status": 200,
+      "latency_ms": 7.3,
+      "tool": "find_slots",
+      "ok": true,
+      "count": 3,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 893,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:28.275+00:00",
+    "type": "llm.first_token",
+    "component": "agent-llm",
+    "label": "First token",
+    "payload": {
+      "latency_ms": 6209.1,
+      "channel": "voice",
+      "count": 4,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 894,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:28.527+00:00",
+    "type": "voice.turn",
+    "component": "voice-agent",
+    "label": "Voice turn",
+    "payload": {
+      "latency_ms": 6210.5,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 895,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:30.428+00:00",
+    "type": "voice.interrupt",
+    "component": "voice-agent",
+    "label": "Caller interrupted",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 896,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:32.663+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "find_slots",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 897,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:32.670+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "find_slots on Schedule",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 898,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:32.671+00:00",
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "find_slots",
+    "payload": {
+      "status": 200,
+      "latency_ms": 5.3,
+      "tool": "find_slots",
+      "ok": true,
+      "count": 3,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 899,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:33.362+00:00",
+    "type": "llm.first_token",
+    "component": "agent-llm",
+    "label": "First token",
+    "payload": {
+      "latency_ms": 1798.7,
+      "channel": "voice",
+      "count": 2,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 900,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:33.559+00:00",
+    "type": "voice.turn",
+    "component": "voice-agent",
+    "label": "Voice turn",
+    "payload": {
+      "latency_ms": 1800.1,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 901,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:45.990+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "hold_slot",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 902,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:45.994+00:00",
+    "type": "slot.held",
+    "component": "scheduling-api",
+    "label": "Slot held",
+    "payload": {
+      "display": "Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 903,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:45.995+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "hold_slot on Slot",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 904,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:45.995+00:00",
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "hold_slot",
+    "payload": {
+      "status": 200,
+      "latency_ms": 3.3,
+      "tool": "hold_slot",
+      "ok": true,
+      "display": "Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 905,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:46.518+00:00",
+    "type": "llm.first_token",
+    "component": "agent-llm",
+    "label": "First token",
+    "payload": {
+      "latency_ms": 1429.2,
+      "channel": "voice",
+      "count": 2,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 906,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:51:46.776+00:00",
+    "type": "voice.turn",
+    "component": "voice-agent",
+    "label": "Voice turn",
+    "payload": {
+      "latency_ms": 1430.9,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 907,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:00.156+00:00",
+    "type": "verify.sent",
+    "component": "verify",
+    "label": "Code sent",
+    "payload": {
+      "channel": "call",
+      "status": "pending",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 908,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:00.667+00:00",
+    "type": "llm.first_token",
+    "component": "agent-llm",
+    "label": "First token",
+    "payload": {
+      "latency_ms": 1774.2,
+      "channel": "voice",
+      "count": 2,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 909,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:00.798+00:00",
+    "type": "voice.turn",
+    "component": "voice-agent",
+    "label": "Voice turn",
+    "payload": {
+      "latency_ms": 1775.8,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 912,
+    "conversation_id": "call-CA349b16947749c9a7113399517ce96641",
+    "t": "2026-11-14T22:52:46.304+00:00",
+    "type": "call.status",
+    "component": "call",
+    "label": "completed 45 s",
+    "payload": {
+      "status": "completed",
+      "channel": "event-streams"
+    }
+  },
+  {
+    "id": 913,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:50.754+00:00",
+    "type": "verify.checked",
+    "component": "verify",
+    "label": "Code checked",
+    "payload": {
+      "status": "approved",
+      "verified": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 914,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:51.529+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "reschedule",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 915,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:51.534+00:00",
+    "type": "appointment.rescheduled",
+    "component": "ehr",
+    "label": "Appointment rescheduled",
+    "payload": {
+      "old_display": "Monday, November 16 at 2:40 PM with Dr. X at Lakeshore North",
+      "display": "Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 916,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:51.536+00:00",
+    "type": "waitlist.offered",
+    "component": "waitlist",
+    "label": "Waitlist match",
+    "payload": {
+      "display": "Monday, November 16 at 2:40 PM with Dr. X at Lakeshore North",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "id": 917,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:51.537+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "reschedule on Appointment",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 918,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:51.537+00:00",
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "reschedule",
+    "payload": {
+      "status": 200,
+      "latency_ms": 6.5,
+      "tool": "reschedule",
+      "ok": true,
+      "display": "Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 919,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:52.839+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "send_confirmation",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 920,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:52.843+00:00",
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "channel": "sms",
+      "allowed": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 921,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:52.844+00:00",
+    "type": "confirmation.sent",
+    "component": "notifications",
+    "label": "Confirmation recorded (sms)",
+    "payload": {
+      "channel": "sms",
+      "status": "recorded",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 922,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:52.844+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "send_confirmation on Appointment",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 923,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:52.845+00:00",
+    "type": "tool.result",
+    "component": "notifications",
+    "label": "send_confirmation",
+    "payload": {
+      "status": 200,
+      "latency_ms": 3.5,
+      "tool": "send_confirmation",
+      "ok": true,
+      "display": "Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 924,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:52.848+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 925,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:52.849+00:00",
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "channel": "sms",
+      "allowed": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 926,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:52.849+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 927,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:52.849+00:00",
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.8,
+      "tool": "consent_check",
+      "ok": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 928,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.279+00:00",
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "kind": "confirmation:607",
+      "status": "queued",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 929,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.281+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "add_to_calendar",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 930,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.292+00:00",
+    "type": "calendar.link_created",
+    "component": "notifications",
+    "label": "Calendar invite link created",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 931,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.292+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "add_to_calendar on Appointment",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 932,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.293+00:00",
+    "type": "tool.result",
+    "component": "notifications",
+    "label": "add_to_calendar",
+    "payload": {
+      "status": 200,
+      "latency_ms": 10.2,
+      "tool": "add_to_calendar",
+      "ok": true,
+      "display": "Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 933,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.294+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "notify_care_team",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 934,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.296+00:00",
+    "type": "care_team.notified",
+    "component": "care-team",
+    "label": "Note sent to Dr. X's care team",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 935,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.296+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "notify_care_team on Appointment",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 936,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.297+00:00",
+    "type": "tool.result",
+    "component": "care-team",
+    "label": "notify_care_team",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.1,
+      "tool": "notify_care_team",
+      "ok": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 937,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.299+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "update_ehr",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 938,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.299+00:00",
+    "type": "ehr.synced",
+    "component": "ehr",
+    "label": "EHR record updated",
+    "payload": {
+      "status": "booked",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 939,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.300+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "update_ehr on Appointment",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 940,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.300+00:00",
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "update_ehr",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.6,
+      "tool": "update_ehr",
+      "ok": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 943,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.763+00:00",
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "sent",
+    "payload": {
+      "status": "sent",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 941,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:53.767+00:00",
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "status": "sent",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 942,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:54.359+00:00",
+    "type": "llm.first_token",
+    "component": "agent-llm",
+    "label": "First token",
+    "payload": {
+      "latency_ms": 4939.3,
+      "channel": "voice",
+      "count": 4,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 944,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:54.594+00:00",
+    "type": "voice.turn",
+    "component": "voice-agent",
+    "label": "Voice turn",
+    "payload": {
+      "latency_ms": 4940.4,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 946,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:56.037+00:00",
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "delivered",
+    "payload": {
+      "status": "delivered",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 945,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:52:56.050+00:00",
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS delivered",
+    "payload": {
+      "status": "delivered",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 947,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:02.011+00:00",
+    "type": "voice.interrupt",
+    "component": "voice-agent",
+    "label": "Caller interrupted",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 948,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:06.038+00:00",
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "send_confirmation",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 949,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:06.040+00:00",
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "channel": "sms",
+      "allowed": true,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 950,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:06.042+00:00",
+    "type": "confirmation.sent",
+    "component": "notifications",
+    "label": "Confirmation recorded (sms)",
+    "payload": {
+      "channel": "sms",
+      "status": "recorded",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 951,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:06.042+00:00",
+    "type": "audit.written",
+    "component": "audit",
+    "label": "send_confirmation on Appointment",
+    "payload": {
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 952,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:06.043+00:00",
+    "type": "tool.result",
+    "component": "notifications",
+    "label": "send_confirmation",
+    "payload": {
+      "status": 200,
+      "latency_ms": 2.5,
+      "tool": "send_confirmation",
+      "ok": true,
+      "display": "Tuesday, November 17 at 8:00 AM with Dr. X at Lakeshore North",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 953,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:06.542+00:00",
+    "type": "llm.first_token",
+    "component": "agent-llm",
+    "label": "First token",
+    "payload": {
+      "latency_ms": 1795.5,
+      "channel": "voice",
+      "count": 2,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 954,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:06.687+00:00",
+    "type": "voice.turn",
+    "component": "voice-agent",
+    "label": "Voice turn",
+    "payload": {
+      "latency_ms": 1797.0,
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 955,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:28.611+00:00",
+    "type": "call.ended",
+    "component": "voice-agent",
+    "label": "Call ended",
+    "payload": {
+      "outcome": "completed",
+      "status": "completed",
+      "reason": "other",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 956,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:28.725+00:00",
+    "type": "call.status",
+    "component": "call",
+    "label": "completed 138 s",
+    "payload": {
+      "status": "completed",
+      "channel": "status-callback",
+      "patient_label": "Maria L."
+    }
+  },
+  {
+    "id": 957,
+    "conversation_id": "call-CA56c778e0dea5bf305947e8c843896672",
+    "t": "2026-11-14T22:53:28.877+00:00",
+    "type": "call.status",
+    "component": "call",
+    "label": "completed 138 s",
+    "payload": {
+      "status": "completed",
+      "channel": "event-streams",
+      "patient_label": "Maria L."
+    }
+  }
+]

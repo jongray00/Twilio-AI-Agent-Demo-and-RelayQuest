@@ -1,0 +1,237 @@
+{
+  "description": "Lakeshore router, HTTP Request variant (synthetic data)",
+  "states": [
+    {
+      "name": "Trigger",
+      "type": "trigger",
+      "properties": {
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "transitions": [
+        {
+          "event": "incomingMessage"
+        },
+        {
+          "event": "incomingCall",
+          "next": "ask_account"
+        },
+        {
+          "event": "incomingConversationMessage"
+        },
+        {
+          "event": "incomingRequest"
+        },
+        {
+          "event": "incomingParent"
+        }
+      ]
+    },
+    {
+      "name": "ask_account",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "event": "keypress",
+          "next": "lookup_http"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout",
+          "next": "say_failed"
+        }
+      ],
+      "properties": {
+        "say": "Thanks for calling Lakeshore Family Health. This is a demo with synthetic patient data. Please enter your four digit account number.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "number_of_digits": 4,
+        "timeout": 6,
+        "finish_on_key": "#",
+        "stop_gather": true,
+        "gather_language": "en-US",
+        "speech_timeout": "auto",
+        "loop": 1,
+        "offset": {
+          "x": 400,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "lookup_http",
+      "type": "make-http-request",
+      "transitions": [
+        {
+          "event": "success",
+          "next": "check_care"
+        },
+        {
+          "event": "failed",
+          "next": "say_failed"
+        }
+      ],
+      "properties": {
+        "method": "GET",
+        "content_type": "application/x-www-form-urlencoded;charset=utf-8",
+        "url": "https://everything-fairy-quoted-busy.trycloudflare.com/twilio/crm/accounts/{{widgets.ask_account.Digits}}",
+        "parameters": [
+          {
+            "key": "records_key",
+            "value": "<CRM_API_KEY>"
+          }
+        ],
+        "offset": {
+          "x": 800,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "check_care",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "event": "noMatch",
+          "next": "check_vip"
+        },
+        {
+          "event": "match",
+          "next": "say_urgent",
+          "conditions": [
+            {
+              "friendly_name": "has_care_flag",
+              "arguments": [
+                "{{widgets.lookup_http.parsed.care_flags.size}}"
+              ],
+              "type": "greater_than",
+              "value": "0"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.lookup_http.parsed.care_flags.size}}",
+        "offset": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "check_vip",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "event": "noMatch",
+          "next": "say_standard"
+        },
+        {
+          "event": "match",
+          "next": "say_vip",
+          "conditions": [
+            {
+              "friendly_name": "is_vip",
+              "arguments": [
+                "{{widgets.lookup_http.parsed.vip}}"
+              ],
+              "type": "equal_to",
+              "value": "true"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.lookup_http.parsed.vip}}",
+        "offset": {
+          "x": 0,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_urgent",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "This account is urgent. A person would take this call.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 400,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_vip",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "This account is a VIP. A person would take this call.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 800,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_standard",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "This account is standard. A text link would go out.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 1200,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_failed",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "I could not look that account up.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 0,
+          "y": 600
+        }
+      }
+    }
+  ],
+  "initial_state": "Trigger",
+  "flags": {
+    "allow_concurrent_calls": true
+  }
+}

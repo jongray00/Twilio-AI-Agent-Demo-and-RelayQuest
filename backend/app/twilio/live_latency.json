@@ -1,0 +1,52 @@
+{
+  "measured": "2026-11-10",
+  "model": "claude-haiku-5-5 (adapter default)",
+  "what": "end of caller prompt to first text token sent to Twilio, server-side, no phone or TTS in the path",
+  "turns": 36,
+  "p50_ms": 878,
+  "p95_ms": 1792,
+  "max_ms": 4137,
+  "note": "turns that call a tool include the tool round trips before the filler token; first turn of a run includes a cold TLS connection",
+  "per_run": [
+    [
+      3997,
+      1429,
+      698,
+      696,
+      549,
+      651,
+      1427,
+      1792,
+      764,
+      878,
+      1499,
+      733,
+      777,
+      1582,
+      526,
+      1472,
+      1344,
+      1643
+    ],
+    [
+      4137,
+      1443,
+      750,
+      775,
+      590,
+      680,
+      1427,
+      817,
+      866,
+      884,
+      1639,
+      752,
+      624,
+      695,
+      687,
+      1510,
+      1396,
+      1203
+    ]
+  ]
+}

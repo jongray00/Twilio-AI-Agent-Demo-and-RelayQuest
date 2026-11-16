@@ -1,0 +1,15 @@
+{
+  "commands": {
+    "deploy": {
+      "service-name": "lakeshore-router"
+    }
+  },
+  "environments": {
+    "dev": {
+      "env": ".env.dev"
+    },
+    "stage": {
+      "env": ".env.stage"
+    }
+  }
+}

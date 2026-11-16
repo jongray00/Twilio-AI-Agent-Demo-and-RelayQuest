@@ -1,0 +1,2 @@
+_source: docs example, not captured live
+Field names from https://www.twilio.com/docs/messaging/guides/track-outbound-message-status (MessageSid, SmsSid, AccountSid, From, MessageStatus, ErrorCode on failure). The docs do not confirm To or MessagingServiceSid appear in status callbacks. Values are synthetic.

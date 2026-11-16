@@ -1,0 +1,14 @@
+{
+  "scenario": "sms-reschedule",
+  "title": "Reminder text, reschedule in a short chat",
+  "story": "A patient gets a friendly reminder, says she cannot make it, and chats with the AI agent. It checks her coverage, preferences and the clinic, offers times, moves the visit, then sends the confirmation, calendar invite, care-team note and chart update.",
+  "metric": "No-show rate: reschedules by text instead of silent no-shows",
+  "talking_points": [
+    "No reply codes: the patient answers in her own words and the agent works out what to do.",
+    "The agent runs the full checklist of tools, and every booking step uses an idempotency key from the message ID.",
+    "Consent is checked before every outbound text, and STOP is recorded as revoked consent."
+  ],
+  "simulated": true,
+  "duration_ms": 72267,
+  "schedule_title": "Family medicine schedule, Dr. X"
+}

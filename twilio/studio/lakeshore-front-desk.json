@@ -1,0 +1,272 @@
+{
+  "description": "Lakeshore front desk for website visitor handoffs (synthetic data)",
+  "states": [
+    {
+      "name": "Trigger",
+      "type": "trigger",
+      "properties": {
+        "offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "transitions": [
+        {
+          "event": "incomingMessage"
+        },
+        {
+          "event": "incomingCall",
+          "next": "ask_account"
+        },
+        {
+          "event": "incomingConversationMessage"
+        },
+        {
+          "event": "incomingRequest"
+        },
+        {
+          "event": "incomingParent"
+        }
+      ]
+    },
+    {
+      "name": "ask_account",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "event": "keypress",
+          "next": "front_desk"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout",
+          "next": "ask_account_retry"
+        }
+      ],
+      "properties": {
+        "say": "Please confirm your four digit account number on the keypad.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "number_of_digits": 4,
+        "timeout": 6,
+        "finish_on_key": "#",
+        "stop_gather": true,
+        "gather_language": "en-US",
+        "speech_timeout": "auto",
+        "loop": 1,
+        "offset": {
+          "x": 400,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "ask_account_retry",
+      "type": "gather-input-on-call",
+      "transitions": [
+        {
+          "event": "keypress",
+          "next": "front_desk"
+        },
+        {
+          "event": "speech"
+        },
+        {
+          "event": "timeout",
+          "next": "say_goodbye"
+        }
+      ],
+      "properties": {
+        "say": "Please confirm your four digit account number on the keypad.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "number_of_digits": 4,
+        "timeout": 6,
+        "finish_on_key": "#",
+        "stop_gather": true,
+        "gather_language": "en-US",
+        "speech_timeout": "auto",
+        "loop": 1,
+        "offset": {
+          "x": 800,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "say_goodbye",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "Sorry, I did not get an account number. Thanks for calling Lakeshore Family Health. Goodbye.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "name": "front_desk",
+      "type": "run-function",
+      "transitions": [
+        {
+          "event": "success",
+          "next": "route_by_tier"
+        },
+        {
+          "event": "fail",
+          "next": "say_holding"
+        }
+      ],
+      "properties": {
+        "service_sid": "<serverless service sid>",
+        "environment_sid": "<environment sid>",
+        "function_sid": "<function sid>",
+        "url": "<function url>",
+        "parameters": [
+          {
+            "key": "account",
+            "value": "{{widgets.ask_account_retry.Digits | default: widgets.ask_account.Digits}}"
+          },
+          {
+            "key": "call_sid",
+            "value": "{{trigger.call.CallSid}}"
+          }
+        ],
+        "offset": {
+          "x": 0,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "route_by_tier",
+      "type": "split-based-on",
+      "transitions": [
+        {
+          "event": "noMatch",
+          "next": "say_holding"
+        },
+        {
+          "event": "match",
+          "next": "say_summary",
+          "conditions": [
+            {
+              "friendly_name": "vip",
+              "arguments": [
+                "{{widgets.front_desk.parsed.tier}}"
+              ],
+              "type": "equal_to",
+              "value": "vip"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "next": "say_summary",
+          "conditions": [
+            {
+              "friendly_name": "urgent",
+              "arguments": [
+                "{{widgets.front_desk.parsed.tier}}"
+              ],
+              "type": "equal_to",
+              "value": "urgent"
+            }
+          ]
+        },
+        {
+          "event": "match",
+          "next": "say_callback",
+          "conditions": [
+            {
+              "friendly_name": "standard",
+              "arguments": [
+                "{{widgets.front_desk.parsed.tier}}"
+              ],
+              "type": "equal_to",
+              "value": "standard"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "input": "{{widgets.front_desk.parsed.tier}}",
+        "offset": {
+          "x": 400,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_summary",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "This is Sam at the front desk. {{widgets.front_desk.parsed.summary}}",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 800,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_callback",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "This is Sam at the front desk. I can call you back at {{widgets.front_desk.parsed.callback}}.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 1200,
+          "y": 300
+        }
+      }
+    },
+    {
+      "name": "say_holding",
+      "type": "say-play",
+      "transitions": [
+        {
+          "event": "audioComplete"
+        }
+      ],
+      "properties": {
+        "say": "This is Sam at the front desk. Thanks for holding.",
+        "voice": "Polly.Joanna-Neural",
+        "language": "en-US",
+        "loop": 1,
+        "offset": {
+          "x": 0,
+          "y": 600
+        }
+      }
+    }
+  ],
+  "initial_state": "Trigger",
+  "flags": {
+    "allow_concurrent_calls": true
+  }
+}

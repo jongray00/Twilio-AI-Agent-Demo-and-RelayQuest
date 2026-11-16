@@ -1,0 +1,14 @@
+{
+  "scenario": "call-me-continuity",
+  "title": "Text, then a call that already knows the context",
+  "story": "A patient starts rescheduling by text, asks for a call, and the AI agent calls with the text thread as context, verifies identity, and finishes the booking with the same tools.",
+  "metric": "Scheduling calls handled without a human",
+  "talking_points": [
+    "One conversation ID follows the patient from SMS to voice, so nobody repeats themselves.",
+    "The agent verifies name and date of birth before it shares or changes anything.",
+    "The agent uses the same scheduling tools as the text flow, with an urgent-symptom handoff to the front desk."
+  ],
+  "simulated": true,
+  "duration_ms": 120375,
+  "schedule_title": "Family medicine schedule, Dr. X"
+}

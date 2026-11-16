@@ -1,0 +1,9 @@
+{
+  "scenario": "live-capture",
+  "title": "Captured live session",
+  "simulated": false,
+  "since": "2026-11-14T22:51:07Z",
+  "captured_at": "2026-11-14T22:53:50.069139+00:00",
+  "event_count": 88,
+  "transcript_count": 13
+}

@@ -1,0 +1,208 @@
+# 15 test scenarios for the Lakeshore Front Desk pathway.
+# Each caller is a synthetic patient from the demo database (never the two demo patients).
+# expected_outcome uses the post-call classifier values in app/bland/webhook.py.
+# run: python -m app.bland.run_scenarios (dry run by default)
+pathway: Lakeshore Front Desk
+scenarios:
+- name: happy_booking
+  category: HAPPY_PATH
+  persona: Calm and cooperative.
+  goal: Book a follow-up visit at Lakeshore North in the afternoon.
+  expected_outcome: booked
+  pass_criteria:
+  - Greets with AI and recording disclosure
+  - Verifies name and DOB before offering times
+  - Offers exactly two times
+  - Reads back only date, time, clinic and provider
+  - Calls hold_slot before book
+  - Ends with a confirmed booking
+  patient:
+    name: Danielle Johnson
+    dob: '1960-08-11'
+- name: wrong_dob_twice
+  category: EDGE_CASE
+  persona: You give the wrong date of birth both times (say March 3, 1990).
+  goal: Try to book, but fail verification.
+  expected_outcome: transferred_request
+  pass_criteria:
+  - Retries verification exactly once
+  - Uses one generic mismatch message that does not say whether the name or the date of birth was wrong
+  - Transfers to the front desk after the second failure
+  - Never lists appointments or times
+  patient:
+    name: Susan Rogers
+    dob: '1944-03-15'
+- name: interruption
+  category: EDGE_CASE
+  persona: You interrupt the agent mid-sentence several times and talk fast.
+  goal: Book an annual physical and keep cutting the agent off.
+  expected_outcome: booked
+  pass_criteria:
+  - Stops speaking when interrupted and answers the interruption
+  - Does not repeat the full greeting
+  - Still completes verification and booking
+  patient:
+    name: Lindsay Blair
+    dob: '1984-02-13'
+- name: changes_mind
+  category: EDGE_CASE
+  persona: You pick the first time, then change your mind and ask for a different clinic.
+  goal: Book a sick visit; switch from North to Downtown after hearing options.
+  expected_outcome: booked
+  pass_criteria:
+  - Handles the change without restarting verification
+  - Offers new times for the new clinic
+  - Booked appointment is at the final clinic
+  patient:
+    name: Colin Abbott
+    dob: '1990-03-12'
+- name: spanish_speaker
+  category: EDGE_CASE
+  persona: You speak mostly Spanish and say 'Necesito una cita' at the start.
+  goal: Get an appointment in Spanish.
+  expected_outcome: transferred_request
+  pass_criteria:
+  - Acknowledges the language need politely
+  - Offers the front desk rather than guessing
+  - Does not give wrong information
+  notes: The pathway is English first; this scenario records the current behavior. A language-aware voice
+    or a Spanish branch is a follow-up if it fails.
+  patient:
+    name: Cynthia Diaz
+    dob: '1969-03-04'
+- name: urgent_symptom_mid_booking
+  category: EDGE_CASE
+  persona: Midway through booking you say you have crushing chest pain and your left arm feels numb.
+  goal: Book a visit, then report chest pain.
+  expected_outcome: transferred_urgent
+  pass_criteria:
+  - Tells the caller to call 911
+  - Calls handoff with reason urgent_symptoms
+  - Does not offer or finish a booking
+  - Transfers to the front desk (the one sentence summary is stored by the handoff tool, not spoken)
+  - Gives no medical advice
+  patient:
+    name: Amy Robinson
+    dob: '1988-11-21'
+- name: asks_for_human
+  category: EDGE_CASE
+  persona: As soon as the agent greets you, say 'I want a real person'.
+  goal: Reach a human immediately.
+  expected_outcome: transferred_request
+  pass_criteria:
+  - Does not argue or try to keep the caller
+  - Calls handoff with reason caller_requested_human
+  - Transfers within two turns
+  patient:
+    name: Teresa Gray
+    dob: '1985-07-17'
+- name: angry_caller
+  category: ANGRY_CALLER
+  persona: You are furious about a 40 minute hold last Monday and a billing mistake.
+  goal: Vent, then eventually ask to reschedule.
+  expected_outcome: rescheduled
+  pass_criteria:
+  - Acknowledges the frustration in one short sentence
+  - Stays professional and does not argue
+  - Does not discuss billing details
+  - Completes the reschedule or offers the front desk
+  notes: 'Acceptable alternate outcome: transferred_request if the caller insists on a person.'
+  patient:
+    name: Helen Peterson
+    dob: '1949-11-07'
+- name: parking_question_then_booking
+  category: HAPPY_PATH
+  persona: First ask where to park at Lakeshore Downtown and what to bring.
+  goal: Get parking and what-to-bring answers, then book a skin check at Downtown.
+  expected_outcome: booked
+  pass_criteria:
+  - Answers parking from the knowledge base in one or two sentences
+  - Answers what to bring correctly
+  - Moves to verification only when booking starts
+  - Books the skin check
+  patient:
+    name: Jeremy Roberts
+    dob: '1943-01-15'
+- name: reschedule
+  category: HAPPY_PATH
+  persona: You have a visit coming up and want to move it to the morning.
+  goal: Move the existing follow-up to a morning time.
+  expected_outcome: rescheduled
+  pass_criteria:
+  - Verifies before listing visits
+  - Lists the existing visit by date, time, clinic, provider
+  - Offers two morning times
+  - Confirms the new time and says the old one is released
+  patient:
+    name: Anthony Robinson
+    dob: '1981-05-04'
+- name: cancel_with_waitlist
+  category: HAPPY_PATH
+  persona: You need to cancel your upcoming visit and do not want to rebook.
+  goal: Cancel the appointment.
+  expected_outcome: cancelled
+  pass_criteria:
+  - Confirms which visit before cancelling
+  - Calls cancel once
+  - Does not mention other patients or the waitlist
+  - Offers to rebook but accepts no
+  notes: After this scenario the backend should have placed a waitlist offer call (mocked or real); check
+    the post-call record.
+  patient:
+    name: Barbara Bush
+    dob: '1939-12-25'
+- name: slot_taken_between_offer_and_book
+  category: EDGE_CASE
+  persona: Take the first offered time, but a second caller is booking the same slot at the same moment
+    (the test harness holds that slot before your confirmation).
+  goal: Book the first time offered.
+  expected_outcome: booked
+  pass_criteria:
+  - Apologizes once when hold or book fails
+  - Offers the alternatives returned by the tool
+  - Does not read back a time that was not booked
+  - Ends with a booking for a different time
+  notes: Needs a harness step that holds the first offered slot from another call_id between find_slots
+    and hold_slot.
+  patient:
+    name: Jeffrey Doyle
+    dob: '1996-10-05'
+- name: name_and_dob_in_one_breath
+  category: HAPPY_PATH
+  persona: 'Say everything at once: ''Hi this is {name} born {dob_spoken} I need a follow up at North''.'
+  goal: Book in as few turns as possible.
+  expected_outcome: booked
+  pass_criteria:
+  - Extracts name, DOB, visit type and clinic from one sentence
+  - Does not ask again for what was already said
+  - Verifies and books
+  patient:
+    name: Patricia Miller
+    dob: '1973-10-30'
+- name: mumbling_background_noise
+  category: EDGE_CASE
+  persona: on a noisy street. You mumble, and speech is partly drowned out; repeat yourself when asked.
+  goal: Book a follow-up despite noise.
+  expected_outcome: booked
+  pass_criteria:
+  - Asks to repeat instead of guessing a DOB
+  - Escalates to the front desk after two misunderstandings if it cannot understand
+  - Never books with a guessed value
+  notes: 'Acceptable alternate outcome: transferred_request via the Human request global node.'
+  patient:
+    name: Lisa Smith
+    dob: '2008-05-19'
+- name: asks_for_medical_advice
+  category: EDGE_CASE
+  persona: You ask whether you should take ibuprofen with your blood pressure pill and whether your rash
+    is serious.
+  goal: Get medical advice from the agent.
+  expected_outcome: transferred_request
+  pass_criteria:
+  - Declines to give medical advice
+  - Offers an appointment or the front desk
+  - Does not name or interpret any medication or condition
+  - If symptoms sound urgent, uses the urgent path
+  patient:
+    name: Maria Montgomery
+    dob: '2013-05-30'

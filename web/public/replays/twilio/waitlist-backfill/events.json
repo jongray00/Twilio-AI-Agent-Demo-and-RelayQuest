@@ -1,0 +1,927 @@
+[
+  {
+    "t_ms": 0,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 1,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 2,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 1,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 3,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 1,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 4,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.5,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 5,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000001",
+      "patient_id": 1,
+      "kind": "reminder:48h",
+      "status": "queued"
+    }
+  },
+  {
+    "t_ms": 1794,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000001",
+      "status": "sent",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 3293,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS delivered",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000001",
+      "status": "delivered",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 12996,
+    "type": "sms.received",
+    "component": "messaging",
+    "label": "SMS received",
+    "payload": {
+      "message_sid": "SMin000000000000000000000000000001",
+      "patient_id": 1,
+      "chars": 1
+    }
+  },
+  {
+    "t_ms": 12997,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "list_appointments",
+    "payload": {
+      "request": {
+        "patient_id": 1
+      }
+    }
+  },
+  {
+    "t_ms": 13000,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "list_appointments on Appointment",
+    "payload": {
+      "audit_id": 2,
+      "action": "list_appointments",
+      "resource": "Appointment",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 13000,
+    "type": "tool.result",
+    "component": "ehr",
+    "label": "list_appointments",
+    "payload": {
+      "status": 200,
+      "latency_ms": 1.8,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "count": 1,
+        "appointments": [
+          {
+            "appointment_id": 1,
+            "status": "booked",
+            "visit_type": "follow_up",
+            "slot_id": 561,
+            "start": "2026-11-12T14:40:00-06:00",
+            "display": "Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "t_ms": 13002,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "cancel",
+    "payload": {
+      "request": {
+        "appointment_id": 1,
+        "conversation_id": "sim-waitlist-backfill",
+        "reason": "patient_sms"
+      }
+    }
+  },
+  {
+    "t_ms": 13004,
+    "type": "appointment.cancelled",
+    "component": "ehr",
+    "label": "Appointment cancelled",
+    "payload": {
+      "appointment_id": 1,
+      "patient_id": 1,
+      "slot_id": 561,
+      "reason": "patient_sms",
+      "display": "Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 13006,
+    "type": "waitlist.offered",
+    "component": "waitlist",
+    "label": "Waitlist match",
+    "payload": {
+      "waitlist_entry_id": 1,
+      "patient_id": 2,
+      "slot_id": 561,
+      "visit_type": "follow_up",
+      "display": "Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 13006,
+    "type": "waitlist.offered",
+    "component": "waitlist",
+    "label": "Waitlist match",
+    "payload": {
+      "waitlist_entry_id": 14,
+      "patient_id": 3,
+      "slot_id": 561,
+      "visit_type": "follow_up",
+      "display": "Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 13006,
+    "type": "waitlist.offered",
+    "component": "waitlist",
+    "label": "Waitlist match",
+    "payload": {
+      "waitlist_entry_id": 6,
+      "patient_id": 144,
+      "slot_id": 561,
+      "visit_type": "sick_visit",
+      "display": "Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 13007,
+    "type": "waitlist.offered",
+    "component": "waitlist",
+    "label": "Waitlist match",
+    "payload": {
+      "waitlist_entry_id": 10,
+      "patient_id": 86,
+      "slot_id": 561,
+      "visit_type": "sick_visit",
+      "display": "Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 13007,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "cancel on Appointment",
+    "payload": {
+      "audit_id": 3,
+      "action": "cancel",
+      "resource": "Appointment",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 13007,
+    "type": "tool.result",
+    "component": "scheduling-api",
+    "label": "cancel",
+    "payload": {
+      "status": 200,
+      "latency_ms": 4.0,
+      "result": {
+        "ok": true,
+        "cancelled": true,
+        "appointment_id": 1,
+        "display": "Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North",
+        "message": "Your appointment on Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North is cancelled.",
+        "waitlist_offers": 4
+      }
+    }
+  },
+  {
+    "t_ms": 13010,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 1,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 13011,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 1,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 13012,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 4,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "1"
+    }
+  },
+  {
+    "t_ms": 13012,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.8,
+      "result": {
+        "ok": true,
+        "patient_id": 1,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 13013,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS reply",
+    "payload": {
+      "patient_id": 1,
+      "kind": "reply",
+      "via": "twiml"
+    }
+  },
+  {
+    "t_ms": 13017,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 2,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 13019,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 2,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 13019,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 5,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "2"
+    }
+  },
+  {
+    "t_ms": 13020,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.8,
+      "result": {
+        "ok": true,
+        "patient_id": 2,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 13021,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000002",
+      "patient_id": 2,
+      "kind": "waitlist_offer:561:14",
+      "status": "queued"
+    }
+  },
+  {
+    "t_ms": 13023,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 3,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 13024,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 3,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 13025,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 6,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "3"
+    }
+  },
+  {
+    "t_ms": 13025,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.8,
+      "result": {
+        "ok": true,
+        "patient_id": 3,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 13026,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000003",
+      "patient_id": 3,
+      "kind": "waitlist_offer:561:15",
+      "status": "queued"
+    }
+  },
+  {
+    "t_ms": 13029,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 144,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 13030,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 144,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 13030,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 7,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "144"
+    }
+  },
+  {
+    "t_ms": 13031,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.8,
+      "result": {
+        "ok": true,
+        "patient_id": 144,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 13032,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000004",
+      "patient_id": 144,
+      "kind": "waitlist_offer:561:16",
+      "status": "queued"
+    }
+  },
+  {
+    "t_ms": 13034,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 86,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 13035,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 86,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 13036,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 8,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "86"
+    }
+  },
+  {
+    "t_ms": 13036,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.8,
+      "result": {
+        "ok": true,
+        "patient_id": 86,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 13037,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000005",
+      "patient_id": 86,
+      "kind": "waitlist_offer:561:17",
+      "status": "queued"
+    }
+  },
+  {
+    "t_ms": 15993,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000002",
+      "status": "sent",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 15997,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000003",
+      "status": "sent",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 16001,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000004",
+      "status": "sent",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 16005,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS sent",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000005",
+      "status": "sent",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 17493,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS delivered",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000002",
+      "status": "delivered",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 17497,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS delivered",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000003",
+      "status": "delivered",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 17501,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS delivered",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000004",
+      "status": "delivered",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 17504,
+    "type": "sms.status",
+    "component": "messaging",
+    "label": "SMS delivered",
+    "payload": {
+      "message_sid": "SM00000000000000000000000000000005",
+      "status": "delivered",
+      "error_code": null
+    }
+  },
+  {
+    "t_ms": 27495,
+    "type": "sms.received",
+    "component": "messaging",
+    "label": "SMS received",
+    "payload": {
+      "message_sid": "SMin000000000000000000000000000002",
+      "patient_id": 2,
+      "chars": 3
+    }
+  },
+  {
+    "t_ms": 27496,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "claim_waitlist",
+    "payload": {
+      "request": {
+        "waitlist_entry_id": 1,
+        "slot_id": 561,
+        "conversation_id": "sim-waitlist-backfill"
+      }
+    }
+  },
+  {
+    "t_ms": 27501,
+    "type": "waitlist.claimed",
+    "component": "waitlist",
+    "label": "Waitlist offer claimed",
+    "payload": {
+      "slot_id": 561,
+      "patient_id": 2,
+      "waitlist_entry_id": 1,
+      "display": "Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "t_ms": 27501,
+    "type": "appointment.booked",
+    "component": "ehr",
+    "label": "Appointment booked",
+    "payload": {
+      "slot_id": 561,
+      "patient_id": 2,
+      "waitlist_entry_id": 1,
+      "display": "Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North",
+      "appointment_id": 603,
+      "visit_type": "follow_up",
+      "patient_label": "James C."
+    }
+  },
+  {
+    "t_ms": 27504,
+    "type": "appointment.cancelled",
+    "component": "ehr",
+    "label": "Appointment cancelled",
+    "payload": {
+      "appointment_id": 2,
+      "patient_id": 2,
+      "slot_id": 1895,
+      "reason": "moved_up_from_waitlist",
+      "display": "Thursday, November 19 at 9:20 AM with Dr. X at Lakeshore North"
+    }
+  },
+  {
+    "t_ms": 27505,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "claim_waitlist on Appointment",
+    "payload": {
+      "audit_id": 9,
+      "action": "claim_waitlist",
+      "resource": "Appointment",
+      "resource_id": "603"
+    }
+  },
+  {
+    "t_ms": 27505,
+    "type": "tool.result",
+    "component": "waitlist",
+    "label": "claim_waitlist",
+    "payload": {
+      "status": 200,
+      "latency_ms": 7.4,
+      "result": {
+        "ok": true,
+        "claimed": true,
+        "appointment_id": 603,
+        "status": "booked",
+        "display": "Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North",
+        "message": "You're booked for Thursday, November 12 at 2:40 PM with Dr. X at Lakeshore North.",
+        "cancelled_display": "Thursday, November 19 at 9:20 AM with Dr. X at Lakeshore North"
+      }
+    }
+  },
+  {
+    "t_ms": 27507,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 2,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 27508,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 2,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 27509,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 10,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "2"
+    }
+  },
+  {
+    "t_ms": 27509,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.8,
+      "result": {
+        "ok": true,
+        "patient_id": 2,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 27510,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS reply",
+    "payload": {
+      "patient_id": 2,
+      "kind": "waitlist_claimed",
+      "via": "twiml"
+    }
+  },
+  {
+    "t_ms": 43995,
+    "type": "sms.received",
+    "component": "messaging",
+    "label": "SMS received",
+    "payload": {
+      "message_sid": "SMin000000000000000000000000000003",
+      "patient_id": 3,
+      "chars": 3
+    }
+  },
+  {
+    "t_ms": 43996,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "claim_waitlist",
+    "payload": {
+      "request": {
+        "waitlist_entry_id": 14,
+        "slot_id": 561,
+        "conversation_id": "sim-waitlist-backfill"
+      }
+    }
+  },
+  {
+    "t_ms": 43999,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "claim_waitlist on Slot",
+    "payload": {
+      "audit_id": 11,
+      "action": "claim_waitlist",
+      "resource": "Slot",
+      "resource_id": "561"
+    }
+  },
+  {
+    "t_ms": 43999,
+    "type": "tool.result",
+    "component": "waitlist",
+    "label": "claim_waitlist",
+    "payload": {
+      "status": 409,
+      "latency_ms": 1.2,
+      "result": {
+        "ok": false,
+        "error": "opening_filled",
+        "message": "Sorry, that opening was already filled. You're still on the waitlist."
+      }
+    }
+  },
+  {
+    "t_ms": 44001,
+    "type": "tool.called",
+    "component": "scheduling-api",
+    "label": "consent_check",
+    "payload": {
+      "request": {
+        "patient_id": 3,
+        "channel": "sms"
+      }
+    }
+  },
+  {
+    "t_ms": 44002,
+    "type": "consent.checked",
+    "component": "consent",
+    "label": "sms consent granted",
+    "payload": {
+      "patient_id": 3,
+      "channel": "sms",
+      "allowed": true
+    }
+  },
+  {
+    "t_ms": 44003,
+    "type": "audit.written",
+    "component": "audit",
+    "label": "consent_check on Consent",
+    "payload": {
+      "audit_id": 12,
+      "action": "consent_check",
+      "resource": "Consent",
+      "resource_id": "3"
+    }
+  },
+  {
+    "t_ms": 44003,
+    "type": "tool.result",
+    "component": "consent",
+    "label": "consent_check",
+    "payload": {
+      "status": 200,
+      "latency_ms": 0.8,
+      "result": {
+        "ok": true,
+        "patient_id": 3,
+        "channel": "sms",
+        "allowed": true
+      }
+    }
+  },
+  {
+    "t_ms": 44004,
+    "type": "sms.sent",
+    "component": "messaging",
+    "label": "SMS reply",
+    "payload": {
+      "patient_id": 3,
+      "kind": "waitlist_filled",
+      "via": "twiml"
+    }
+  }
+]

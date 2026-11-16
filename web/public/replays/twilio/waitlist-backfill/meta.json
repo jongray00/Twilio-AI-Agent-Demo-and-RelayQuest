@@ -1,0 +1,14 @@
+{
+  "scenario": "waitlist-backfill",
+  "title": "A cancellation fills itself from the waitlist",
+  "story": "A patient cancels by text, up to five waitlisted patients are offered the opening, the first YES is booked and the next YES is told it is filled.",
+  "metric": "Recovered revenue: cancelled slots refilled within minutes",
+  "talking_points": [
+    "The cancellation event drives the offers, so no one on the front desk has to make calls.",
+    "First YES wins at the database, not in application code, so two fast replies cannot double-book.",
+    "The patient who loses the race stays on the waitlist and is told so plainly."
+  ],
+  "simulated": true,
+  "duration_ms": 51992,
+  "schedule_title": "Family medicine schedule, Dr. X"
+}

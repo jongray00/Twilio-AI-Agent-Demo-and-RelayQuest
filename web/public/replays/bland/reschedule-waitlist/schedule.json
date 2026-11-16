@@ -1,0 +1,194 @@
+{
+  "title": "Dr. Patel, Lakeshore North",
+  "rows": [
+    {
+      "slot_id": 541,
+      "time": "8:00 AM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 542,
+      "time": "8:20 AM",
+      "provider": "Dr. Patel",
+      "label": "Jessica N.",
+      "status": "booked"
+    },
+    {
+      "slot_id": 543,
+      "time": "8:40 AM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 544,
+      "time": "9:00 AM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 545,
+      "time": "9:20 AM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 546,
+      "time": "9:40 AM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 547,
+      "time": "10:00 AM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 548,
+      "time": "10:20 AM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 549,
+      "time": "10:40 AM",
+      "provider": "Dr. Patel",
+      "label": "Darlene R.",
+      "status": "booked"
+    },
+    {
+      "slot_id": 550,
+      "time": "11:00 AM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 551,
+      "time": "11:20 AM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 552,
+      "time": "11:40 AM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 553,
+      "time": "12:00 PM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 554,
+      "time": "12:20 PM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 555,
+      "time": "12:40 PM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 556,
+      "time": "1:00 PM",
+      "provider": "Dr. Patel",
+      "label": "Jose M.",
+      "status": "booked"
+    },
+    {
+      "slot_id": 557,
+      "time": "1:20 PM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 558,
+      "time": "1:40 PM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 559,
+      "time": "2:00 PM",
+      "provider": "Dr. Patel",
+      "label": "Tanner A.",
+      "status": "booked"
+    },
+    {
+      "slot_id": 560,
+      "time": "2:20 PM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 561,
+      "time": "2:40 PM",
+      "provider": "Dr. Patel",
+      "label": "Maria L.",
+      "status": "booked"
+    },
+    {
+      "slot_id": 562,
+      "time": "3:00 PM",
+      "provider": "Dr. Patel",
+      "label": "Brandi H.",
+      "status": "booked"
+    },
+    {
+      "slot_id": 563,
+      "time": "3:20 PM",
+      "provider": "Dr. Patel",
+      "label": "Steven W.",
+      "status": "booked"
+    },
+    {
+      "slot_id": 564,
+      "time": "3:40 PM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 565,
+      "time": "4:00 PM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 566,
+      "time": "4:20 PM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    },
+    {
+      "slot_id": 567,
+      "time": "4:40 PM",
+      "provider": "Dr. Patel",
+      "label": "",
+      "status": "open"
+    }
+  ]
+}

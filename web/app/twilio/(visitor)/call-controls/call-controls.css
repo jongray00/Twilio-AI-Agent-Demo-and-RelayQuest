@@ -1,0 +1,129 @@
+/* Call controls: a compact video-call style bar. Global CSS (every class is cc- prefixed).
+   Theme it by setting the --cc-* properties on .cc-bar or a parent; place it with the host's className.
+   The bar is the containing block for the device menus, which open above it. */
+.cc-bar, .cc-portal {
+  --cc-bg: #15101fee;
+  --cc-menu-bg: #15101f;
+  --cc-ink: #f4ecff;
+  --cc-muted: #bcaed8;
+  --cc-accent: #ffcc33;
+  --cc-accent-ink: #1c1300;
+  --cc-accent-soft: #33260a;
+  --cc-btn: #221836;
+  --cc-btn-hover: #2c2044;
+  --cc-btn-edge: #4b3b6b;
+  --cc-btn-base: #0b0714;
+  --cc-danger: #e11d48;
+  --cc-danger-hover: #f43f6b;
+  --cc-danger-base: #8a0b2c;
+  --cc-off-bg: #3a1020;
+  --cc-off-ink: #ffd0dc;
+  --cc-ok: #4ade80;
+  --cc-focus: #5ef2ff;
+  --cc-label-font: 400 9px/1.1 ui-monospace, monospace;
+  --cc-clock-font: 700 1.05rem/1 ui-sans-serif, system-ui, sans-serif;
+  --cc-item-font: 500 1rem/1.35 ui-sans-serif, system-ui, sans-serif;
+  --cc-frame: 0 0 0 3px #000, 6px 6px 0 3px #00000099;
+}
+.cc-bar {
+  position: relative; display: flex; align-items: stretch; gap: 0.6rem; padding: 0.55rem 0.65rem; width: max-content; max-width: 100%;
+  background: var(--cc-bg); color: var(--cc-ink); border: 3px solid var(--cc-accent); box-shadow: var(--cc-frame);
+}
+.cc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.cc-time { display: flex; align-items: center; gap: 0.55rem; padding: 0 0.7rem 0 0.35rem; border-right: 2px dashed var(--cc-btn-edge); white-space: nowrap; }
+.cc-time > span:last-child { display: flex; flex-direction: column; gap: 0.3rem; }
+.cc-dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #8a79b8; flex: none; }
+.cc-dot-on { background: var(--cc-danger); animation: cc-pulse 1.4s ease-in-out infinite; }
+@keyframes cc-pulse { 0%, 100% { box-shadow: 0 0 0 0 #e11d4880; } 50% { box-shadow: 0 0 0 5px #e11d4800; } }
+.cc-k { font: var(--cc-label-font); text-transform: uppercase; color: var(--cc-muted); letter-spacing: 1px; }
+.cc-clock { font: var(--cc-clock-font); font-variant-numeric: tabular-nums; color: var(--cc-ink); }
+.cc-group { position: static; display: flex; align-items: stretch; }
+.cc-btn, .cc-caret {
+  border: 0; border-radius: 0; cursor: pointer; color: var(--cc-ink); background: var(--cc-btn);
+  box-shadow: 0 0 0 2px var(--cc-btn-edge), inset 0 -4px 0 var(--cc-btn-base);
+}
+.cc-btn { min-width: 4.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.45rem 0.55rem 0.55rem; }
+.cc-icon { width: 24px; height: 24px; display: block; }
+.cc-l { font: var(--cc-label-font); text-transform: uppercase; white-space: nowrap; }
+.cc-caret { width: 1.9rem; margin-left: 2px; font-size: 1rem; line-height: 1; padding: 0; color: var(--cc-accent); }
+.cc-btn:hover:not(:disabled), .cc-caret:hover:not(:disabled) { background: var(--cc-btn-hover); box-shadow: 0 0 0 2px var(--cc-accent), inset 0 -4px 0 var(--cc-btn-base); }
+.cc-btn:active:not(:disabled), .cc-caret:active:not(:disabled) { transform: translateY(2px); }
+.cc-btn:focus-visible, .cc-caret:focus-visible { outline: 3px solid var(--cc-focus); outline-offset: 3px; }
+.cc-caret[aria-expanded="true"] { background: var(--cc-accent); color: var(--cc-accent-ink); }
+.cc-btn:disabled, .cc-caret:disabled { opacity: 0.45; cursor: default; }
+.cc-off { background: var(--cc-off-bg); color: var(--cc-off-ink); box-shadow: 0 0 0 2px var(--cc-danger), inset 0 -4px 0 #1f0610; }
+.cc-on { background: var(--cc-accent-soft); color: var(--cc-accent); box-shadow: 0 0 0 2px var(--cc-accent), inset 0 -4px 0 #1a1305; }
+.cc-hang { background: var(--cc-danger); color: #fff; box-shadow: 0 0 0 2px #000, inset 0 -4px 0 var(--cc-danger-base); min-width: 5.2rem; }
+.cc-hang:hover:not(:disabled) { background: var(--cc-danger-hover); box-shadow: 0 0 0 2px #fff, inset 0 -4px 0 var(--cc-danger-base); }
+.cc-menu {
+  position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); width: min(22rem, calc(100vw - 2rem)); z-index: 2;
+  display: grid; gap: 2px; padding: 0.5rem; background: var(--cc-menu-bg); border: 3px solid var(--cc-accent); box-shadow: var(--cc-frame);
+}
+.cc-menu-h { margin: 0 0 0.3rem; font: var(--cc-label-font); text-transform: uppercase; color: var(--cc-accent); letter-spacing: 1px; }
+.cc-item {
+  display: grid; grid-template-columns: 1.2rem 1fr; align-items: center; text-align: left; gap: 0.3rem; cursor: pointer;
+  background: transparent; border: 0; border-radius: 0; color: var(--cc-ink); font: var(--cc-item-font); padding: 0.45rem 0.5rem;
+}
+.cc-item:hover, .cc-item:focus-visible { background: var(--cc-btn); }
+.cc-item:focus-visible { outline: 3px solid var(--cc-focus); outline-offset: -3px; }
+.cc-item-on { color: var(--cc-accent); font-weight: 700; }
+.cc-check { color: var(--cc-ok); font-weight: 700; }
+.cc-item[aria-disabled="true"] { display: block; color: var(--cc-muted); cursor: default; }
+
+/* Narrow: the timer takes its own row, buttons tighten, menus span the bar. */
+@media (max-width: 720px) {
+  .cc-bar { flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding: 0.5rem; width: auto; }
+  .cc-time { flex-basis: 100%; justify-content: center; border-right: 0; border-bottom: 2px dashed var(--cc-btn-edge); padding: 0 0 0.45rem; }
+  .cc-time > span:last-child { flex-direction: row; align-items: baseline; gap: 0.6rem; }
+  .cc-btn { min-width: 3.9rem; padding: 0.4rem 0.35rem 0.5rem; }
+  .cc-hang { min-width: 4.4rem; }
+  .cc-caret { width: 1.7rem; }
+  .cc-menu { width: auto; left: 0; right: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-bar *, .cc-bar { animation: none !important; transition: none !important; }
+}
+
+/* Clinical light variant (the Ava page): add className="cc-light". The arcade look above stays the default. */
+.cc-portal { display: contents; }
+.cc-row { display: contents; }
+.cc-bar.cc-light, .cc-portal.cc-light {
+  --cc-bg: #ffffff; --cc-menu-bg: #ffffff; --cc-ink: #12303f; --cc-muted: #5b7a8a;
+  --cc-accent: #0f766e; --cc-accent-ink: #ffffff; --cc-accent-soft: #e6f4f1;
+  --cc-btn: #f1f4f6; --cc-btn-hover: #e6ecef; --cc-btn-edge: #d3dee4; --cc-btn-base: transparent;
+  --cc-danger: #b42318; --cc-danger-hover: #912018; --cc-danger-base: transparent;
+  --cc-off-bg: #fdecea; --cc-off-ink: #8a1f17; --cc-ok: #0f766e; --cc-focus: #99d5cc;
+  --cc-label-font: 600 0.75rem/1.1 var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --cc-clock-font: 650 1.0625rem/1 var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --cc-item-font: 500 0.9375rem/1.35 var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --cc-frame: 0 1px 2px rgba(18, 48, 63, 0.06);
+}
+/* Light layout: the status on its own row, then one row of equal-width buttons (Mic, Speaker, Keypad, Hang up). */
+.cc-bar.cc-light {
+  display: flex; flex-direction: column; gap: 0.875rem; width: 100%; max-width: 32rem; padding: 1rem;
+  border: 1px solid #d3dee4; border-radius: 1rem;
+}
+.cc-light .cc-time { justify-content: flex-start; border: 0; padding: 0 0.125rem; }
+.cc-light .cc-time > span:last-child { flex-direction: row; align-items: baseline; gap: 0.625rem; }
+.cc-light .cc-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.625rem; }
+.cc-light .cc-group { display: grid; grid-template-columns: minmax(0, 1fr) 1.75rem; gap: 3px; min-width: 0; }
+.cc-light .cc-btn { min-width: 0; min-height: 4.5rem; padding: 0.5rem 0.25rem; gap: 0.4rem; }
+.cc-light .cc-group .cc-btn { border-radius: 0.625rem 0.25rem 0.25rem 0.625rem; }
+.cc-light .cc-caret { width: auto; margin: 0; border-radius: 0.25rem 0.625rem 0.625rem 0.25rem; font-size: 0.8125rem; }
+.cc-light .cc-hang { min-width: 0; }
+.cc-light .cc-k { text-transform: none; letter-spacing: 0; }
+.cc-light .cc-l { text-transform: none; }
+.cc-light .cc-btn, .cc-light .cc-caret { box-shadow: 0 0 0 1px var(--cc-btn-edge); }
+.cc-light > .cc-row > .cc-btn { border-radius: 0.625rem; }
+.cc-light .cc-caret { color: var(--cc-ink); }
+.cc-light .cc-btn:hover:not(:disabled), .cc-light .cc-caret:hover:not(:disabled) { box-shadow: 0 0 0 1px var(--cc-accent); }
+.cc-light .cc-off { box-shadow: 0 0 0 1px var(--cc-danger); }
+.cc-light .cc-on { box-shadow: 0 0 0 1px var(--cc-accent); }
+.cc-light .cc-hang { background: var(--cc-danger); color: #fff; box-shadow: none; }
+.cc-light .cc-hang:hover:not(:disabled) { background: var(--cc-danger-hover); box-shadow: none; }
+.cc-light .cc-menu { border: 1px solid #d3dee4; border-radius: 0.75rem; box-shadow: 0 10px 28px -8px rgba(18, 48, 63, 0.25); }
+.cc-light .cc-item { border-radius: 0.5rem; }
+.cc-light .cc-dot { background: #c2cfd6; }
+.cc-light .cc-dot-on { background: #16a34a; animation-name: cc-pulse-light; }
+@keyframes cc-pulse-light { 0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.35); } 50% { box-shadow: 0 0 0 5px rgba(22, 163, 74, 0); } }
+

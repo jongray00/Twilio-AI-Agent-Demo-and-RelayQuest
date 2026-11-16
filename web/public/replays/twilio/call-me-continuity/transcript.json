@@ -1,0 +1,56 @@
+[
+  {
+    "t_ms": 43069,
+    "end_ms": 52684,
+    "speaker": "agent",
+    "text": "Hi, this is Ava, an AI assistant from Lakeshore Family Health, calling about your text message. This call may be recorded. How can I help?"
+  },
+  {
+    "t_ms": 55898,
+    "end_ms": 60913,
+    "speaker": "patient",
+    "text": "Hi, yes, I texted about moving my appointment to early next week."
+  },
+  {
+    "t_ms": 63009,
+    "end_ms": 79932,
+    "speaker": "agent",
+    "text": "Let me pull up your visit and check a few things so I can find early next week openings.Good news, Maria, Dr. X has openings early next week. Would Monday, November 16 at 8:00 AM or 9:00 AM at Lakeshore North work for you?"
+  },
+  {
+    "t_ms": 81828,
+    "end_ms": 84151,
+    "speaker": "patient",
+    "text": "The first one is good."
+  },
+  {
+    "t_ms": 84896,
+    "end_ms": 96434,
+    "speaker": "agent",
+    "text": "One moment. I've held Monday, November 16 at 8:00 AM with Dr. X at Lakeshore North for you. Should I go ahead and move your Friday visit to that time?"
+  },
+  {
+    "t_ms": 96755,
+    "end_ms": 98308,
+    "speaker": "patient",
+    "text": "Yes, please do."
+  },
+  {
+    "t_ms": 99188,
+    "end_ms": 109957,
+    "speaker": "agent",
+    "text": "One moment. You're all set, Maria. Your visit is now Monday, November 16 at 8:00 AM with Dr. X at Lakeshore North. I've sent you a text confirmation."
+  },
+  {
+    "t_ms": 110939,
+    "end_ms": 113262,
+    "speaker": "patient",
+    "text": "No, that's all. Thank you!"
+  },
+  {
+    "t_ms": 113914,
+    "end_ms": 117375,
+    "speaker": "agent",
+    "text": "You're welcome, Maria! See you Monday morning. Take care."
+  }
+]
