@@ -9,7 +9,7 @@ import type { Suggestion } from "./suggest";
 // tokenExpired, getConversationBySid, messageAdded, sendMessage) and https://www.twilio.com/docs/conversations/sdk-overview.
 // The backend webhook answers each visitor message as the author "Ava".
 
-export type ChatMsg = { id: string; who: "you" | "ava"; text: string };
+export type ChatMsg = { id: string; who: "you" | "ava"; text: string; /** said on a call, not typed */ voice?: boolean };
 export type ChatStatus = "connecting" | "ready" | "failed" | "expired";
 
 /** How long the panel waits for Ava before offering a way forward. */
@@ -126,16 +126,17 @@ type PanelProps = {
 /** The conversation log. The composer is separate so voice mode can keep the log on screen. */
 export function ChatLog({ messages, status, waiting, stalled, onRestart, onResend }: PanelProps) {
   const endRef = useRef<HTMLDivElement>(null);
+  const lastText = messages[messages.length - 1]?.text; // a call line grows while Ava speaks
   useEffect(() => {
     const el = endRef.current?.parentElement;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [messages.length, waiting, stalled]);
+  }, [messages.length, lastText, waiting, stalled]);
   return (
     <div className="cl-log" role="log" aria-live="polite" aria-label="Conversation with Ava">
       {status === "connecting" && messages.length === 0 ? <p className="cl-log-note">Connecting you to Ava&hellip;</p> : null}
       {messages.map((m) => (
-        <div key={m.id} className={`cl-msg ${m.who === "you" ? "cl-msg-you" : "cl-msg-ava"}`}>
-          <span className="cl-msg-who">{m.who === "you" ? "You" : "Ava"}</span>
+        <div key={m.id} className={`cl-msg ${m.who === "you" ? "cl-msg-you" : "cl-msg-ava"} ${m.voice ? "cl-msg-voice" : ""}`}>
+          <span className="cl-msg-who">{m.who === "you" ? "You" : "Ava"}{m.voice ? " \u00b7 on the call" : ""}</span>
           <p className="cl-msg-text">{m.text}</p>
         </div>
       ))}

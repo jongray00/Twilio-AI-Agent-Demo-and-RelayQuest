@@ -80,8 +80,14 @@ export function visitorApi(prefix: string) {
         throw e;
       }),
     status: (visitorId?: string) => call<VisitorStatus>("GET", `${prefix}/status?${q({ visitor_id: visitorId })}`, undefined, 10_000),
+    /** The visitor's latest call as transcript lines, including the turn in progress. */
+    callTranscript: (visitorId: string) =>
+      call<VisitorCallTranscript>("GET", `${prefix}/call-transcript?${q({ visitor_id: visitorId })}`, undefined, 10_000),
     callStatus: (visitorId: string) => call<VisitorCallStatus>("GET", `${prefix}/call-status?${q({ visitor_id: visitorId })}`, undefined, 10_000),
   };
 }
+
+export type VisitorCallTurn = { turn: number; caller: string; ava: string };
+export type VisitorCallTranscript = { call_sid: string | null; greeting: string; turns: VisitorCallTurn[]; live: VisitorCallTurn | null };
 
 export type VisitorApi = ReturnType<typeof visitorApi>;

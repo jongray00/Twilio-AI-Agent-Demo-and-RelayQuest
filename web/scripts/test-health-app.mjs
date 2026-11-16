@@ -381,3 +381,40 @@ assert.ok(!asksToConfirm("Which one works for you? Or I can look at a different 
 }
 
 console.log("health app: steps, front desk, recorded run, flow, code excerpts, latency and suggestion cases passed");
+
+// ---- call stage: forward only, one step at a time, each held STAGE_HOLD_MS; a new call starts over ----
+{
+  const H = flow.STAGE_HOLD_MS;
+  let s = flow.stepStage(flow.initialStageTrack, { "e-model": 5 }, 10);
+  assert.equal(s.shown, "voice-connect", "before any call the voice view stays on stage 1");
+  s = flow.stepStage(s, { "e-call": 100, "e-twiml": 100 }, 100);
+  assert.equal(s.shown, "voice-connect");
+  s = flow.stepStage(s, { "e-ws": 300, "e-connect": 300 }, 300);
+  assert.equal(s.shown, "voice-connect", "stage 2 waits for stage 1's hold");
+  assert.equal(s.target, "voice-talk");
+  s = flow.stepStage(s, {}, 100 + H); // a new turn cleared the arrows: still moves on, never back
+  assert.equal(s.shown, "voice-talk");
+  s = flow.stepStage(s, { "e-twiml": 100 + H + 50 }, 100 + H + 50); // a status callback (stage 1 arrow)
+  assert.equal(s.shown, "voice-talk", "a stage 1 arrow mid-call never pulls the picture back");
+  s = flow.stepStage(s, { "e-redirect": 100 + H + 60, "e-ws": 100 + H + 60 }, 100 + H + 60);
+  assert.equal(s.shown, "voice-talk", "stage 3 waits for stage 2's hold");
+  s = flow.stepStage(s, {}, 100 + 2 * H);
+  assert.equal(s.shown, "voice-desk");
+  // Jumping from stage 1 straight to stage 3 still shows stage 2 for its hold.
+  let j = flow.stepStage(flow.initialStageTrack, { "e-call": 0 }, 0);
+  j = flow.stepStage(j, { "e-redirect": 10 }, H);
+  assert.equal(j.shown, "voice-talk");
+  j = flow.stepStage(j, {}, 2 * H);
+  assert.equal(j.shown, "voice-desk");
+  const n = flow.stepStage(s, { "e-call": 9e9 }, 9e9);
+  assert.equal(n.shown, "voice-connect", "a new call starts over at stage 1");
+  assert.equal(flow.stepStage(n, {}, 9e9 + 1), n, "no change returns the same track");
+  console.log("call stage pacing ok");
+}
+
+// ---- Ava asks which day before offering times: the bubbles answer that question ----
+{
+  const ask = "Yes, I can help you move it. Your visit is today at 4:40 PM.\n\nDo you want a time later today, tomorrow afternoon, or another day this week?";
+  assert.deepEqual(sug.chatSuggestions({ lastAva: ask, confirmed: false, handoff: false, voiceOk: true }).map((x) => x.text), [sug.TOMORROW, sug.OTHER_DAY]);
+  console.log("asks-when bubbles ok");
+}

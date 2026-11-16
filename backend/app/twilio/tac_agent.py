@@ -61,8 +61,8 @@ VERIFY_RULE = (
     "Before you book, reschedule or cancel anything, the patient must pass a one-time code. As "
     "soon as they ask for a change, call send_verification_code (it goes to the phone on file), "
     "ask them to {how} the code, then call check_verification_code. Reading back appointment "
-    "details needs no code. If verification is unavailable or fails twice, hand off to the "
-    "front desk with handoff_to_front_desk. "
+    "details needs no code. If verification is unavailable or fails twice, say you cannot make "
+    "the change without it and offer the front desk; hand off only if they say yes. "
 )
 VERIFY_TOOLS = [
     agent._tool("send_verification_code",
@@ -106,6 +106,12 @@ class Convo:
     signed_in: bool = False
     turn: int = 0
     heard: str | None = None
+    # For the visitor page's live transcript (GET /twilio/visitor/call-transcript): the greeting, and the turn
+    # in progress (what the caller said, and Ava's reply so far) until it is written as a VoiceTurn.
+    greeting: str = ""
+    live_turn: int = 0
+    live_caller: str | None = None
+    live_reply: str = ""
 
 
 def enabled() -> bool:
@@ -383,7 +389,7 @@ def start_call(call_sid: str, caller: str, direction: str = "inbound") -> tuple[
     c = Convo(conv=conv, channel="voice", call_sid=call_sid, signed_in=bool(patient),
               host=agent.Host(patient_id=patient.id if patient else None, channel="voice",
                               visitor=bool(vid)),
-              system=system)  # fmt: skip
+              system=system, greeting=greeting)  # fmt: skip
     _CALLS[call_sid] = c
     return greeting, c
 
@@ -445,10 +451,18 @@ async def on_message(message: str, session, memory):
         _greeting, c = await run_in_threadpool(start_call, session.call_sid, caller)
     system = await _with_memory(c, session, memory)
     reply = agent_turn(c, message, t_prompt, system, session)
+    c.live_turn, c.live_caller, c.live_reply = c.turn + 1, message, ""
+
+    async def live(gen):
+        async for token in gen:
+            c.live_reply += token
+            yield token
+
     try:
-        await _voice.send_response(session.conversation_id, reply)
+        await _voice.send_response(session.conversation_id, live(reply))
     finally:  # a barge-in cancels this task; close the turn here so history stays in order
         await reply.aclose()
+        c.live_caller, c.live_reply = None, ""
     return None  # sent ourselves, streaming
 
 
@@ -766,6 +780,12 @@ def mount(app: FastAPI) -> None:
     _configure_env()
     from tac import TAC, TACConfig, VoiceTwiMLOptionsConversationRelay
     from tac.channels.sms import SMSChannel, SMSChannelConfig
+    from tac.channels.voice.conversation_relay import provider as relay_provider
+
+    # TAC polls Orchestrator for the call's conversation for about 11 s, then fails the call. Seen
+    # live 2026-11-16 (CA356d18...): Orchestrator created it 15 s after the WebSocket opened, so the
+    # visitor got the error handoff. 25 attempts at the same 1.5 s cap is about 35 s.
+    relay_provider._POLL_ATTEMPTS = 25
     from tac.channels.voice import ConversationRelayProviderConfig, VoiceChannel
     from tac.server import TACFastAPIServer, TACServerConfig
 

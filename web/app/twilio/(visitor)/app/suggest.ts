@@ -11,6 +11,17 @@ export const WHEN = "What time is my appointment now?";
 export const FIRST = "The first one works";
 export const OTHER_DAY = "Something later in the week";
 export const NO = "No, show me other times";
+export const TOMORROW = "Tomorrow afternoon";
+/** Ava asking which day or time the patient wants, before she has offered any times. */
+const ASKS_WHEN = /\b(day|time|tomorrow|week|morning|afternoon)\b[^?]*\?\s*$/i;
+
+/** The conversations the page invites a visitor to try, in chat or on a call. Each one is a path that works end to end
+ * (backend/app/twilio/visitor_voice_check.py runs the same three on the voice path). */
+export const SCENARIOS: { label: string; say: string; hint?: string }[] = [
+  { label: "Move my appointment", say: "Can I move my appointment?" },
+  { label: "Where do I park?", say: "Where do I park at Lakeshore North?" },
+  { label: "A medication question", say: MEDICAL, hint: "Ava hands this to the front desk" },
+];
 
 export type Stage = "start" | "offered" | "confirm" | "booked" | "handedoff";
 export type Suggestion = { text: string; kind: "send" | "voice" };
@@ -91,6 +102,8 @@ export function chatSuggestions(o: { lastAva: string; confirmed: boolean; handof
     case "handedoff":
       return [send(WHEN), ...(o.confirmed ? [] : [send(MOVE)]), ...(o.voiceOk ? [{ text: "Try it by voice", kind: "voice" as const }] : [])];
     default:
+      // Ava asked which day or time suits ("a time later today, tomorrow afternoon, or another day?").
+      if (ASKS_WHEN.test(o.lastAva)) return [send(TOMORROW), send(OTHER_DAY)];
       return [send(MOVE), send(WHEN), send(MEDICAL)];
   }
 }

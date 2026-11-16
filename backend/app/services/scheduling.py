@@ -5,7 +5,7 @@ allowing one non-cancelled appointment per slot. Code checks give friendly messa
 the constraints make double-booking impossible even if those checks race.
 """
 
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
@@ -69,6 +69,14 @@ def _resolve_clinic(session: Session, value: str) -> Clinic | None:
     return None
 
 
+def _not_past(when: datetime, now: datetime) -> datetime:
+    """A model that guesses the wrong year sends dates a year back. Roll such a date forward by whole
+    years until it is no longer before today, so the search means the day the patient named."""
+    while when < now - timedelta(days=1):
+        when = when.replace(year=when.year + 1)
+    return when
+
+
 def find_slots(
     session: Session,
     visit_type: str,
@@ -113,10 +121,12 @@ def find_slots(
         q = q.where(Slot.provider_id.in_(ids))
 
     try:
-        if after:
-            q = q.where(Slot.start >= max(now, parse_when(after)))
-        if before:
-            q = q.where(Slot.start < parse_when(before, end_of_day=True))
+        lo = _not_past(parse_when(after), now) if after else None
+        hi = _not_past(parse_when(before, end_of_day=True), now) if before else None
+        if lo:
+            q = q.where(Slot.start >= max(now, lo))
+        if hi:
+            q = q.where(Slot.start < hi)
     except ValueError:
         return _err(400, "bad_date", "Dates must be ISO 8601, like 2026-11-19.", "Schedule")
 

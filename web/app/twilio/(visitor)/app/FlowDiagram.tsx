@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { labelIn, edgePath, type FlowEdge, edgesIn, nodesIn, nodesOf, onlyMode, stageOf, STAGES, zonesIn, type FlowEdgeId, type FlowMode, type FlowView, type VoiceStage } from "./flow";
+import { labelIn, edgePath, type FlowEdge, edgesIn, initialStageTrack, nodesIn, nodesOf, onlyMode, STAGES, stepStage, zonesIn, type StageTrack, type FlowEdgeId, type FlowMode, type FlowView, type VoiceStage } from "./flow";
 import { turnSummary, type LatencyState } from "./latency";
 
 /** How long an arrow stays lit once its turn in the sequence comes. */
@@ -145,12 +145,14 @@ export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, arch
   const [pick, setPick] = useState<{ view: FlowMode; base: FlowMode; at: number } | null>(null);
   const view: FlowMode = pick && pick.base === mode && latest <= pick.at ? pick.view : mode;
 
-  // The voice path is drawn one stage at a time; the stage follows the call unless the visitor picks one.
-  let autoStage: VoiceStage = "voice-connect", autoAt = -1;
-  for (const [id, t] of Object.entries(litAt)) {
-    const st = stageOf(id as FlowEdgeId);
-    if (st && (t ?? 0) >= autoAt) { autoAt = t ?? 0; autoStage = st; }
-  }
+  // The voice path is drawn one stage at a time. The stage follows the call deliberately (forward only, each stage
+  // held a few seconds, see stepStage) unless the visitor picks one.
+  const [track, setTrack] = useState<StageTrack>(initialStageTrack);
+  useEffect(() => {
+    const t = window.setTimeout(() => setTrack((s) => stepStage(s, litAt, Date.now())), 0);
+    return () => window.clearTimeout(t);
+  }, [litAt, now]);
+  const autoStage = track.shown;
   const [stagePick, setStagePick] = useState<{ stage: VoiceStage; at: number } | null>(null);
   const stage: VoiceStage = stagePick && latest <= stagePick.at ? stagePick.stage : autoStage;
   const drawn: FlowView = view === "chat" ? "chat" : stage;

@@ -328,3 +328,29 @@ def test_call_cap_retries_once_after_a_failure(tac, session, clone, gw, monkeypa
     tac_agent._cap_call(CALL)
     assert len(tries) == 2 and gw.limits == [{"call_sid": CALL, "time_limit": 300}]
     assert "call.limited" in event_types(session, CONV)
+
+
+# ---------- live transcript for the visitor page ----------
+
+
+def test_call_transcript_has_greeting_finished_turns_and_the_live_turn(tac, session, clone, monkeypatch):
+    from app.twilio import visitor as visitor_mod
+
+    greeting, c, sess = start()
+    monkeypatch.setattr(agent, "llm_stream", script(text("Sure, let me look.")))
+    asyncio.run(tac_agent.on_message("Can I move my appointment?", sess, None))
+    with db.new_session() as s:
+        out = visitor_mod.call_transcript(VID, s)
+    assert out["call_sid"] == CALL and out["greeting"] == greeting
+    assert out["turns"] == [{"turn": 1, "caller": "Can I move my appointment?", "ava": "Sure, let me look."}]
+    assert out["live"] is None  # the finished turn is not repeated as live
+    c.live_turn, c.live_caller, c.live_reply = 2, "Tomorrow afternoon", "Let me"
+    with db.new_session() as s:
+        assert visitor_mod.call_transcript(VID, s)["live"] == {"turn": 2, "caller": "Tomorrow afternoon", "ava": "Let me"}
+
+
+def test_call_transcript_rejects_a_bad_visitor_id(session):
+    from app.twilio import visitor as visitor_mod
+
+    with db.new_session() as s:
+        assert visitor_mod.call_transcript("../x", s).status_code == 400

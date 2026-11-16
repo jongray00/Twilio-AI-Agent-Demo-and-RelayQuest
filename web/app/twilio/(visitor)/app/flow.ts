@@ -250,6 +250,34 @@ export const STAGES: { id: VoiceStage; n: number; label: string }[] = [
 ];
 /** The stage an arrow is drawn in (null for chat-only arrows). */
 export const stageOf = (id: FlowEdgeId): VoiceStage | null => STAGES.find((st) => LAYOUT[st.id].edges?.includes(id))?.id ?? null;
+/** The least time a call stage stays on screen before the diagram moves to the next one. */
+export const STAGE_HOLD_MS = 4000;
+/** The stage the diagram shows, the furthest stage this call has reached, and when each changed. */
+export type StageTrack = { shown: VoiceStage; target: VoiceStage; since: number; callAt: number };
+export const initialStageTrack: StageTrack = { shown: "voice-connect", target: "voice-connect", since: 0, callAt: -1 };
+const rank = (s: VoiceStage) => STAGES.findIndex((x) => x.id === s);
+
+/**
+ * Moves the call's stage on deliberately: forward only within one call, one stage at a time, each held at least
+ * STAGE_HOLD_MS. Stage 1 arrows used later in the call (status callbacks, the AI session ending) and a new turn
+ * clearing the lit arrows never pull it back; only a new call (a newer e-call) starts over at stage 1. Before any
+ * call the voice view stays on stage 1. Returns `s` itself when nothing changed.
+ */
+export function stepStage(s: StageTrack, litAt: Partial<Record<FlowEdgeId, number>>, now: number): StageTrack {
+  let t = s;
+  const callAt = litAt["e-call"];
+  if (callAt !== undefined && callAt > t.callAt) t = { shown: "voice-connect", target: "voice-connect", since: now, callAt };
+  if (t.callAt < 0) return t;
+  let target = t.target;
+  for (const [id, at] of Object.entries(litAt) as [FlowEdgeId, number][]) {
+    const st = stageOf(id);
+    if (st && at >= t.callAt && rank(st) > rank(target)) target = st;
+  }
+  if (target !== t.target) t = { ...t, target };
+  if (rank(t.target) > rank(t.shown) && now - t.since >= STAGE_HOLD_MS) t = { ...t, shown: STAGES[rank(t.shown) + 1].id, since: now };
+  return t;
+}
+
 /** The two boxes an arrow joins on a path. */
 export const endsOf = (e: FlowEdge, m?: FlowView): [FlowNodeId, FlowNodeId] => [m?.startsWith("voice") && e.voiceFrom ? e.voiceFrom : e.from, e.to];
 /** The path an arrow belongs to when it is on one path only (null for shared arrows). */

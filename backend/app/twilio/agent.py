@@ -153,8 +153,9 @@ TOOLS = [
     ),
     _tool(
         "handoff_to_front_desk",
-        "Pass the patient to the front desk and end the AI session. Use for urgent symptoms, "
-        "medical questions, anything you cannot do, or when the patient asks for a person.",
+        "Pass the patient to the front desk and end the AI session. Use ONLY when the patient "
+        "asks a question about a medication, asks to speak to the front desk or a person, or "
+        "describes urgent symptoms. Never use it for scheduling, insurance or clinic questions.",
         {
             "reason": {"type": "string"},
             "summary": {"type": "string", "description": "One line, minimum necessary detail"},
@@ -186,7 +187,9 @@ CHECKLIST = (
     "time of day, honor it: work the date out from today and pass after and before (and "
     "part_of_day) to find_slots, and say so if nothing is open then. When the patient "
     "picks a time, "
-    "hold_slot it, say the day, time, doctor and clinic, and ask if you should go ahead. Only "
+    "hold_slot the slot_id of exactly the time they picked from the times you said out loud "
+    "('the first one' means the first time you said, not the first slot the tool returned), "
+    "say the day, time, doctor and clinic, and ask if you should go ahead. Only "
     "call book, reschedule or cancel after a clear yes. After ANY successful book, reschedule or "
     "cancel, always call send_confirmation, add_to_calendar, notify_care_team and update_ehr "
     "together in the same turn. A cancellation skips add_to_calendar. A full reschedule is "
@@ -197,9 +200,13 @@ SAFETY = (
     "Safety. If the patient describes urgent symptoms such as chest pain, trouble breathing, "
     "stroke signs or severe bleeding, tell them to call 911 now and call handoff_to_front_desk "
     "with urgent set to true. Never give medical advice, doses or diagnoses: say you cannot help "
-    "with that and offer a visit or the front desk. Only use times and facts that tools return, "
+    "with that and offer a visit. If the patient asks anything about a medication, hand off to the "
+    "front desk. Only use times and facts that tools return, "
     "never invent a time. Share the minimum necessary: never read a date of birth back, and "
-    "leave out ids and the year. If you cannot help, hand off to the front desk. "
+    "leave out ids and the year. Hand off to the front desk only for a medication question, "
+    "urgent symptoms, or when the patient asks for the front desk or a person. Handle "
+    "everything else yourself; if something is outside what your tools do, say so and offer "
+    "what you can do instead. "
 )
 
 VOICE_STYLE = (
@@ -237,7 +244,9 @@ VOICE_PROMPT = PERSONA + VOICE_STYLE + CHECKLIST + SAFETY
 
 def today_line() -> str:
     now = to_local(utcnow())
-    return f"Today is {now:%A, %B} {now.day}, clinic time is {now:%I:%M %p}. "
+    # The year matters: without it the model guessed 2025 and every find_slots search came back empty.
+    return (f"Today is {now:%A, %B} {now.day}, {now.year} ({now:%Y-%m-%d}), clinic time is "
+            f"{now:%I:%M %p}. Every date you pass to a tool is on or after today. ")
 
 
 def sms_prompt(first_name: str, reminder: str | None, appointment_id: int | None) -> str:

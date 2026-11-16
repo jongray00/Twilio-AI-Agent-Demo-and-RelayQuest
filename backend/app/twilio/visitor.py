@@ -219,6 +219,42 @@ def call_status(visitor_id: str = "", session: Session = Depends(get_session)):
     return {"in_call": True, "call_sid": call_sid, "ended_reason": None}
 
 
+@router.get("/call-transcript")
+def call_transcript(visitor_id: str = "", session: Session = Depends(get_session)):
+    """The visitor's latest call as transcript lines: Ava's greeting, the finished turns, and the turn in
+    progress (the caller's words and Ava's reply as it streams). The page polls this during a call."""
+    from app.twilio import tac_agent  # tac_agent imports this module's helpers lazily too
+    from app.twilio.models import VoiceTurn
+
+    if not _valid(visitor_id):
+        return _bad_visitor()
+    ids = visitors.conversations_for(session, visitor_id)
+    started = (
+        session.exec(
+            select(Event)
+            .where(Event.conversation_id.in_(ids), Event.type == "call.started")
+            .order_by(Event.t.desc(), Event.id.desc())
+        ).first()
+        if ids
+        else None
+    )
+    if started is None:
+        return {"call_sid": None, "greeting": "", "turns": [], "live": None}
+    call_sid = (started.payload or {}).get("call_sid")
+    rows = session.exec(
+        select(VoiceTurn).where(VoiceTurn.conversation_id == started.conversation_id).order_by(VoiceTurn.turn)
+    ).all()
+    turns = [{"turn": r.turn, "caller": r.caller_text, "ava": r.agent_text} for r in rows]
+    c = tac_agent._CALLS.get(call_sid) if call_sid else None
+    done = {t["turn"] for t in turns}
+    live = (
+        {"turn": c.live_turn, "caller": c.live_caller, "ava": c.live_reply}
+        if c is not None and c.live_caller is not None and c.live_turn not in done
+        else None
+    )
+    return {"call_sid": call_sid, "greeting": c.greeting if c else "", "turns": turns, "live": live}
+
+
 @router.get("/status")
 def status(visitor_id: str = "", session: Session = Depends(get_session)):
     """live: the demo can take visitors now. resting: the daily ceiling is reached. voice_allowed:

@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Spotlight, initialTour, isFinished, loadTour, saveTour, tourReducer, type TourAction, type TourState } from "@/components/tour";
 import { getVisitorId } from "@/lib/visitor-id";
-import { visitorApi, VisitorApiError, type VisitorEventRow, type VisitorHandoff, type VisitorStart } from "@/lib/visitor-api";
+import { visitorApi, VisitorApiError, type VisitorCallTranscript, type VisitorEventRow, type VisitorHandoff, type VisitorStart } from "@/lib/visitor-api";
 import { deskPhase, type DeskPhase } from "./bridge";
-import { ChatComposer, ChatLog, SuggestionRow, useChat } from "./ChatPanel";
+import { ChatComposer, ChatLog, SuggestionRow, useChat, type ChatMsg } from "./ChatPanel";
 import { startsTurn } from "./codemap";
 import { captionFor, edgesFor, type FlowEdgeId } from "./flow";
 import { FlowDiagram, LIT_MS } from "./FlowDiagram";
@@ -14,7 +14,7 @@ import { PageChrome } from "../PageChrome";
 import { RestingView } from "./RestingView";
 import { STEPS, stepVisible } from "./steps";
 import { StatusTray } from "./StatusTray";
-import { callStage, chatSuggestions, spokenSuggestions } from "./suggest";
+import { callStage, chatSuggestions, SCENARIOS, spokenSuggestions } from "./suggest";
 import { PhoneIcon, VoicePanel, type CallState } from "./VoicePanel";
 
 const api = visitorApi("/twilio/visitor");
@@ -67,6 +67,10 @@ export function HealthApp() {
   const [narrow, setNarrow] = useState(false);
   const [callout, setCallout] = useState(false);
   const [autoCall, setAutoCall] = useState(false);
+  /** A scenario chip tapped on the Voice tab: shown first in the call's "Try saying" line. */
+  const [sayPick, setSayPick] = useState<string | null>(null);
+  /** The current or last call, as transcript lines for the chat window. */
+  const [callLog, setCallLog] = useState<VisitorCallTranscript | null>(null);
   /** How many Ava replies there were when the visitor closed the voice banner: it comes back after the next one. */
   const [ctaClosedAt, setCtaClosedAt] = useState(-1);
 
@@ -272,11 +276,38 @@ export function HealthApp() {
   // middle of a task (offering times, holding a slot, asking to confirm).
   const lastWho = chat.messages[chat.messages.length - 1]?.who;
   const youSent = chat.messages.some((m) => m.who === "you");
-  const midTask = /\n\s*1\.|which (one|time)|should i|shall i|would you like me to|go ahead|keep the current/i.test(lastAva);
+  // Ava ending on a question ("Do you want a new day or time?") is still mid-task: the voice banner waits.
+  const midTask = /\?\s*$/.test(lastAva) || /\n\s*1\.|which (one|time)|should i|shall i|would you like me to|go ahead|keep the current/i.test(lastAva);
   const settled = youSent && !chat.waiting && lastWho === "ava" && !midTask;
   const showCta = mode === "chat" && voiceOk && avaReplies > ctaClosedAt && (!!confirmed || handoffAsked || settled);
   const inCall = callState === "checking" || callState === "connecting" || callState === "live";
   const chatReady = !!session && chat.status === "ready";
+
+  // During a call, poll the transcript once a second so the chat window fills in as the caller and Ava speak.
+  // One last read after the call ends picks up the final turn.
+  useEffect(() => {
+    if (!visitorId || mode !== "voice" || (!inCall && callState !== "ended")) return;
+    let stop = false;
+    // The greeting lives in the server's call state, gone once the call ends: keep the one already shown.
+    const read = () => api.callTranscript(visitorId).then((t) => {
+      if (!stop) setCallLog((prev) => (prev && prev.call_sid === t.call_sid && !t.greeting ? { ...t, greeting: prev.greeting } : t));
+    }).catch(() => undefined);
+    void read();
+    if (!inCall) return () => { stop = true; };
+    const timer = window.setInterval(read, 1000);
+    return () => { stop = true; window.clearInterval(timer); };
+  }, [visitorId, mode, inCall, callState]);
+  const callLines = useMemo<ChatMsg[]>(() => {
+    if (!callLog?.call_sid) return [];
+    const sid = callLog.call_sid;
+    const out: ChatMsg[] = [];
+    if (callLog.greeting) out.push({ id: `${sid}-g`, who: "ava", text: callLog.greeting, voice: true });
+    for (const t of [...callLog.turns, ...(callLog.live ? [callLog.live] : [])]) {
+      if (t.caller) out.push({ id: `${sid}-${t.turn}-you`, who: "you", text: t.caller, voice: true });
+      if (t.ava) out.push({ id: `${sid}-${t.turn}-ava`, who: "ava", text: t.ava, voice: true });
+    }
+    return out;
+  }, [callLog]);
 
   // A finished call may have used the visitor's last call for the hour.
   useEffect(() => {
@@ -383,7 +414,22 @@ export function HealthApp() {
               <button type="button" className="cl-voice-cta-x" aria-label="Dismiss" onClick={() => setCtaClosedAt(avaReplies)}>&times;</button>
             </div>
           ) : null}
-          <ChatLog messages={chat.messages} status={phase === "loading" ? "connecting" : chat.status} waiting={chat.waiting} stalled={chat.stalled} onRestart={restartChat} onResend={() => void chat.resend()} />
+          <ChatLog messages={mode === "voice" ? [...chat.messages, ...callLines] : chat.messages} status={phase === "loading" ? "connecting" : chat.status} waiting={chat.waiting} stalled={chat.stalled} onRestart={restartChat} onResend={() => void chat.resend()} />
+          <div className="cl-try" role="group" aria-label="Conversations to try">
+            <span className="cl-try-k">Try</span>
+            {SCENARIOS.map((sc) => (
+              <button
+                key={sc.say}
+                type="button"
+                className={`cl-try-chip ${mode === "voice" && sayPick === sc.say ? "is-on" : ""}`}
+                title={sc.hint}
+                disabled={mode === "chat" && (!chatReady || chat.waiting)}
+                onClick={() => (mode === "chat" ? void sendChat(sc.say) : setSayPick(sc.say))}
+              >
+                {sc.label}
+              </button>
+            ))}
+          </div>
           {mode === "chat" ? (
             <>
               <SuggestionRow items={suggestions} disabled={!chatReady || chat.waiting} onSend={(t) => void sendChat(t)} onVoice={() => toVoice()} />
@@ -394,7 +440,7 @@ export function HealthApp() {
               token={session.token}
               accountNumber={session.account_number}
               desk={desk}
-              say={say}
+              say={sayPick ? [sayPick, ...say.filter((t) => t !== sayPick)] : say}
               autoStart={autoCall}
               buildHref={ARCH_HREF}
               onState={(s) => {
