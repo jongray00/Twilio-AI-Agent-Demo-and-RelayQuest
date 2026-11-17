@@ -415,21 +415,22 @@ export function HealthApp() {
             </div>
           ) : null}
           <ChatLog messages={mode === "voice" ? [...chat.messages, ...callLines] : chat.messages} status={phase === "loading" ? "connecting" : chat.status} waiting={chat.waiting} stalled={chat.stalled} onRestart={restartChat} onResend={() => void chat.resend()} />
+          {mode === "voice" ? (
           <div className="cl-try" role="group" aria-label="Conversations to try">
             <span className="cl-try-k">Try</span>
             {SCENARIOS.map((sc) => (
               <button
                 key={sc.say}
                 type="button"
-                className={`cl-try-chip ${mode === "voice" && sayPick === sc.say ? "is-on" : ""}`}
+                className={`cl-try-chip ${sayPick === sc.say ? "is-on" : ""}`}
                 title={sc.hint}
-                disabled={mode === "chat" && (!chatReady || chat.waiting)}
-                onClick={() => (mode === "chat" ? void sendChat(sc.say) : setSayPick(sc.say))}
+                onClick={() => setSayPick(sc.say)}
               >
                 {sc.label}
               </button>
             ))}
           </div>
+          ) : null}
           {mode === "chat" ? (
             <>
               <SuggestionRow items={suggestions} disabled={!chatReady || chat.waiting} onSend={(t) => void sendChat(t)} onVoice={() => toVoice()} />
