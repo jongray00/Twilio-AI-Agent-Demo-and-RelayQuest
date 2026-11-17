@@ -144,8 +144,8 @@ export function CallControls({ live, secs, maxS, call, micMuted, onMicMuted, onH
       const left = Math.min(Math.max(8, r.left + r.width / 2 - width / 2), vw - width - 8);
       const below = vh - r.bottom - 16, above = r.top - 16;
       setPlace(below >= 220 || below >= above
-        ? { left, top: r.bottom + 8, width, maxHeight: Math.max(120, below) }
-        : { left, bottom: vh - r.top + 8, width, maxHeight: Math.max(120, above) });
+        ? { left, top: r.bottom + 8, width, maxHeight: Math.max(280, below) }
+        : { left, bottom: vh - r.top + 8, width, maxHeight: Math.max(280, above) });
     }
     setOpts([]); // never show the other menu's devices while this list loads
     void read(kind);
@@ -197,7 +197,7 @@ export function CallControls({ live, secs, maxS, call, micMuted, onMicMuted, onH
     // Rendered on <body>: the host card scrolls and clips, which cut the list off at the card's edge.
     return createPortal(
       <div className={`cc-portal${className ? ` ${className}` : ""}`}>
-      <div ref={menuEl} className="cc-menu" role="menu" aria-label={label} onKeyDown={onMenuKey} style={place ? { position: "fixed", left: place.left, top: place.top, bottom: place.bottom, width: place.width, maxHeight: place.maxHeight, overflowY: "auto", transform: "none", zIndex: 1000 } : undefined}>
+      <div ref={menuEl} className="cc-menu" role="menu" aria-label={label} onKeyDown={onMenuKey} style={place ? { position: "fixed", left: place.left, top: place.top ?? "auto", bottom: place.bottom ?? "auto", width: place.width, maxHeight: place.maxHeight, overflowY: "auto", transform: "none", zIndex: 1000 } : undefined}>
         <p className="cc-menu-h" aria-hidden>{kind === "mic" ? "Microphone" : "Speaker"}</p>
         {fixed ? (
           <button type="button" role="menuitem" className="cc-item" aria-disabled="true" ref={(el) => { items.current[0] = el; }}>
