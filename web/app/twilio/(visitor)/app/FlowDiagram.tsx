@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { labelIn, edgePath, type FlowEdge, edgesIn, initialStageTrack, LIT_MS, nodesIn, nodesOf, onlyMode, STAGES, stageOf, stepStage, zonesIn, type StageTrack, type FlowEdgeId, type FlowMode, type FlowView, type VoiceStage } from "./flow";
-import { turnSummary, type LatencyState } from "./latency";
+import { fmtMs, turnBreakdown, type LatencyState } from "./latency";
 
 /** Arrows from one batch of events light one after another, this far apart, so the path reads as a sequence. */
 const STEP_MS = 1100;
@@ -172,7 +172,9 @@ export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, arch
   const litNodes = new Set(nodesOf(edges.filter((e) => lit(e.id)).map((e) => e.id), drawn));
   const usedNodes = new Set(nodesOf(edges.filter((e) => used(e.id)).map((e) => e.id), drawn));
   const turn = latency.cur.n > 0 && Object.keys(latency.cur.hops).length ? latency.cur : latency.last ?? latency.cur;
-  const summary = turnSummary(latency.cur.server !== null || latency.cur.browser !== null ? latency.cur : latency.last);
+  const showCur = latency.cur.server !== null || latency.cur.browser !== null;
+  const calc = turnBreakdown(showCur ? latency.cur : latency.last);
+  const prevTurn = turnBreakdown(showCur ? latency.last : null);
 
   return (
     <section className="cl-flow cl-panel cl-panel-quiet" data-tour="diagram" aria-labelledby="flow-h">
@@ -338,10 +340,42 @@ export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, arch
             </>
           )}
         </p>
-        <p className="cl-flow-turn" data-testid="turn-latency">
-          {summary ? `${summary}.` : "Measured times for each turn appear on the arrows."}
-          {view === "voice" ? " Speech and TTS inside ConversationRelay are not timed." : null}
-        </p>
+        {calc ? (
+          <div className="cl-lat" data-testid="turn-latency" role="table" aria-label={`Latency for turn ${calc.n}`}>
+            <div className="cl-lat-head" role="row">
+              <span className="cl-lat-k" role="columnheader">Latency</span>
+              <span className="cl-lat-turn">Turn {calc.n} &middot; {calc.channel}</span>
+              <span className="cl-lat-total">total {fmtMs(calc.total)}</span>
+            </div>
+            <ol className="cl-lat-rows">
+              {calc.rows.map((r, i) => (
+                <li key={r.label} className={`cl-lat-row ${r.ms === null ? "is-unmeasured" : ""}`} role="row">
+                  <span className="cl-lat-i">{i + 1}</span>
+                  <span className="cl-lat-label" role="cell">{r.label}</span>
+                  <span className="cl-lat-bar" aria-hidden="true">
+                    {r.ms !== null && calc.total > 0 ? <span style={{ width: `${Math.min(100, (r.ms / calc.total) * 100)}%` }} /> : null}
+                  </span>
+                  <span className="cl-lat-ms" role="cell">{r.ms === null ? "not measured" : fmtMs(r.ms)}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="cl-lat-foot">
+              <span>{calc.totalLabel}</span>
+              <span className="cl-lat-ms">{fmtMs(calc.total)}</span>
+            </div>
+            {calc.channel === "chat" && calc.server !== null && calc.total !== calc.server ? (
+              <div className="cl-lat-foot cl-lat-sub"><span>On the server, webhook to reply posted</span><span className="cl-lat-ms">{fmtMs(calc.server)}</span></div>
+            ) : null}
+            {prevTurn ? (
+              <div className="cl-lat-foot cl-lat-sub"><span>Previous turn ({prevTurn.channel})</span><span className="cl-lat-ms">{fmtMs(prevTurn.total)}</span></div>
+            ) : null}
+          </div>
+        ) : (
+          <p className="cl-flow-turn" data-testid="turn-latency">
+            Each turn&rsquo;s hops and their measured times appear here.
+            {view === "voice" ? " Speech and TTS inside ConversationRelay are not timed." : null}
+          </p>
+        )}
         {callout ? (
           <span className="cl-callout" role="status" data-testid="build-callout">
             <span>That call just used the path in this diagram. See how it&rsquo;s built.</span>

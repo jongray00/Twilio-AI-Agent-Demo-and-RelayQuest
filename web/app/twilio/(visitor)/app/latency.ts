@@ -18,11 +18,15 @@ export type Turn = {
   tools: { ms: number; calls: number } | null;
   /** Measured in this browser: message sent to Ava's reply shown (chat only). */
   browser: number | null;
+  /** Webhook or prompt received to the agent's first model call, to first model output, and the reply post (chat). */
+  agent: number | null;
+  first: number | null;
+  post: number | null;
 };
 /** `pending`: a browser round trip measured before the event poll saw its turn start. */
 export type LatencyState = { cur: Turn; last: Turn | null; pending: number | null };
 
-const empty = (n: number, channel: Turn["channel"]): Turn => ({ n, channel, hops: {}, server: null, model: null, tools: null, browser: null });
+const empty = (n: number, channel: Turn["channel"]): Turn => ({ n, channel, hops: {}, server: null, model: null, tools: null, browser: null, agent: null, first: null, post: null });
 
 export function initialLatency(): LatencyState {
   return { cur: empty(0, null), last: null, pending: null };
@@ -80,15 +84,16 @@ export function latencyReducer(s: LatencyState, e: Ev | { type: "browser.roundtr
   switch (p.kind) {
     case "agent_start":
       cur = channel === "chat" ? hop("e-webhook", `to agent ${fmtMs(ms)}`) : hop("e-ws", `prompt to agent ${fmtMs(ms)}`);
+      cur = { ...cur, agent: ms };
       break;
     case "first_token":
-      cur = hop("e-model", `first token ${fmtMs(ms)}`);
+      cur = { ...hop("e-model", `first token ${fmtMs(ms)}`), first: ms };
       break;
     case "tools":
       cur = { ...hop("e-tools", `${count ?? "?"} calls, ${fmtMs(ms)}`), tools: { ms, calls: count ?? 0 } };
       break;
     case "post":
-      cur = hop("e-post", `post ${fmtMs(ms)}`);
+      cur = { ...hop("e-post", `post ${fmtMs(ms)}`), post: ms };
       break;
     case "model":
       cur = { ...cur, model: { ms, rounds: count ?? 0 } };
@@ -115,4 +120,43 @@ export function turnSummary(t: Turn | null): string | null {
   }
   if (t.browser !== null) parts.push(`${fmtMs(t.browser)} in your browser`);
   return `Turn ${t.n}: ${parts.join(", ")}`;
+}
+
+/** One line of the latency breakdown. `ms` null: a hop inside Twilio that this app cannot time. */
+export type HopRow = { label: string; ms: number | null; derived?: boolean };
+export type Breakdown = { n: number; channel: "chat" | "voice"; rows: HopRow[]; total: number; totalLabel: string; server: number | null };
+
+/**
+ * The turn as a list of hops in order, each with its own time, adding up to the total. Rows come only
+ * from measured numbers; a row computed from two of them (a difference) is marked derived. Model time is
+ * split at the first output so the rows do not double count: first output = first_token - agent_start,
+ * rest = model - that. "Other server work" is whatever of the server total no row accounts for.
+ */
+export function turnBreakdown(t: Turn | null): Breakdown | null {
+  if (!t || t.n === 0 || !t.channel || (t.server === null && t.browser === null)) return null;
+  const voice = t.channel === "voice";
+  const rows: HopRow[] = [];
+  const round1 = t.first !== null && t.agent !== null ? Math.max(0, t.first - t.agent) : null;
+  const rest = t.model && round1 !== null ? Math.max(0, t.model.ms - round1) : null;
+  if (voice) rows.push({ label: "Speech to text (ConversationRelay)", ms: null });
+  else if (t.browser !== null && t.server !== null)
+    rows.push({ label: "Twilio and network, both ways (browser total minus server)", ms: Math.max(0, t.browser - t.server), derived: true });
+  if (t.agent !== null) rows.push({ label: voice ? "Prompt to agent" : "Webhook to agent", ms: t.agent });
+  if (round1 !== null) rows.push({ label: "Model, first output", ms: round1, derived: true });
+  else if (t.model) rows.push({ label: `Model (${t.model.rounds} ${t.model.rounds === 1 ? "round" : "rounds"})`, ms: t.model.ms });
+  if (t.tools) rows.push({ label: `Tool calls (${t.tools.calls})`, ms: t.tools.ms });
+  if (rest !== null && t.model) {
+    const more = t.model.rounds > 1 ? `, ${t.model.rounds - 1} more ${t.model.rounds === 2 ? "round" : "rounds"}` : "";
+    rows.push({ label: `Model, rest of reply${more}`, ms: rest, derived: true });
+  }
+  if (t.post !== null) rows.push({ label: "Reply posted (messages.create)", ms: t.post });
+  if (t.server !== null) {
+    const counted = (t.agent ?? 0) + (t.model ? t.model.ms : round1 ?? 0) + (t.tools?.ms ?? 0) + (t.post ?? 0);
+    const other = t.server - counted;
+    if (other >= 1) rows.push({ label: "Other server work", ms: other, derived: true });
+  }
+  if (voice) rows.push({ label: "Text to speech (ConversationRelay)", ms: null });
+  const total = !voice && t.browser !== null ? t.browser : (t.server ?? 0);
+  const totalLabel = voice ? "On the server, prompt to last token" : t.browser !== null ? "In your browser, send to reply shown" : "On the server, webhook to reply posted";
+  return { n: t.n, channel: t.channel, rows, total, totalLabel, server: t.server };
 }

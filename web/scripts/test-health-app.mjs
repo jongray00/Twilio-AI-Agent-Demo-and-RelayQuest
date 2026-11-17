@@ -345,6 +345,28 @@ assert.ok(!asksToConfirm("Which one works for you? Or I can look at a different 
   assert.equal(run([{ type: "turn.hop", payload: { kind: "total", channel: "chat" } }]).cur.server, null);
   assert.equal(run([{ type: "crm.lookup", payload: { status: 401 } }]).cur.hops["e-crm"], undefined);
   for (const t of [turnSummary(run([hop("total", 10)]).cur)]) assert.ok(!/—/.test(t) && !BANNED.test(t));
+
+  // the calculator: one row per hop, measured rows add up to the total, Twilio's own hops shown as not measured
+  const { turnBreakdown } = lat;
+  assert.equal(turnBreakdown(initialLatency().cur), null);
+  let b = turnBreakdown(latencyReducer(run([
+    { type: "chat.message", label: "Visitor message" },
+    hop("agent_start", 12), hop("first_token", 812), hop("model", 4100, "chat", 3), hop("tools", 45, "chat", 12), hop("post", 210), hop("total", 5230),
+  ]), { type: "browser.roundtrip", ms: 6000 }).cur);
+  assert.deepEqual(b.rows.map((r) => [r.label, r.ms]), [
+    ["Twilio and network, both ways (browser total minus server)", 770],
+    ["Webhook to agent", 12], ["Model, first output", 800], ["Tool calls (12)", 45],
+    ["Model, rest of reply, 2 more rounds", 3300], ["Reply posted (messages.create)", 210], ["Other server work", 863],
+  ]);
+  assert.equal(b.total, 6000);
+  assert.equal(b.rows.reduce((a, r) => a + r.ms, 0), 6000);
+  b = turnBreakdown(run([{ type: "relay.message", payload: { kind: "prompt" } },
+    hop("agent_start", 12, "voice"), hop("first_token", 420, "voice"), hop("model", 1100, "voice", 1), hop("tools", 265, "voice", 3), hop("total", 1400, "voice")]).cur);
+  assert.equal(b.rows[0].ms, null);
+  assert.equal(b.rows.at(-1).ms, null);
+  assert.equal(b.rows.filter((r) => r.ms !== null).reduce((a, r) => a + r.ms, 0), 1400);
+  assert.equal(b.totalLabel, "On the server, prompt to last token");
+  for (const r of b.rows) assert.ok(!/—/.test(r.label) && !BANNED.test(r.label));
 }
 
 // ---- suggested replies follow the conversation ----
