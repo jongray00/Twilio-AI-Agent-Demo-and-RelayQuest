@@ -257,7 +257,12 @@ for (const { r, main, diagram, lens, tweaks } of boards) {
   check(codeBad.length === 0, `twilio/arch: every code step is 8 to 16 lines and shows a real Twilio identifier${codeBad.length ? ` | ${codeBad.map((s) => `${s.id}:${s.lines.length}`).join(", ")}` : ""}`);
   const ifCopy = JSON.stringify(IF.IFACES) + JSON.stringify(PS.PSEUDO);
   check(!/[—–]/.test(ifCopy) && !/\b(just|simply|easy|easily|straightforward)\b/i.test(ifCopy), "twilio/arch: interface and code copy has no dashes and none of the banned words");
-  const boards = [...paths, ...paths.map((p) => ({ ...p, id: `${p.id}+interfaces`, iface: true, hops: p.hops.map((h) => ({ ...h, label: IF.IFACES[p.id][h.n].tag })) }))];
+  // The Agent tab: inside Ava and the backend, on the same board machinery.
+  build(`${dir}/agentboard.ts`, "arch-agent.js");
+  const AG = await import(pathToFileURL(join(out, "arch-agent.js")).href);
+  check(AG.AGENT.hops.every((h) => (AG.AGENT_CODE[h.n] ?? []).length && AG.AGENT_CODE[h.n].every((c) => PS.PSEUDO_BY_ID[c])), "twilio/arch/agent: every hop has code steps that exist");
+  check(AG.AGENT.nodes.every((n) => AG.AGENT_BLURBS[n.id]) && !/[—–]/.test(JSON.stringify(AG)) && !/\b(just|simply|easy|easily|straightforward)\b/i.test(JSON.stringify(AG.AGENT) + JSON.stringify(AG.AGENT_BLURBS)), "twilio/arch/agent: every box has a popover; no dashes or banned words");
+  const boards = [...paths, AG.AGENT, ...paths.map((p) => ({ ...p, id: `${p.id}+interfaces`, iface: true, hops: p.hops.map((h) => ({ ...h, label: IF.IFACES[p.id][h.n].tag })) }))];
   const sampled = (l) => (l.bulge ? Array.from({ length: 9 }, (_, i) => G.pointAt(l.p1, l.p2, l.bulge, i / 8)) : [l.p1, l.p2]);
   const fit = (text, w, max, min) => { const room = w - 16; const single = Math.min(max, room / (text.length * 0.44)); if (single >= min || !text.includes(" ")) return { lines: [text], size: Math.max(min, single) }; const ws = text.split(" "); let best = [text], bm = Infinity; for (let i = 1; i < ws.length; i++) { const l = [ws.slice(0, i).join(" "), ws.slice(i).join(" ")]; const m = Math.max(...l.map((x) => x.length)); if (m < bm) { bm = m; best = l; } } return { lines: best, size: Math.max(min, Math.min(max, room / (bm * 0.44))) }; };
   for (const p of boards) {

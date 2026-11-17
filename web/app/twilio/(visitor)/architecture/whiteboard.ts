@@ -14,7 +14,9 @@ export type BoardNodeId =
 
 /** A numbered hop plus the sentence shown under the sketch while it is the latest one drawn. */
 export type BoardHop = FlowHop & { detail: string };
-export type BoardPath = Flow & { id: PathId; goal: string; hops: BoardHop[]; zones: DiagramZone[]; nodes: DiagramNode[] };
+/** The boards: one per visitor path, plus the Agent tab (agentboard.ts). */
+export type BoardId = PathId | "agent";
+export type BoardPath = Flow & { id: BoardId; goal: string; hops: BoardHop[]; zones: DiagramZone[]; nodes: DiagramNode[] };
 
 // Grid: five rows and the columns of each zone, in board units. Both boards share it, so a box shared by both
 // paths stays put when the toggle changes.

@@ -1,0 +1,663 @@
+{
+  "groups": [
+    "Identity",
+    "Look up",
+    "Checklist",
+    "Change a visit",
+    "Follow-ups",
+    "Hand off"
+  ],
+  "max_rounds": 20,
+  "tools": [
+    {
+      "name": "verify_patient",
+      "group": "Identity",
+      "description": "Check a caller's identity with full name and date of birth. Only for an unidentified caller on a phone call. Never needed when the patient is already signed in, as in a text thread or a call from a known number.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "patients.verify_patient",
+      "writes": false,
+      "inputs": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "dob",
+          "type": "string",
+          "required": true,
+          "description": "YYYY-MM-DD"
+        }
+      ],
+      "example": {
+        "input": {
+          "name": "Maria Lopez",
+          "dob": "1988-04-12"
+        },
+        "output": {
+          "ok": true,
+          "verified": true,
+          "patient_id": 1,
+          "first_name": "Maria"
+        }
+      }
+    },
+    {
+      "name": "send_verification_code",
+      "group": "Identity",
+      "description": "Send a one-time code to the patient's phone on file. Required once before book, reschedule or cancel.",
+      "channels": [
+        "voice"
+      ],
+      "calls": "verify.start (Twilio Verify; simulated for website visitors)",
+      "writes": false,
+      "inputs": [],
+      "example": {
+        "input": {},
+        "output": {
+          "ok": true,
+          "verified": true,
+          "simulated": true,
+          "message": "Identity already confirmed on screen; no code needed."
+        }
+      }
+    },
+    {
+      "name": "check_verification_code",
+      "group": "Identity",
+      "description": "Check the one-time code the patient read back.",
+      "channels": [
+        "voice"
+      ],
+      "calls": "verify.check (Twilio Verify; simulated for website visitors)",
+      "writes": false,
+      "inputs": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "description": "digits only"
+        }
+      ],
+      "example": {
+        "input": {
+          "code": "123456"
+        },
+        "output": {
+          "ok": true,
+          "verified": true,
+          "simulated": true,
+          "message": "Identity already confirmed on screen; no code needed."
+        }
+      }
+    },
+    {
+      "name": "list_appointments",
+      "group": "Look up",
+      "description": "List the patient's upcoming appointments with appointment_id, visit_type, provider, clinic and a speakable time. Call this first to find the visit being discussed.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "patients.list_appointments",
+      "writes": false,
+      "inputs": [],
+      "example": {
+        "input": {},
+        "output": {
+          "ok": true,
+          "patient_id": 203,
+          "count": 1,
+          "appointments": [
+            {
+              "appointment_id": 603,
+              "status": "booked",
+              "visit_type": "follow_up",
+              "slot_id": 562,
+              "start": "2026-11-18T15:00:00-06:00",
+              "display": "Wednesday, November 18 at 3:00 PM with Dr. X at Lakeshore North"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "find_slots",
+      "group": "Look up",
+      "description": "Find up to three open appointment times. Only offer times this returns.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "scheduling.find_slots",
+      "writes": false,
+      "inputs": [
+        {
+          "name": "visit_type",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "clinic",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "provider",
+          "type": "string",
+          "required": false,
+          "description": "provider last name"
+        },
+        {
+          "name": "after",
+          "type": "string",
+          "required": false,
+          "description": "ISO date or datetime"
+        },
+        {
+          "name": "before",
+          "type": "string",
+          "required": false,
+          "description": "ISO date or datetime"
+        },
+        {
+          "name": "part_of_day",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "morning",
+            "afternoon",
+            "evening",
+            "any"
+          ]
+        }
+      ],
+      "example": {
+        "input": {
+          "visit_type": "follow_up",
+          "clinic": "Lakeshore North",
+          "after": "2026-11-19",
+          "part_of_day": "afternoon"
+        },
+        "output": {
+          "ok": true,
+          "visit_type": "follow_up",
+          "count": 3,
+          "slots": [
+            {
+              "slot_id": 904,
+              "start": "2026-11-19T12:00:00-06:00",
+              "provider": "Dr. Okafor",
+              "clinic": "Lakeshore North",
+              "display": "Thursday, November 19 at 12:00 PM with Dr. Okafor at Lakeshore North"
+            },
+            {
+              "slot_id": 824,
+              "start": "2026-11-19T12:20:00-06:00",
+              "provider": "Dr. X",
+              "clinic": "Lakeshore North",
+              "display": "Thursday, November 19 at 12:20 PM with Dr. X at Lakeshore North"
+            },
+            {
+              "slot_id": 825,
+              "start": "2026-11-19T12:40:00-06:00",
+              "provider": "Dr. X",
+              "clinic": "Lakeshore North",
+              "display": "Thursday, November 19 at 12:40 PM with Dr. X at Lakeshore North"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "check_insurance",
+      "group": "Checklist",
+      "description": "Check the patient's coverage: plan, whether it is active, and the copay for the visit. Part of the checklist before searching for times.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "visit_support.check_insurance",
+      "writes": false,
+      "inputs": [
+        {
+          "name": "visit_type",
+          "type": "string",
+          "required": false,
+          "description": "visit_type of the appointment"
+        }
+      ],
+      "example": {
+        "input": {
+          "visit_type": "follow_up"
+        },
+        "output": {
+          "ok": true,
+          "patient_id": 203,
+          "plan_name": "Lakefront Advantage PPO",
+          "status": "active",
+          "copay_usd": 25,
+          "message": "Your Lakefront Advantage PPO plan is active, with a $25 copay.",
+          "visit_type": "follow_up"
+        }
+      }
+    },
+    {
+      "name": "get_patient_preferences",
+      "group": "Checklist",
+      "description": "Get the patient's preferred provider, clinic, time of day and contact channel. Use it to rank the times you offer.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "visit_support.get_patient_preferences",
+      "writes": false,
+      "inputs": [],
+      "example": {
+        "input": {},
+        "output": {
+          "ok": true,
+          "patient_id": 203,
+          "preferred_provider": "Dr. Brooks",
+          "preferred_clinic": "Lakeshore North",
+          "preferred_part_of_day": "any",
+          "preferred_contact_channel": "voice"
+        }
+      }
+    },
+    {
+      "name": "get_visit_type_rules",
+      "group": "Checklist",
+      "description": "Get the length, eligible providers and any prep notes for a visit type.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "visit_support.get_visit_type_rules",
+      "writes": false,
+      "inputs": [
+        {
+          "name": "visit_type",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "example": {
+        "input": {
+          "visit_type": "follow_up"
+        },
+        "output": {
+          "ok": true,
+          "visit_type": "follow_up",
+          "specialty": "family medicine",
+          "duration_minutes": 20,
+          "eligible_providers": [
+            "Dr. X",
+            "Dr. Reyes",
+            "Dr. Kim",
+            "Dr. Okafor"
+          ],
+          "prep_notes": "Bring any home readings or notes since your last visit."
+        }
+      }
+    },
+    {
+      "name": "get_clinic_info",
+      "group": "Checklist",
+      "description": "Get a clinic's hours, address and parking. Pass the clinic name from the appointment.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "visit_support.get_clinic_info",
+      "writes": false,
+      "inputs": [
+        {
+          "name": "clinic",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "example": {
+        "input": {
+          "clinic": "Lakeshore North"
+        },
+        "output": {
+          "ok": true,
+          "clinic": "Lakeshore North",
+          "hours": "Monday to Friday, 8 AM to 5 PM",
+          "address": "4100 N Harbor Point Dr, Chicago, IL 60613",
+          "parking": "Free lot behind the building, with accessible spaces by the main door."
+        }
+      }
+    },
+    {
+      "name": "hold_slot",
+      "group": "Change a visit",
+      "description": "Hold a time for two minutes while the patient decides. Call it once they pick a time.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "scheduling.hold_slot",
+      "writes": true,
+      "inputs": [
+        {
+          "name": "slot_id",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "example": {
+        "input": {
+          "slot_id": 904
+        },
+        "output": {
+          "ok": true,
+          "held": true,
+          "slot_id": 904,
+          "expires_at": "2026-11-16T20:42:25-06:00",
+          "hold_seconds": 120,
+          "display": "Thursday, November 19 at 12:00 PM with Dr. Okafor at Lakeshore North"
+        }
+      }
+    },
+    {
+      "name": "book",
+      "group": "Change a visit",
+      "description": "Book a held time as a new appointment. Only after the patient clearly agrees.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "scheduling.book",
+      "writes": true,
+      "inputs": [
+        {
+          "name": "slot_id",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "visit_type",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "example": {
+        "input": {
+          "slot_id": 824,
+          "visit_type": "follow_up"
+        },
+        "output": {
+          "ok": true,
+          "booked": true,
+          "appointment_id": 605,
+          "status": "booked",
+          "display": "Thursday, November 19 at 12:20 PM with Dr. X at Lakeshore North",
+          "message": "You're all set for Thursday, November 19 at 12:20 PM with Dr. X at Lakeshore North."
+        }
+      }
+    },
+    {
+      "name": "reschedule",
+      "group": "Change a visit",
+      "description": "Move an existing appointment to a held time. Only after the patient clearly agrees.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "scheduling.reschedule",
+      "writes": true,
+      "inputs": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "required": true,
+          "description": "appointment_id from list_appointments or a booking"
+        },
+        {
+          "name": "new_slot_id",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "example": {
+        "input": {
+          "appointment_id": 603,
+          "new_slot_id": 904
+        },
+        "output": {
+          "ok": true,
+          "rescheduled": true,
+          "appointment_id": 604,
+          "previous_appointment_id": 603,
+          "display": "Thursday, November 19 at 12:00 PM with Dr. Okafor at Lakeshore North",
+          "message": "Done. You're now booked for Thursday, November 19 at 12:00 PM with Dr. Okafor at Lakeshore North.",
+          "waitlist_offers": 3
+        }
+      }
+    },
+    {
+      "name": "cancel",
+      "group": "Change a visit",
+      "description": "Cancel an appointment. Only after the patient clearly agrees.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "scheduling.cancel",
+      "writes": true,
+      "inputs": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "required": true,
+          "description": "appointment_id from list_appointments or a booking"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "example": {
+        "input": {
+          "appointment_id": 605,
+          "reason": "patient_request"
+        },
+        "output": {
+          "ok": true,
+          "cancelled": true,
+          "appointment_id": 605,
+          "display": "Thursday, November 19 at 12:20 PM with Dr. X at Lakeshore North",
+          "message": "Your appointment on Thursday, November 19 at 12:20 PM with Dr. X at Lakeshore North is cancelled.",
+          "waitlist_offers": 3
+        }
+      }
+    },
+    {
+      "name": "send_confirmation",
+      "group": "Follow-ups",
+      "description": "Send the patient a written confirmation of an appointment. During a phone call, channel sms texts it to the phone on file. Follow-up step after a booking change.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "visit_support.send_confirmation (on screen for website visitors)",
+      "writes": true,
+      "inputs": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "required": true,
+          "description": "appointment_id from list_appointments or a booking"
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "sms",
+            "voice"
+          ]
+        }
+      ],
+      "example": {
+        "input": {
+          "appointment_id": 604
+        },
+        "output": {
+          "ok": true,
+          "appointment_id": 604,
+          "channel": "chat",
+          "status": "shown",
+          "display": "Thursday, November 19 at 12:00 PM with Dr. Okafor at Lakeshore North",
+          "message": "The confirmation is shown on the patient's screen in this chat. Nothing was texted or sent to their phone; tell them it is on their screen."
+        }
+      }
+    },
+    {
+      "name": "add_to_calendar",
+      "group": "Follow-ups",
+      "description": "Create a calendar invite link for an appointment. Follow-up step after a booking change.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "visit_support.add_to_calendar",
+      "writes": false,
+      "inputs": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "required": true,
+          "description": "appointment_id from list_appointments or a booking"
+        }
+      ],
+      "example": {
+        "input": {
+          "appointment_id": 604
+        },
+        "output": {
+          "ok": true,
+          "appointment_id": 604,
+          "calendar_link": "https://api.competitive-analysis.34-134-124-65.sslip.io/calendar/604.ics",
+          "display": "Thursday, November 19 at 12:00 PM with Dr. Okafor at Lakeshore North",
+          "message": "I've made a calendar invite for you."
+        }
+      }
+    },
+    {
+      "name": "notify_care_team",
+      "group": "Follow-ups",
+      "description": "Leave a short note for the provider's care team about what changed. Minimum necessary detail, no medical information. Follow-up step after a booking change.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "visit_support.notify_care_team",
+      "writes": true,
+      "inputs": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "required": true,
+          "description": "appointment_id from list_appointments or a booking"
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "example": {
+        "input": {
+          "appointment_id": 604,
+          "note": "Visit moved at the patient's request."
+        },
+        "output": {
+          "ok": true,
+          "appointment_id": 604,
+          "notified": true,
+          "team": "Dr. Okafor's care team",
+          "message": "I've passed a note to Dr. Okafor's care team."
+        }
+      }
+    },
+    {
+      "name": "update_ehr",
+      "group": "Follow-ups",
+      "description": "Write the change to the patient's record in the EHR. Follow-up step after a booking change.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "visit_support.update_ehr",
+      "writes": true,
+      "inputs": [
+        {
+          "name": "appointment_id",
+          "type": "integer",
+          "required": true,
+          "description": "appointment_id from list_appointments or a booking"
+        }
+      ],
+      "example": {
+        "input": {
+          "appointment_id": 604
+        },
+        "output": {
+          "ok": true,
+          "synced": true,
+          "ehr_ref": "EHR-000604",
+          "appointment_id": 604
+        }
+      }
+    },
+    {
+      "name": "handoff_to_front_desk",
+      "group": "Hand off",
+      "description": "Pass the patient to the front desk and end the AI session. Use ONLY when the patient asks a question about a medication, asks to speak to the front desk or a person, or describes urgent symptoms. Never use it for scheduling, insurance or clinic questions.",
+      "channels": [
+        "chat",
+        "voice"
+      ],
+      "calls": "engagement.handoff, then <Redirect> to the Studio front desk on a call",
+      "writes": true,
+      "inputs": [
+        {
+          "name": "reason",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "required": true,
+          "description": "One line, minimum necessary detail"
+        },
+        {
+          "name": "urgent",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "example": {
+        "input": {
+          "reason": "medication question",
+          "summary": "Asks whether ibuprofen is safe with her blood pressure medicine.",
+          "urgent": false
+        },
+        "output": {
+          "ok": true,
+          "handoff_id": 1,
+          "message": "I'm connecting you with our front desk team."
+        }
+      }
+    }
+  ]
+}

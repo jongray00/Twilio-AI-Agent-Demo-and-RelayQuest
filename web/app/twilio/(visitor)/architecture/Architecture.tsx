@@ -9,45 +9,52 @@ import "./architecture.css";
 import { CodeBeside } from "./CodeBeside";
 import { IFACES, LENSES, LENS_TITLE, type BoardLens } from "./interfaces";
 import { Legend, Sketch, viewOf } from "./Sketch";
-import { BOX_BLURBS, PATHS, type BoardHop, type BoardNodeId, type BoardPath, type PathId } from "./whiteboard";
+import { AGENT, AGENT_BLURBS, AGENT_CODE } from "./agentboard";
+import { ToolCatalog } from "./ToolCatalog";
+import { BOX_BLURBS, PATHS, type BoardHop, type BoardId, type BoardPath, type PathId } from "./whiteboard";
 
 const GAME_HREF = "/twilio/game";
 const INVITE_KEY = "lakeshore.arch-rq-invite-dismissed";
-/** The path named in the link (?path=voice), so the health app can open the board on the mode the visitor used. */
-function pathFromUrl(): PathId | null {
+/** The board named in the link (?path=voice, ?path=agent), so the health app can open the board on the mode the visitor used. */
+function pathFromUrl(): BoardId | null {
   try {
     const p = new URLSearchParams(window.location.search).get("path");
-    return p === "voice" || p === "chat" ? p : null;
+    return p === "voice" || p === "chat" || p === "agent" ? p : null;
   } catch {
     return null;
   }
 }
 
 /** The board with each arrow labelled by the function or interface it calls (the Interfaces lens). */
-function withInterfaces(path: BoardPath): BoardPath {
-  const ifaces = IFACES[path.id];
+function withInterfaces(path: BoardPath, id: PathId): BoardPath {
+  const ifaces = IFACES[id];
   const hops: BoardHop[] = (path.hops as BoardHop[]).map((h) => ({ ...h, label: ifaces[h.n]?.tag ?? h.label }));
   return { ...path, hops } as BoardPath;
 }
 
 export function Architecture() {
-  const [pathId, setPathId] = useState<PathId>("chat");
+  const [pathId, setPathId] = useState<BoardId>("chat");
   const [lens, setLens] = useState<BoardLens>("flow");
   const [k, setK] = useState(0);
   const [instant, setInstant] = useState(false);
-  const [selected, setSelected] = useState<BoardNodeId | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   // A small corner invite to RelayQuest: no guide, no overlay. It hides while the bottom RelayQuest card is on screen.
   const [invite, setInvite] = useState(false);
   const [ctaInView, setCtaInView] = useState(false);
   const ctaRef = useRef<HTMLElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
-  const basePath = PATHS[pathId];
-  const path = useMemo(() => (lens === "interfaces" ? withInterfaces(basePath) : basePath), [basePath, lens]);
+  const agentTab = pathId === "agent";
+  const basePath = pathId === "agent" ? AGENT : PATHS[pathId];
+  const path = useMemo(
+    () => (lens === "interfaces" && pathId !== "agent" ? withInterfaces(basePath, pathId) : basePath),
+    [basePath, lens, pathId],
+  );
   const total = path.hops.length;
   const latest = k > 0 ? basePath.hops[k - 1] : null;
   const codeHop = basePath.hops[Math.max(0, k - 1)];
-  const iface = latest ? IFACES[pathId][latest.n] : null;
+  const iface = latest && pathId !== "agent" ? IFACES[pathId][latest.n] : null;
+  const codeIds = pathId === "agent" ? (AGENT_CODE[codeHop.n] ?? []) : (IFACES[pathId][codeHop.n]?.code ?? []);
 
   useEffect(() => {
     // The link's path and the invite's dismissal need the client, so both are read after mount.
@@ -79,7 +86,7 @@ export function Architecture() {
     }
   }, []);
 
-  const choosePath = (p: PathId) => {
+  const choosePath = (p: BoardId) => {
     if (p === pathId) return;
     setPathId(p);
     setK(0);
@@ -129,7 +136,7 @@ export function Architecture() {
     return () => window.removeEventListener("keydown", onKey);
   }, [next, back]);
 
-  const open = (id: string) => setSelected((cur) => (cur === id ? null : (id as BoardNodeId)));
+  const open = (id: string) => setSelected((cur) => (cur === id ? null : id));
   // A click on the board draws the next step, or first closes an open box's details.
   const onBoardClick = () => (selected ? setSelected(null) : next());
 
@@ -164,15 +171,29 @@ export function Architecture() {
             </div>
             <div className="cl-sk-toggle" role="group" aria-label="What the arrows show">
               {LENSES.map((l) => (
-                <button key={l} type="button" aria-pressed={lens === l} onClick={() => setLens(l)} className="cl-sk-pill cl-sk-pill-lens">
+                <button
+                  key={l}
+                  type="button"
+                  aria-pressed={!agentTab && lens === l}
+                  onClick={() => {
+                    setLens(l);
+                    if (agentTab) choosePath("chat");
+                  }}
+                  className="cl-sk-pill cl-sk-pill-lens"
+                >
                   {LENS_TITLE[l]}
                 </button>
               ))}
             </div>
+            <div className="cl-sk-toggle" role="group" aria-label="Inside the agent">
+              <button type="button" aria-pressed={agentTab} onClick={() => choosePath("agent")} className="cl-sk-pill cl-sk-pill-agent">
+                Agent + tools
+              </button>
+            </div>
           </div>
         </div>
         <p className="cl-sk-goal">
-          {lens === "interfaces" ? "Each arrow names the function or interface it calls." : path.goal}
+          {lens === "interfaces" && !agentTab ? "Each arrow names the function or interface it calls." : path.goal}
         </p>
 
         <div
@@ -185,7 +206,13 @@ export function Architecture() {
           <div className="cl-sk-canvas">
             <Sketch key={pathId} path={path} k={k} instant={instant} selected={selected} onOpen={open} onAdvance={onBoardClick} />
             {selectedNode ? (
-              <BoxPopover ref={popRef} id={selectedNode.id as BoardNodeId} node={selectedNode} view={view} onClose={() => setSelected(null)} />
+              <BoxPopover
+                ref={popRef}
+                blurb={agentTab ? AGENT_BLURBS[selectedNode.id as keyof typeof AGENT_BLURBS] : BOX_BLURBS[selectedNode.id as keyof typeof BOX_BLURBS]}
+                node={selectedNode}
+                view={view}
+                onClose={() => setSelected(null)}
+              />
             ) : null}
           </div>
         </div>
@@ -236,8 +263,9 @@ export function Architecture() {
               </p>
             )}
           </div>
-          <CodeBeside key={`${pathId}:${codeHop.n}`} ids={IFACES[pathId][codeHop.n]?.code ?? []} upNext={k === 0} />
+          <CodeBeside key={`${pathId}:${codeHop.n}`} ids={codeIds} upNext={k === 0} />
         </div>
+        {agentTab ? <ToolCatalog /> : null}
       </section>
 
       <section ref={ctaRef} className="cl-arcade" aria-labelledby="rq-title">
@@ -294,7 +322,7 @@ function Sprite({ frame, flip, size = 4 }: { frame: number; flip?: boolean; size
 }
 
 type PopProps = {
-  id: BoardNodeId;
+  blurb: string;
   node: { label: string; x: number; y: number; w: number; h: number };
   view: { x: number; y: number; w: number; h: number };
   onClose: () => void;
@@ -302,7 +330,7 @@ type PopProps = {
 };
 
 /** A small card beside the box that was tapped: what it does, why it was chosen, what it costs. */
-function BoxPopover({ id, node, view, onClose, ref }: PopProps) {
+function BoxPopover({ blurb, node, view, onClose, ref }: PopProps) {
   const fx = (node.x + node.w / 2 - view.x) / view.w;
   const below = (node.y + node.h / 2 - view.y) / view.h < 0.55;
   const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
@@ -321,7 +349,7 @@ function BoxPopover({ id, node, view, onClose, ref }: PopProps) {
         <h3 className="cl-pop-title">{node.label}</h3>
         <button type="button" className="cl-pop-close" onClick={onClose} aria-label="Close details">&times;</button>
       </div>
-      <p className="cl-pop-note">{BOX_BLURBS[id]}</p>
+      <p className="cl-pop-note">{blurb}</p>
     </div>
   );
 }
