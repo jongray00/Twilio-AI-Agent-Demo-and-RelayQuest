@@ -1,0 +1,50 @@
+name: ava
+
+services:
+  # A free Cloudflare quick tunnel: gives the backend a public https address so Twilio can reach it.
+  # Its metrics port also tells the backend what that address is (/quicktunnel).
+  tunnel:
+    image: cloudflare/cloudflared:2026.11.1
+    command: tunnel --no-autoupdate --metrics 0.0.0.0:2000 --url http://backend:8000
+
+  # The FastAPI app. On start it reads the tunnel address, points Twilio at it, then runs the server.
+  backend:
+    build: ./backend
+    image: ava-backend
+    command: python -m app.quickstart start
+    env_file: .env
+    environment:
+      ALLOWED_ORIGINS: http://localhost:3000
+    depends_on:
+      - tunnel
+    ports:
+      - "8000:8000"
+    volumes:
+      - data:/app/data
+
+  # The Next.js app. http://localhost:3000/twilio
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_BASE: http://localhost:8000
+    ports:
+      - "3000:3000"
+
+  # The question-and-answer wizard. Not started by `docker compose up`; run it with
+  # `docker compose run --rm setup`. It writes ./.env (the repo root is mounted at /repo).
+  setup:
+    build: ./backend
+    image: ava-backend
+    command: python -m app.quickstart setup
+    user: root
+    stdin_open: true
+    tty: true
+    profiles: ["setup"]
+    environment:
+      ENV_FILE: /repo/.env
+    volumes:
+      - .:/repo
+
+volumes:
+  data:

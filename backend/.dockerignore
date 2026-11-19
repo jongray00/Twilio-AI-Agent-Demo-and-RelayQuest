@@ -1,5 +1,7 @@
 .venv
 .env
+.env.*
+*.egg-info
 data
 export
 tests
