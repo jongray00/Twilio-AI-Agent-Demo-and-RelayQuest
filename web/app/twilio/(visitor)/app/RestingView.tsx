@@ -28,8 +28,8 @@ async function getList<T>(url: string): Promise<T[]> {
   }
 }
 
-/** Shown in place of the live chat when the demo is resting (daily ceiling) or busy (the shared hourly budget). */
-export function RestingView({ why }: { why: "rest" | "busy" }) {
+/** Shown in place of the live chat when the demo is resting (daily ceiling) or busy (the shared hourly budget), or on purpose at /twilio/app/fallback. */
+export function RestingView({ why }: { why: "rest" | "busy" | "recorded" }) {
   const [items, setItems] = useState<RecordedItem[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [t, setT] = useState(0);
@@ -92,14 +92,23 @@ export function RestingView({ why }: { why: "rest" | "busy" }) {
         <div>
           <h1 className="cl-app-title">Maria&rsquo;s health app</h1>
           <p className="cl-app-sub">
-            {why === "busy"
-              ? "The live demo is busy right now. Please try again in a few minutes. Meanwhile, here is a recorded run of this demo: one real voice call, played back."
-              : "The live demo is resting. Here is a recorded run of this demo: one real voice call, played back."}
+            {why === "recorded"
+              ? "A recorded run of this demo: one real voice call, played back."
+              : why === "busy"
+                ? "The live demo is busy right now. Please try again in a few minutes. Meanwhile, here is a recorded run of this demo: one real voice call, played back."
+                : "The live demo is resting. Here is a recorded run of this demo: one real voice call, played back."}
           </p>
         </div>
-        <Link className="cl-btn" href="/twilio/architecture">
-          See the whole build
-        </Link>
+        <div className="cl-row">
+          {why === "recorded" ? (
+            <Link className="cl-btn cl-btn-primary" href="/twilio/app">
+              Try the live app
+            </Link>
+          ) : null}
+          <Link className="cl-btn" href="/twilio/architecture">
+            See the whole build
+          </Link>
+        </div>
       </div>
       {failed ? (
         <p className="cl-voice-note" role="status">The recorded run could not be loaded.</p>
