@@ -1,0 +1,150 @@
+/* Dev Hub (/twilio/devhub). Global CSS on purpose (CSS modules build empty here); every class is dh- prefixed. Palette follows landing.css. */
+.cl-root[data-page="dev"] > .cl-header, .cl-root[data-page="dev"] > .cl-footer { display: none; }
+.cl-root[data-page="dev"] > .cl-main { max-width: none; padding: 0; display: flex; }
+.cl-root[data-page="dev"] { background: #0f1722; }
+
+.dh-page { --bg: #0f1722; --card: #172233; --code: #0b121c; --line: #263449; --ink: #e8edf4; --body: #c3cedd; --mute: #a3b0c3; --teal: #2dd4bf; --teal2: #7fe3d4; --amber: #ffa94d; flex: 1; min-width: 0; min-height: 100dvh; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.55; scroll-behavior: smooth; }
+.dh-page h1, .dh-page h2, .dh-page h3, .dh-page p, .dh-page ul, .dh-page ol, .dh-page dl, .dh-page figure { margin: 0; }
+.dh-page ul, .dh-page ol { padding: 0; list-style: none; }
+.dh-page pre, .dh-page code, .dh-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dh-page button { font: inherit; color: inherit; cursor: pointer; }
+.dh-page a { color: var(--teal2); }
+.dh-page a:focus-visible, .dh-page button:focus-visible, .dh-page summary:focus-visible, .dh-page pre:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+/* Top bar */
+.dh-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.25rem; padding: 0.7rem 1.5rem; background: rgba(15,23,34,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.dh-back { color: var(--mute) !important; font-size: 0.875rem; text-decoration: none; }
+.dh-back:hover { color: var(--ink) !important; }
+.dh-brand { font-weight: 750; letter-spacing: -0.02em; }
+.dh-sw { display: inline-flex; padding: 4px; gap: 4px; background: var(--code); border: 1px solid var(--line); border-radius: 99px; }
+.dh-sw button { border: 0; background: none; padding: 0.5rem 1.1rem; border-radius: 99px; font-weight: 650; font-size: 0.9375rem; color: var(--mute); }
+.dh-sw button:hover { color: var(--ink); }
+.dh-sw button.on { background: var(--teal); color: #08141c; }
+
+/* Layout */
+.dh-wrap { display: grid; grid-template-columns: 16rem minmax(0, 1fr); max-width: 76rem; margin: 0 auto; }
+.dh-wrap-r { grid-template-columns: minmax(0, 1fr); max-width: 64rem; }
+.dh-rail { overflow-y: auto; position: sticky; top: 3.6rem; align-self: start; height: calc(100dvh - 3.6rem); padding: 1.5rem 1rem 1rem 1.5rem; border-right: 1px solid var(--line); display: flex; flex-direction: column; box-sizing: border-box; }
+.dh-rail h2 { font-size: 0.875rem; font-weight: 650; color: var(--mute); margin-bottom: 0.6rem; }
+.dh-rail li a { display: block; padding: 0.45rem 0.6rem; border-radius: 0.5rem; color: var(--body); text-decoration: none; font-size: 0.9375rem; line-height: 1.35; }
+.dh-rail li a:hover { background: var(--card); color: var(--ink); }
+.dh-rail .dh-next { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); }
+.dh-next h3 { font-size: 0.875rem; color: var(--mute); font-weight: 650; margin-bottom: 0.4rem; }
+.dh-next li { font-size: 0.875rem; color: var(--mute); padding: 0.15rem 0; }
+.dh-rail .dh-next li a { display: inline; padding: 0; border-radius: 0; font-size: inherit; line-height: inherit; color: var(--teal2); text-decoration: underline; }
+.dh-rail .dh-next li a:hover { background: none; }
+.dh-planned { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amber); margin-left: 0.3rem; }
+.dh-next-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+
+.dh-main { padding: 2rem 2.5rem 4rem; min-width: 0; }
+.dh-h1 { font-size: 2rem; line-height: 1.1; letter-spacing: -0.03em; font-weight: 750; }
+.dh-lede { margin: 0.5rem 0 1.5rem !important; color: var(--mute); }
+.dh-measured { color: var(--teal2); font-weight: 600; }
+.dh-intro { color: var(--body); margin-bottom: 1.25rem !important; max-width: 40rem; }
+#docker { max-width: 50rem; }
+
+/* Docker steps */
+.dh-blk { padding: 1.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 4.5rem; }
+.dh-blk:first-child { border-top: 0; padding-top: 0.5rem; }
+.dh-st { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; }
+.dh-sn { color: var(--mute); margin-top: 0.2rem !important; }
+.dh-small { font-size: 0.9375rem; color: var(--mute); margin-top: 0.7rem !important; }
+.dh-needs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-top: 1rem !important; }
+.dh-needs li { padding: 0.7rem 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: 0.7rem; display: flex; flex-direction: column; }
+.dh-needs b { font-weight: 650; font-size: 0.9375rem; }
+.dh-needs span { font-size: 0.8125rem; color: var(--mute); }
+.dh-needs a { margin-top: 0.2rem; font-size: 0.8125rem; font-weight: 600; }
+.dh-cmd { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.9rem; padding: 0.65rem 0.65rem 0.65rem 1rem; background: var(--code); border: 1px solid var(--line); border-radius: 0.7rem; }
+.dh-cmd pre { flex: 1; min-width: 0; margin: 0; font-size: 0.84rem; line-height: 1.7; color: #cdd7e5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dh-term { margin-top: 1rem !important; background: var(--code); border: 1px solid var(--line); border-radius: 0.9rem; overflow: hidden; }
+.dh-term-bar { display: flex; align-items: center; gap: 0.35rem; padding: 0.55rem 0.8rem; background: #121b29; border-bottom: 1px solid var(--line); }
+.dh-term-bar i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #34445c; }
+.dh-term-bar span { margin-left: 0.5rem; font: 0.75rem ui-monospace, Menlo, monospace; color: var(--mute); }
+.dh-term-body { margin: 0; padding: 0.85rem 1rem; font-size: 0.75rem; line-height: 1.6; color: #cdd7e5; overflow: auto; max-height: 15rem; }
+.dh-l { white-space: pre; }
+.dh-l-d { color: var(--mute); }
+.dh-l-p { color: #fff; }
+.dh-l-g { color: var(--teal2); }
+.dh-term figcaption { padding: 0.5rem 1rem; border-top: 1px solid var(--line); font-size: 0.75rem; color: var(--mute); }
+.dh-fold { border-top: 1px solid var(--line); }
+.dh-fold:last-of-type { border-bottom: 1px solid var(--line); }
+.dh-fold summary { list-style: none; padding: 0.9rem 0; font-weight: 650; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.dh-fold summary::-webkit-details-marker { display: none; }
+.dh-fold summary::after { content: "+"; font-size: 1.25rem; color: var(--mute); font-weight: 400; }
+.dh-fold[open] summary::after { content: "\2212"; }
+.dh-fold > :not(summary) { margin-bottom: 1rem; }
+.dh-trouble dt { font-size: 0.8125rem; color: var(--ink); margin-top: 0.8rem; font-weight: 600; }
+.dh-trouble dd { margin: 0.15rem 0 0; color: var(--body); font-size: 0.9375rem; }
+.dh-restore { counter-reset: r; }
+.dh-restore li { counter-increment: r; padding-left: 1.8rem; position: relative; color: var(--body); font-size: 0.9375rem; margin-top: 0.5rem; }
+.dh-restore li::before { content: counter(r); position: absolute; left: 0; color: var(--mute); font-weight: 650; }
+
+/* Doc chips */
+.dh-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; margin-top: 1rem !important; }
+.dh-links-l { font-size: 0.8125rem; font-weight: 650; color: var(--mute); margin-right: 0.2rem; }
+.dh-page .dh-chip { display: inline-block; padding: 0.2rem 0.65rem; border: 1px solid #2b6f69; border-radius: 99px; font-size: 0.8125rem; font-weight: 600; color: var(--teal2); text-decoration: none; background: rgba(45,212,191,0.07); }
+.dh-chip:hover { background: rgba(45,212,191,0.16); }
+
+/* Recipe tiles: a flat hairline grid, no gaps */
+.dh-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.dh-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; min-width: 0; padding: 1.1rem 1.1rem 2rem; text-align: left; background: transparent; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+.dh-tile:hover { background: rgba(255,255,255,0.025); }
+.dh-tile.on { background: rgba(45,212,191,0.07); box-shadow: inset 0 3px 0 var(--teal); }
+.dh-tile.on .dh-tile-t { color: var(--teal2); }
+.dh-page .dh-tile:focus-visible { outline-offset: -3px; }
+.dh-tile-n { font-size: 0.75rem; font-weight: 700; color: var(--mute); }
+.dh-tile-t { font-size: 1.0625rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.dh-tile-tag { font: 0.78rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--teal); overflow-wrap: anywhere; }
+.dh-tile-d { font-size: 0.875rem; line-height: 1.5; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dh-tile-lang { position: absolute; right: 1rem; bottom: 0.7rem; font: 0.7rem ui-monospace, Menlo, monospace; color: var(--mute); }
+
+/* Recipe detail */
+.dh-detail { margin-top: 2rem; max-width: 50rem; }
+.dh-detail-top, .dh-detail-bot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.dh-detail-bot { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.dh-count { font-size: 0.875rem; font-weight: 650; color: var(--mute); }
+.dh-pn { display: flex; gap: 0.5rem; }
+.dh-pbtn { padding: 0.4rem 1rem; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-size: 0.875rem; font-weight: 650; }
+.dh-pbtn:hover:not(:disabled) { border-color: var(--teal); }
+.dh-pbtn:disabled { opacity: 0.4; cursor: default; }
+.dh-rt { margin-top: 0.9rem !important; font-size: 1.5rem; line-height: 1.2; font-weight: 720; letter-spacing: -0.02em; }
+.dh-why { margin-top: 0.6rem !important; color: var(--body); max-width: 40rem; }
+.dh-callout { margin-top: 1.1rem; padding: 0.8rem 1.1rem; border-radius: 0.8rem; background: rgba(255,169,77,0.08); border: 1px solid rgba(255,169,77,0.4); border-left-width: 4px; max-width: 40rem; }
+.dh-callout strong { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+.dh-callout ul { margin-top: 0.35rem !important; padding-left: 1.1rem !important; list-style: disc !important; line-height: 1.6; font-size: 0.9375rem; }
+.dh-code { margin: 1.25rem 0 0 !important; background: var(--code); border: 1px solid var(--line); border-radius: 0.9rem; overflow: hidden; }
+.dh-code figcaption { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 0.6rem 0.5rem 1rem; background: #121b29; border-bottom: 1px solid var(--line); font-size: 0.78rem; color: var(--mute); min-width: 0; }
+.dh-code figcaption span { min-width: 0; overflow-wrap: anywhere; }
+.dh-code figcaption code { color: var(--ink); }
+.dh-code figcaption i { font-style: normal; color: var(--teal2); margin-left: 0.4rem; }
+.dh-code pre { margin: 0; padding: 1rem; overflow: auto; font-size: 0.8125rem; line-height: 1.65; color: #cdd7e5; max-height: 24rem; }
+.dh-code pre code { color: inherit; }
+.tk-k { color: #ff8fb1; }
+.tk-s { color: #a8e6a1; }
+.tk-c { color: #94a3b8; font-style: italic; }
+.tk-d { color: var(--amber); }
+.tk-f { color: #7cc4ff; }
+.tk-n { color: #ffd479; }
+.dh-meta { margin-top: 0.7rem !important; font-size: 0.8125rem; color: var(--mute); overflow-wrap: anywhere; }
+.dh-copy { flex: none; padding: 0.2rem 0.75rem; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-size: 0.78rem; font-weight: 600; }
+.dh-copy:hover { border-color: var(--teal); }
+.dh-board { margin-top: 1.1rem !important; }
+.dh-page .dh-btn { display: inline-block; padding: 0.65rem 1.3rem; border-radius: 99px; font-weight: 700; color: #08141c; background: var(--teal); text-decoration: none; }
+.dh-page .dh-btn:hover { background: #5eead4; }
+
+@media (max-width: 1000px) { .dh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 820px) {
+  .dh-wrap { grid-template-columns: minmax(0, 1fr); }
+  .dh-rail { position: static; height: auto; border: 0; border-bottom: 1px solid var(--line); padding: 1rem; }
+  .dh-rail .dh-next { display: none; }
+  .dh-rail ul { display: flex; gap: 0.25rem; overflow-x: auto; }
+  .dh-rail li { flex: none; }
+  .dh-rail li a { white-space: nowrap; }
+  .dh-rail h2 { display: none; }
+  .dh-main { padding: 1.5rem 1rem 3rem; }
+  .dh-top { padding: 0.6rem 1rem; flex-wrap: wrap; gap: 0.6rem 1rem; }
+  .dh-sw button { padding: 0.45rem 0.8rem; font-size: 0.875rem; }
+  .dh-needs { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .dh-tiles { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .dh-page { scroll-behavior: auto; } }

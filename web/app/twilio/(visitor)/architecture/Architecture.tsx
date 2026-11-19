@@ -25,6 +25,16 @@ function pathFromUrl(): BoardId | null {
   }
 }
 
+/** The step named in the link (?step=3): how many arrows the board opens with drawn, 1 to the board's last. Null when absent or not a number. */
+function stepFromUrl(total: number): number | null {
+  try {
+    const n = Number(new URLSearchParams(window.location.search).get("step"));
+    return Number.isInteger(n) && n >= 1 ? Math.min(n, total) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** The board with each arrow labelled by the function or interface it calls (the Interfaces lens). */
 function withInterfaces(path: BoardPath, id: PathId): BoardPath {
   const ifaces = IFACES[id];
@@ -66,6 +76,8 @@ export function Architecture() {
     }
     const p = pathFromUrl();
     if (p) setPathId(p);
+    const step = stepFromUrl((p === "agent" ? AGENT : PATHS[p ?? "chat"]).hops.length);
+    if (step) setK(step);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 

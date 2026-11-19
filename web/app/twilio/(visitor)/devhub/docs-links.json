@@ -1,0 +1,121 @@
+[
+  {
+    "topic": "Access Tokens",
+    "title": "Access Tokens",
+    "url": "https://www.twilio.com/docs/iam/access-tokens",
+    "verified": true,
+    "note": "Server-side token minting; 200."
+  },
+  {
+    "topic": "Voice JavaScript SDK",
+    "title": "Voice JavaScript SDK",
+    "url": "https://www.twilio.com/docs/voice/sdks/javascript",
+    "verified": true,
+    "note": "200. Get-started: https://www.twilio.com/docs/voice/sdks/javascript/get-started"
+  },
+  {
+    "topic": "Conversations (chat) overview",
+    "title": "Conversations (chat) overview",
+    "url": "https://www.twilio.com/docs/conversations-classic/overview",
+    "verified": true,
+    "note": "Chat Conversations lives under /conversations-classic. /docs/conversations is the newer Conversation Memory product. SDK overview: https://www.twilio.com/docs/conversations-classic/sdk-overview"
+  },
+  {
+    "topic": "API keys",
+    "title": "API keys",
+    "url": "https://www.twilio.com/docs/iam/api-keys",
+    "verified": true,
+    "note": "200."
+  },
+  {
+    "topic": "TwiML Apps",
+    "title": "TwiML Applications",
+    "url": "https://www.twilio.com/docs/usage/api/applications",
+    "verified": true,
+    "note": "200; page content is the TwiML Application resource (REST API)."
+  },
+  {
+    "topic": "ConversationRelay overview",
+    "title": "ConversationRelay overview",
+    "url": "https://www.twilio.com/docs/voice/conversationrelay",
+    "verified": true,
+    "note": "200."
+  },
+  {
+    "topic": "TwiML <ConversationRelay> noun",
+    "title": "TwiML Voice: <ConversationRelay>",
+    "url": "https://www.twilio.com/docs/voice/twiml/connect/conversationrelay",
+    "verified": true,
+    "note": "200. Also exists: https://www.twilio.com/docs/voice/conversationrelay/conversationrelay-noun"
+  },
+  {
+    "topic": "Twilio Agent Connect (TAC)",
+    "title": "TAC overview",
+    "url": "https://www.twilio.com/docs/conversations/agent-connect/overview",
+    "verified": true,
+    "note": "TAC docs exist: SDK (Python/TypeScript) linking LLM apps to channels and Conversation Memory. Build guide: https://www.twilio.com/docs/conversations/agent-connect/build-with-tac"
+  },
+  {
+    "topic": "TwiML <Dial> verb",
+    "title": "TwiML Voice: <Dial>",
+    "url": "https://www.twilio.com/docs/voice/twiml/dial",
+    "verified": true,
+    "note": "200."
+  },
+  {
+    "topic": "TwiML <Number> noun (call whisper)",
+    "title": "TwiML Voice: <Number> (url attribute)",
+    "url": "https://www.twilio.com/docs/voice/twiml/number",
+    "verified": true,
+    "note": "200; page documents the url attribute (TwiML run on the called party before connect)."
+  },
+  {
+    "topic": "Webhook security",
+    "title": "Webhooks security (X-Twilio-Signature)",
+    "url": "https://www.twilio.com/docs/usage/webhooks/webhooks-security",
+    "verified": true,
+    "note": "200."
+  },
+  {
+    "topic": "Verify API overview",
+    "title": "Verify API",
+    "url": "https://www.twilio.com/docs/verify/api",
+    "verified": true,
+    "note": "200."
+  },
+  {
+    "topic": "A2P 10DLC registration",
+    "title": "A2P 10DLC",
+    "url": "https://www.twilio.com/docs/messaging/compliance/a2p-10dlc",
+    "verified": true,
+    "note": "200."
+  },
+  {
+    "topic": "Buying a phone number",
+    "title": "How to search for and buy a Twilio phone number from Console",
+    "url": "https://help.twilio.com/articles/223135247-How-to-Search-for-and-Buy-a-Twilio-Phone-Number-from-Console",
+    "verified": true,
+    "note": "200 (help.twilio.com, not /docs). Docs alternative is Legacy Console only: https://www.twilio.com/docs/phone-numbers/legacy-console/buy-a-phone-number. Phone numbers hub: https://www.twilio.com/docs/phone-numbers"
+  },
+  {
+    "topic": "Twilio CLI",
+    "title": "Twilio CLI",
+    "url": "https://www.twilio.com/docs/twilio-cli",
+    "verified": true,
+    "note": "200. Quickstart: https://www.twilio.com/docs/twilio-cli/quickstart"
+  },
+  {
+    "topic": "Account SID and Auth Token",
+    "title": "Auth Tokens and how to change them",
+    "url": "https://help.twilio.com/articles/223136027-Auth-Tokens-and-How-to-Change-Them",
+    "verified": true,
+    "note": "200 (help.twilio.com). Also: https://www.twilio.com/docs/usage/requests-to-twilio"
+  },
+  {
+    "topic": "ConversationRelay tool calling / LLM tutorial",
+    "title": "Add Function and Tool Calling to a Twilio Voice OpenAI Integration",
+    "url": "https://www.twilio.com/en-us/blog/add-function-tool-calling-twilio-voice-openai-integration",
+    "verified": true,
+    "note": "200; blog tutorial, not /docs (no docs tutorial found; /docs paths tried returned 404). Claude variant: https://www.twilio.com/en-us/blog/developers/tutorials/product/function-calling-twilio-voice-anthropic-claude-integration"
+  }
+]
