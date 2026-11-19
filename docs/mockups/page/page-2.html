@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Hub, pill slider</title><style>
+:root{--bg:#0f1722;--card:#172233;--code:#0b121c;--line:#263449;--ink:#e8edf4;--body:#c3cedd;--mute:#a3b0c3;--teal:#2dd4bf;--teal2:#7fe3d4;--amber:#ffa94d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono,pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--teal2)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1,h2,h3,p,ul,ol,dl,figure{margin:0}ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+[data-pane]:not(.on){display:none}
+.sw{display:inline-flex;padding:4px;gap:4px;background:var(--code);border:1px solid var(--line);border-radius:99px}
+.sw button{border:0;background:none;padding:.5rem 1.1rem;border-radius:99px;font-weight:650;font-size:.9375rem;color:var(--mute)}
+.sw button:hover{color:var(--ink)}
+.sw button.on{background:var(--teal);color:#08141c}
+.tdoc{display:inline-block;padding:.2rem .65rem;border:1px solid #2b6f69;border-radius:99px;font-size:.8125rem;font-weight:600;color:var(--teal2);text-decoration:none;background:rgba(45,212,191,.07)}
+.tdoc:hover{background:rgba(45,212,191,.16)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem;margin-top:1rem}
+.board{font-size:.9375rem;font-weight:650;margin-right:.4rem}
+.rt{font-size:1.5rem;line-height:1.2;font-weight:720;letter-spacing:-.02em}
+.why{margin-top:.6rem;color:var(--body);max-width:38rem}
+.meta{margin-top:.7rem;font-size:.8125rem;color:var(--mute);overflow-wrap:anywhere}.meta i{font-style:normal;color:#7b8aa0}
+.code{margin-top:1.25rem;background:var(--code);border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
+.code figcaption{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem .6rem .5rem 1rem;background:#121b29;border-bottom:1px solid var(--line);font-size:.78rem;color:var(--mute);min-width:0}
+.code figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code pre{margin:0;padding:1rem;overflow:auto;font-size:.8125rem;line-height:1.65;color:#cdd7e5;max-height:22rem}
+.code pre .gap{color:#6b7a90}
+.copy{flex:none;padding:.2rem .7rem;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:.75rem;font-weight:600}
+.cmd{display:flex;align-items:center;gap:.75rem;margin-top:.9rem;padding:.65rem .65rem .65rem 1rem;background:var(--code);border:1px solid var(--line);border-radius:.7rem}
+.cmd pre{flex:1;min-width:0;margin:0;font-size:.84rem;line-height:1.7;color:#cdd7e5;white-space:pre-wrap;overflow-wrap:anywhere}
+.term{margin-top:1rem;background:var(--code);border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
+.term .bar{display:flex;align-items:center;gap:.35rem;padding:.55rem .8rem;background:#121b29;border-bottom:1px solid var(--line)}
+.term .bar i{width:.6rem;height:.6rem;border-radius:50%;background:#34445c}
+.term .bar span{margin-left:.5rem;font:.75rem ui-monospace,Menlo,monospace;color:var(--mute)}
+.term pre{margin:0;padding:.85rem 1rem;font-size:.75rem;line-height:1.6;color:#cdd7e5;overflow-x:auto}
+.term pre span{white-space:pre}.l-d{color:var(--mute)}.l-g{color:var(--teal2)}.l-p{color:#fff}
+.term figcaption{padding:.5rem 1rem;border-top:1px solid var(--line);font-size:.75rem;color:var(--mute)}
+.step-n+.needs,.why+.needs{margin-top:1rem}.needs{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.needs li{padding:.7rem .9rem;background:var(--card);border:1px solid var(--line);border-radius:.7rem;display:flex;flex-direction:column}
+.needs b{font-weight:650;font-size:.9375rem}.needs span{font-size:.8125rem;color:var(--mute)}
+.step-t{font-size:1.2rem;font-weight:700;letter-spacing:-.015em}.step-n{color:var(--mute);font-size:.9375rem;margin-top:.2rem}
+.fold{border-top:1px solid var(--line)}.fold:last-of-type{border-bottom:1px solid var(--line)}
+.fold summary{list-style:none;padding:.9rem 0;font-weight:650;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";font-size:1.25rem;color:var(--mute);font-weight:400}
+.fold[open] summary::after{content:"\2212"}
+.fold>*:not(summary){margin-bottom:1rem}
+.trouble dt{font-size:.8125rem;color:var(--ink);margin-top:.8rem}.trouble dd{margin:.15rem 0 0;color:var(--body);font-size:.9375rem}
+.restore{counter-reset:r}.restore li{counter-increment:r;padding-left:1.8rem;position:relative;color:var(--body);font-size:.9375rem;margin-top:.5rem}
+.restore li::before{content:counter(r);position:absolute;left:0;color:var(--mute);font-weight:650}
+.next h3{font-size:.875rem;color:var(--mute);font-weight:650;margin-bottom:.4rem}
+.next li{font-size:.875rem;color:var(--mute);padding:.15rem 0}
+.small{font-size:.875rem;color:var(--mute);margin-top:.7rem}
+.back{color:var(--mute);font-size:.875rem;text-decoration:none}.back:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.col{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+.col h1{font-size:2.25rem;letter-spacing:-.035em;line-height:1.05;text-align:center;margin-top:.5rem}
+.col .lede{text-align:center;color:var(--mute);margin:.7rem auto 1.75rem;max-width:30rem}
+.big{display:flex;position:relative;width:100%;padding:6px;background:var(--code);border:1px solid var(--line);border-radius:99px;gap:0}
+.big::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:99px;background:var(--teal);transition:transform .25s ease}
+body[data-m="recipes"] .big::before{transform:translateX(100%)}
+.big button{position:relative;flex:1;border:0;background:none;padding:.85rem 1rem;border-radius:99px;font-size:1.0625rem;font-weight:700;color:var(--mute)}
+.big button.on{color:#08141c}
+.stage{margin-top:2.25rem}
+.tl{position:relative}.tl>li{position:relative;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:1.1rem;padding-bottom:2.25rem}
+.tl>li::before{content:"";position:absolute;left:1rem;top:2rem;bottom:.2rem;width:1px;background:var(--line)}
+.tl>li:last-child::before{display:none}
+.dot{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--teal);color:#08141c;font-weight:750;font-size:.9375rem}
+.tl>li:first-child .dot{background:var(--card);border:1px solid var(--teal)}
+.tl>li:first-child .dot::after{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--teal)}
+.folds{margin-top:.5rem}
+.acc details{border:1px solid var(--line);border-radius:1rem;background:var(--card);margin-bottom:.6rem;overflow:hidden}
+.acc summary{list-style:none;display:flex;gap:.9rem;align-items:center;padding:1rem 1.1rem;cursor:pointer;font-weight:650;font-size:1.0625rem}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";margin-left:auto;color:var(--mute);font-size:1.3rem;font-weight:400}
+.acc details[open] summary::after{content:"\2212"}
+.acc .num{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid var(--line);color:var(--mute);font-size:.8125rem}
+.acc details[open] .num{background:var(--teal);color:#08141c;border-color:var(--teal)}
+.acc .in{padding:0 1.1rem 1.25rem}.acc .in .rt{font-size:1.0625rem;display:none}.acc .code{margin-top:1rem}.acc .code pre{max-height:11rem}
+.foot{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+@media(max-width:600px){.col h1{font-size:2.1rem}.needs{grid-template-columns:1fr}.big button{font-size:.9375rem;padding:.75rem .4rem}.tl>li{gap:.8rem}}
+</style></head><body><div class="col"><a class="back" href="#">Back</a><h1>Dev Hub</h1><p class="lede">Run Ava on your own machine, then read the Twilio code behind her.</p>
+<div class="big" role="tablist" aria-label="Guide"><button data-group="mode" data-i="docker" role="tab">Docker quickstart</button><button data-group="mode" data-i="recipes" role="tab">Recipes</button></div>
+<div class="stage"><div data-group="mode" data-i="docker" data-pane class=""><ol class="tl"><li><span class="dot"></span><div><h2 class="step-t">Before you start</h2><p class="step-n">Have these ready.</p><ul class="needs"><li><b>Twilio account</b><span>Free trial works</span></li><li><b>Voice number</b><span>One voice-capable number</span></li><li><b>Anthropic API key</b><span>For Ava's model</span></li><li><b>Docker Desktop</b><span>Running</span></li></ul></div></li><li><span class="dot">1</span><div><h2 class="step-t">Clone</h2><p class="step-n">Get the code.</p><div class="cmd"><pre>git clone https://github.com/jongray00/Twilio-AI-Agent-Demo-and-RelayQuest.git ava
+cd ava</pre><button class="copy" type="button">Copy</button></div></div></li><li><span class="dot">2</span><div><h2 class="step-t">Run setup</h2><p class="step-n">Answer a few prompts. Setup creates the Twilio resources.</p><div class="cmd"><pre>docker compose run --rm setup</pre><button class="copy" type="button">Copy</button></div><figure class="term"><div class="bar"><i></i><i></i><i></i><span>docker compose run --rm setup</span></div><pre><span class="l-o">Step 1 of 4: your Twilio account</span>
+<span class="l-p">Account SID (starts with AC): ACxxxxxxxxxxxxxxxx</span>
+<span class="l-p">Auth Token (hidden as you type):</span>
+<span class="l-g">Connected to &quot;My first Twilio account&quot; (Trial account).</span>
+<span class="l-o">Step 2 of 4: your Anthropic API key</span>
+<span class="l-p">Anthropic API key (hidden as you type):</span>
+<span class="l-o">Step 3 of 4: the phone number Ava will answer</span>
+<span class="l-d">  1. +1 555 0101  (555) 010-0101</span>
+<span class="l-p">Type the list number of the phone number to use: 1</span>
+<span class="l-d">WARNING: this changes the Voice webhook of +1 555 0101.</span>
+<span class="l-p">Type yes to use this number: yes</span>
+<span class="l-o">Step 4 of 4 (optional): the human front desk number</span>
+<span class="l-p">Front desk number, or press Enter to skip:</span>
+<span class="l-g">Created: API key, TwiML App, Conversations service, Verify service</span>
+<span class="l-g">Saved to .env. Next: docker compose up</span>
+</pre><figcaption>Example prompts with fake values. Not a recording.</figcaption></figure><p class="links"><a class="tdoc" href="https://www.twilio.com/docs/iam/api-keys" target="_blank" rel="noopener">Twilio docs: API keys</a></p></div></li><li><span class="dot">3</span><div><h2 class="step-t">Start</h2><p class="step-n">Starts the app and the tunnel.</p><div class="cmd"><pre>docker compose up</pre><button class="copy" type="button">Copy</button></div><figure class="term"><div class="bar"><i></i><i></i><i></i><span>docker compose up</span></div><pre><span class="l-g">Ava is ready. Call +1 555 0101, or open http://localhost:3000/twilio</span>
+<span class="l-d">Public address (changes each time): https://some-words.trycloudflare.com</span>
+</pre><figcaption>Leave this window open.</figcaption></figure></div></li><li><span class="dot">4</span><div><h2 class="step-t">Call Ava</h2><p class="step-n">Call your Twilio number from any phone. Ava answers.</p><p class="small">Try: "I need to book an appointment". Or open <a href="http://localhost:3000/twilio">localhost:3000/twilio</a> to chat.</p><p class="small">Trial account? Verify your own phone first, because Twilio only lets trial accounts call verified numbers.</p></div></li></ol><div class="folds"><details class="fold"><summary>Troubleshooting</summary><dl class="trouble"><dt class="mono">Cannot connect to the Docker daemon</dt><dd>Docker Desktop is not running. Open it and wait until it says it is running.</dd><dt class="mono">env file .env not found</dt><dd>Run docker compose run --rm setup.</dd><dt class="mono">Twilio did not accept those credentials</dt><dd>Copy the Account SID and Auth Token again from the Console home page. Use the Auth Token, not an API key.</dd><dt class="mono">Anthropic did not accept that key</dt><dd>Copy the key again from console.anthropic.com. It starts with sk-ant-.</dd><dt class="mono">port is already allocated (3000 or 8000)</dt><dd>Close the other program, or stop an older run with docker compose down.</dd><dt class="mono">The call rings but nobody answers</dt><dd>Wait for the Ava is ready box, then call again.</dd><dt class="mono">The call says trial account, then ends</dt><dd>Trial accounts can only call verified numbers. Verify your phone under Phone Numbers &gt; Manage &gt; Verified Caller IDs.</dd></dl></details><details class="fold"><summary>Restore your number</summary><ol class="restore"><li>Open Twilio Console > Phone Numbers > Manage > Active numbers.</li><li>Click your number.</li><li>Under Voice Configuration, set A call comes in back to its old value. Setup printed it on the line that begins "Today it points at".</li><li>Click Save configuration.</li></ol></details></div></div><div data-group="mode" data-i="recipes" data-pane class=""><div class="acc"><details name="r" open><summary><span class="num">1</span><span class="tt">Mint a browser access token</span></summary><div class="in"><h3 class="rt">Mint a browser access token</h3><p class="why">A browser needs a signed credential to chat and call. An API key signs it, so the Auth Token stays on the server.</p><p class="meta mono">backend/app/twilio/web.py <i>in</i> mint_token</p><p class="links"><a class="board" href="/twilio/architecture?path=chat&amp;step=1">See it on the architecture board</a><a class="tdoc" href="https://www.twilio.com/docs/iam/access-tokens" target="_blank" rel="noopener">Twilio docs: Access Tokens</a><a class="tdoc" href="https://www.twilio.com/docs/iam/api-keys" target="_blank" rel="noopener">Twilio docs: API keys</a><a class="tdoc" href="https://www.twilio.com/docs/voice/sdks/javascript" target="_blank" rel="noopener">Twilio docs: Voice JavaScript SDK</a></p><figure class="code"><figcaption><span class="mono">backend/app/twilio/web.py:60</span><button class="copy" type="button">Copy</button></figcaption><pre><span class="">def mint_token(identity: str) -&gt; str:</span>
+<span class="">    &quot;&quot;&quot;One Access Token with a ChatGrant (our Conversations service) and a VoiceGrant (outgoing</span>
+<span class="">    calls to our TwiML App), signed with the API key. No incoming calls.&quot;&quot;&quot;</span>
+<span class="">    token = AccessToken(</span>
+<span class="">        config.account_sid(),</span>
+<span class="">        config.api_key_sid(),</span>
+<span class="">        config.api_key_secret(),</span>
+<span class="">        identity=identity,</span>
+<span class="">        ttl=TOKEN_TTL,</span>
+<span class="">    )</span>
+<span class="">    token.add_grant(ChatGrant(service_sid=config.conversations_service_sid()))</span>
+<span class="">    token.add_grant(</span>
+<span class="">        VoiceGrant(outgoing_application_sid=config.twiml_app_sid(), incoming_allow=False)</span>
+<span class="">    )</span>
+<span class="">    return token.to_jwt()</span>
+</pre></figure></div></details><details name="r" ><summary><span class="num">2</span><span class="tt">Connect a call to ConversationRelay</span></summary><div class="in"><h3 class="rt">Connect a call to ConversationRelay</h3><p class="why">This TwiML has Twilio turn the caller&#x27;s speech into text and Ava&#x27;s text back into speech.</p><p class="meta mono">backend/app/twilio/voice.py <i>in</i> relay_twiml</p><p class="links"><a class="board" href="/twilio/architecture?path=voice&amp;step=3">See it on the architecture board</a><a class="tdoc" href="https://www.twilio.com/docs/voice/twiml/connect/conversationrelay" target="_blank" rel="noopener">Twilio docs: ConversationRelay TwiML</a><a class="tdoc" href="https://www.twilio.com/docs/voice/conversationrelay" target="_blank" rel="noopener">Twilio docs: ConversationRelay</a></p><figure class="code"><figcaption><span class="mono">backend/app/twilio/voice.py:125</span><button class="copy" type="button">Copy</button></figcaption><pre><span class="">def relay_twiml(</span>
+<span class="">    conversation_id: str, caller: str, greeting: str, direction: str, patient_id: int | None = None</span>
+<span class="">) -&gt; str:</span>
+<span class="">    connect = Connect(action=config.public_url(&quot;/twilio/voice/after-relay&quot;))</span>
+<span class="">    relay = connect.conversation_relay(</span>
+<span class="">        url=config.public_ws_url(&quot;/twilio/relay&quot;),</span>
+<span class="">        welcome_greeting=greeting,</span>
+<span class="">        interruptible=&quot;any&quot;,</span>
+<span class="">        dtmf_detection=True,</span>
+<span class="">        language=&quot;en-US&quot;,</span>
+<span class="">        tts_provider=&quot;ElevenLabs&quot;,</span>
+<span class="">        voice=AVA_VOICE,</span>
+<span class="">    )</span>
+<span class="">    relay.parameter(name=&quot;conversation_id&quot;, value=conversation_id)</span>
+<span class="">    relay.parameter(name=&quot;caller&quot;, value=caller)</span>
+<span class="">    relay.parameter(name=&quot;direction&quot;, value=direction)</span>
+<span class="">    if patient_id is not None:</span>
+<span class="">        relay.parameter(name=&quot;patient_id&quot;, value=str(patient_id))</span>
+<span class="">    response = VoiceResponse()</span>
+<span class="">    response.append(connect)</span>
+<span class="">    return str(response)</span>
+</pre></figure></div></details><details name="r" ><summary><span class="num">3</span><span class="tt">Send each caller turn to the LLM</span></summary><div class="in"><h3 class="rt">Send each caller turn to the LLM</h3><p class="why">Each thing the caller says arrives as text. The handler sends it to the model and streams the reply back.</p><p class="meta mono">backend/app/twilio/tac_agent.py <i>in</i> on_message</p><p class="links"><a class="board" href="/twilio/architecture?path=voice&amp;step=6">See it on the architecture board</a><a class="tdoc" href="https://www.twilio.com/docs/voice/conversationrelay" target="_blank" rel="noopener">Twilio docs: ConversationRelay</a></p><figure class="code"><figcaption><span class="mono">backend/app/twilio/tac_agent.py:444</span><button class="copy" type="button">Copy</button></figcaption><pre><span class="">async def on_message(message: str, session, memory):</span>
+<span class="">    if session.channel != &quot;VOICE&quot;:</span>
+<span class="">        return await on_text(message, session, memory)</span>
+<span class="">    t_prompt = _PROMPT_AT.pop(session.call_sid, None) or time.perf_counter()</span>
+<span class="">    c = _CALLS.get(session.call_sid)</span>
+<span class="">    if c is None:  # no TwiML webhook seen (restart, outbound): start the call state now</span>
+<span class="">        caller = session.author_info.address if session.author_info else &quot;&quot;</span>
+<span class="">        _greeting, c = await run_in_threadpool(start_call, session.call_sid, caller)</span>
+<span class="">    system = await _with_memory(c, session, memory)</span>
+<span class="">    reply = agent_turn(c, message, t_prompt, system, session)</span>
+<span class="">    c.live_turn, c.live_caller, c.live_reply = c.turn + 1, message, &quot;&quot;</span>
+<span class=""> </span>
+<span class="">    async def live(gen):</span>
+<span class="">        async for token in gen:</span>
+<span class="">            c.live_reply += token</span>
+<span class="">            yield token</span>
+<span class=""> </span>
+<span class="">    try:</span>
+<span class="">        await _voice.send_response(session.conversation_id, live(reply))</span>
+<span class="">    finally:  # a barge-in cancels this task; close the turn here so history stays in order</span>
+<span class="">        await reply.aclose()</span>
+<span class="">        c.live_caller, c.live_reply = None, &quot;&quot;</span>
+<span class="">    return None  # sent ourselves, streaming</span>
+<span class="gap"># ...</span>
+<span class="">    _tac.on_message_ready(on_message)</span>
+</pre></figure></div></details><details name="r" ><summary><span class="num">4</span><span class="tt">Give Ava a tool: book a slot</span></summary><div class="in"><h3 class="rt">Give Ava a tool: book a slot</h3><p class="why">A tool is a name, a description and a schema the model can call. This one books a slot in the clinic records.</p><p class="meta mono">backend/app/twilio/agent.py <i>in</i> execute_tool</p><p class="links"><a class="board" href="/twilio/architecture?path=voice&amp;step=8">See it on the architecture board</a><a class="tdoc" href="https://www.twilio.com/docs/voice/conversationrelay" target="_blank" rel="noopener">Twilio docs: ConversationRelay</a></p><figure class="code"><figcaption><span class="mono">backend/app/twilio/agent.py:109</span><button class="copy" type="button">Copy</button></figcaption><pre><span class="">    _tool(</span>
+<span class="">        &quot;book&quot;,</span>
+<span class="">        &quot;Book a held time as a new appointment. Only after the patient clearly agrees.&quot;,</span>
+<span class="">        {&quot;slot_id&quot;: {&quot;type&quot;: &quot;integer&quot;}, &quot;visit_type&quot;: {&quot;type&quot;: &quot;string&quot;}},</span>
+<span class="">        (&quot;slot_id&quot;, &quot;visit_type&quot;),</span>
+<span class="">    ),</span>
+<span class="gap"># ...</span>
+<span class="">    if name == &quot;book&quot;:</span>
+<span class="">        slot_id = int(args[&quot;slot_id&quot;])</span>
+<span class="">        req = {&quot;patient_id&quot;: pid, &quot;slot_id&quot;: slot_id, &quot;visit_type&quot;: args[&quot;visit_type&quot;],</span>
+<span class="">               &quot;conversation_id&quot;: conv}  # fmt: skip</span>
+<span class="">        body = write(req, lambda: scheduling.book(session, pid, slot_id, args[&quot;visit_type&quot;], conv))</span>
+<span class="">        if body.get(&quot;ok&quot;) and not host.visitor:  # a visitor path never texts anyone</span>
+<span class="">            _offer_freed_slot(session, conv)</span>
+<span class="">        return body</span>
+</pre></figure></div></details><details name="r" ><summary><span class="num">5</span><span class="tt">Hand the caller to a human</span></summary><div class="in"><h3 class="rt">Hand the caller to a human</h3><p class="why">When the AI session ends, Twilio dials the front desk. A whisper reads staff the summary first.</p><p class="meta mono">backend/app/twilio/tac_agent.py <i>in</i> after_relay, whisper</p><p class="links"><a class="board" href="/twilio/architecture?path=voice&amp;step=10">See it on the architecture board</a><a class="tdoc" href="https://www.twilio.com/docs/voice/twiml/dial" target="_blank" rel="noopener">Twilio docs: TwiML Dial</a><a class="tdoc" href="https://www.twilio.com/docs/usage/webhooks/webhooks-security" target="_blank" rel="noopener">Twilio docs: Webhook security</a></p><figure class="code"><figcaption><span class="mono">backend/app/twilio/tac_agent.py:717</span><button class="copy" type="button">Copy</button></figcaption><pre><span class="">    dial = voice.staff_dial(</span>
+<span class="">        whisper_url=config.public_url(f&quot;{PREFIX}/whisper?conv={conv}&quot;),</span>
+<span class="">        action=config.public_url(f&quot;{PREFIX}/after-relay?step=dial&quot;),</span>
+<span class="">        timeout=20,</span>
+<span class="">    )</span>
+<span class="gap"># ...</span>
+<span class="">    r.say(prefix + &quot;Connecting you with our front desk now.&quot;)</span>
+<span class="">    r.append(dial)</span>
+<span class="">    return _xml(r)</span>
+<span class="gap"># ...</span>
+<span class="">@router.post(&quot;/whisper&quot;)</span>
+<span class="">def whisper(conv: str = &quot;&quot;, p: dict = Depends(verify_twilio_signature)):</span>
+<span class="">    &quot;&quot;&quot;Runs on the staff leg after they answer and before the caller is connected.&quot;&quot;&quot;</span>
+<span class="">    with new_session() as session:</span>
+<span class="">        row = session.exec(</span>
+<span class="">            select(Handoff).where(Handoff.conversation_id == conv).order_by(Handoff.id.desc())</span>
+<span class="">        ).first()</span>
+<span class="">        summary = row.summary if row else &quot;No summary available.&quot;</span>
+<span class="">    r = VoiceResponse()</span>
+<span class="">    r.say(f&quot;Transfer from Ava, the AI assistant. {summary}&quot;)</span>
+<span class="">    return _xml(r)</span>
+</pre></figure></div></details></div></div></div><div class="foot"><aside class="next"><h3>What's next</h3><ul><li>One-click Codespaces dev container</li><li>A Twilio CLI template that creates the project</li><li>RelayQuest missions that unlock each recipe</li></ul></aside></div></div>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-group=mode]');if(b)document.body.dataset.m=b.dataset.i});document.body.dataset.m=location.hash==='#recipes'?'recipes':'docker'</script><script>
+(function(){
+function pick(g,v){document.querySelectorAll('[data-group="'+g+'"]').forEach(function(el){var on=el.dataset.i===String(v);el.classList.toggle('on',on);if(el.tagName==='BUTTON')el.setAttribute('aria-selected',on)});}
+document.addEventListener('click',function(ev){var b=ev.target.closest('button[data-group]');if(b){pick(b.dataset.group,b.dataset.i);if(b.dataset.group==='mode')history.replaceState(null,'','#'+b.dataset.i);}
+var c=ev.target.closest('.copy');if(c){var t=c.parentElement.querySelector('pre');try{navigator.clipboard.writeText(t.innerText)}catch(e){}c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1200)}});
+var h=location.hash.slice(1);pick('mode',h==='recipes'?'recipes':'docker');
+var m=/^recipes-(\d)$/.exec(h);if(m){pick('mode','recipes');pick('r',m[1]);}
+var d=/^docker-(\d)$/.exec(h);if(d){pick('mode','docker');pick('d',d[1]);}
+})();
+</script></body></html>

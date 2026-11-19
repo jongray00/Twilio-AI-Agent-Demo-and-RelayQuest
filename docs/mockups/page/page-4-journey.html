@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Hub, option 4: Journey</title>
+<style>
+:root{--bg:#0f1722;--card:#172233;--code:#0b121c;--line:#263449;--ink:#e8edf4;--body:#c3cedd;--mute:#a3b0c3;--teal:#2dd4bf;--amber:#ffa94d;--link:#7fe3d4}
+*{box-sizing:border-box}
+body{overflow-x:clip;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(127,227,212,.4);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--link)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1rem}
+header{padding:1.25rem 0 0}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.back{color:var(--mute);font-size:.875rem;text-decoration:none}
+h1{margin:1rem 0 0;font-size:2.5rem;line-height:1.05;letter-spacing:-.03em;font-weight:750}
+.sub{margin:.6rem 0 0;color:var(--mute);font-size:1.0625rem;max-width:34rem}
+/* switch */
+.switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:.3rem;background:var(--card);border:1px solid var(--line);border-radius:99px}
+.switch button{position:relative;z-index:1;padding:.7rem 1.6rem;border:0;background:none;color:var(--mute);font:inherit;font-weight:700;border-radius:99px;cursor:pointer;white-space:nowrap;transition:color .2s}
+.switch button[aria-selected=true]{color:#08141c}
+.switch .pill{position:absolute;top:.3rem;bottom:.3rem;left:.3rem;width:calc(50% - .3rem);background:var(--teal);border-radius:99px;transition:transform .25s ease}
+.switch[data-mode=recipes] .pill{transform:translateX(100%)}
+[hidden]{display:none!important}
+main{padding:1.75rem 0 3rem}
+/* carousel */
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.dots{display:flex;gap:.5rem;align-items:center}
+.dot{width:.65rem;height:.65rem;border-radius:99px;border:0;padding:0;background:#34445c;cursor:pointer;transition:width .25s,background .25s}
+.dot[aria-current=true]{width:2rem;background:var(--teal)}
+.dot-label{font-size:.9375rem;color:var(--mute);margin-left:.75rem}
+.arrows{display:flex;gap:.5rem}
+.arrows button{width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem;cursor:pointer}
+.arrows button:disabled{opacity:.35;cursor:default}
+.track{align-items:flex-start;display:flex;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.25rem .25rem 1rem;margin:0 calc(50% - 50vw);--gut:max(1rem,calc((100vw - 60rem)/2));padding-left:var(--gut);padding-right:var(--gut);scroll-padding-left:var(--gut)}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(40rem,88vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:1.5rem;padding:2rem;display:flex;flex-direction:column;gap:1.1rem;opacity:.55;transition:opacity .25s}
+.slide.on{opacity:1}
+.slide h2{margin:0;font-size:1.75rem;line-height:1.15;letter-spacing:-.02em}
+.slide .n{display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--teal);color:#08141c;font-weight:750;margin-bottom:.9rem}
+.slide p{margin:0;color:var(--body);font-size:1.0625rem}
+.slide .mute{color:var(--mute);font-size:.9375rem}
+.needs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.needs li{padding:.9rem 1rem;border:1px solid var(--line);border-radius:.9rem;background:var(--code);display:flex;gap:.6rem;align-items:center}
+.needs li:before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--teal);flex:none}
+.cmd{display:flex;align-items:flex-start;gap:.75rem;background:var(--code);border:1px solid var(--line);border-radius:.8rem;padding:.8rem .8rem .8rem 1rem}
+.cmd pre{flex:1;margin:0;font-size:.875rem;line-height:1.7;color:#cdd7e5;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{flex:none;font:inherit;font-size:.8125rem;font-weight:650;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:.3rem .8rem;cursor:pointer}
+.copy:hover{border-color:var(--teal)}
+.term{background:var(--code);border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
+.term .bar{display:flex;gap:.4rem;padding:.55rem .8rem;background:#121b29;border-bottom:1px solid var(--line)}
+.term .bar i{width:.6rem;height:.6rem;border-radius:50%;background:#34445c}
+.term pre{margin:0;padding:.8rem 1rem;font-size:.78125rem;line-height:1.6;color:#cdd7e5;max-height:10rem;overflow:auto;white-space:pre}
+.term .p{color:#e8edf4}.term .g{color:var(--link)}
+.term .cap{margin:0;padding:.45rem 1rem;border-top:1px solid var(--line);font-size:.75rem;color:var(--mute)}
+.banner pre{max-height:none;color:var(--link)}.banner .s{color:var(--mute)}
+.try{display:flex;flex-wrap:wrap;gap:.5rem}
+.try span{padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:var(--code);font-size:.9375rem}
+/* fold-outs */
+.folds{margin-top:1.25rem;display:grid;gap:.75rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:1rem}
+summary{cursor:pointer;padding:1rem 1.25rem;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--teal);font-size:1.25rem;line-height:1}
+details[open] summary:after{content:"\2212"}
+.dbody{padding:0 1.25rem 1.25rem;color:var(--body)}
+.dbody ul,.dbody ol{margin:0;padding-left:1.25rem;display:grid;gap:.6rem}
+.dbody code{color:#e8edf4;background:var(--code);padding:.1rem .4rem;border-radius:.35rem;font-size:.875rem}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:.5rem;padding:1.25rem;background:var(--card);border:1px solid var(--line);border-radius:1.1rem;transition:border-color .2s,transform .2s}
+.tile:hover{border-color:var(--teal)}
+.tile:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.tile h3{margin:0;font-size:1.0625rem;line-height:1.25;letter-spacing:-.01em}
+.tile p{margin:0;color:var(--mute);font-size:.875rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile .f{margin-top:auto;padding-top:.4rem;font-size:.78125rem;color:var(--link);font-family:ui-monospace,Menlo,monospace}
+.hint{margin:1rem 0 0;color:var(--mute);font-size:.9375rem}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(5,10,16,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(40rem,100%);background:var(--card);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .28s ease;z-index:31;display:flex;flex-direction:column;overflow-y:auto;padding:1.5rem}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none}
+.drawer h2{margin:0 2.5rem 0 0;font-size:1.5rem;line-height:1.2;letter-spacing:-.02em}
+.x{position:absolute;top:1rem;right:1rem;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.25rem;cursor:pointer}
+.drawer .why{margin:.9rem 0 0;color:var(--body)}
+.meta{margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;font-size:.8125rem;color:var(--mute)}
+.meta code{color:var(--link)}
+.dcode{margin:1.1rem 0 0;background:var(--code);border:1px solid var(--line);border-radius:.8rem;overflow:hidden}
+.dcode .top{display:flex;justify-content:space-between;align-items:center;padding:.5rem .8rem;border-bottom:1px solid var(--line);font-size:.78125rem;color:var(--mute)}
+.dcode pre{margin:0;padding:.9rem 1rem;overflow:auto;font-size:.78125rem;line-height:1.65;color:#cdd7e5;max-height:22rem}
+.k{color:#ff9bd0}.s{color:#9ee493}.c{color:#7d8ba1;font-style:italic}.d{color:#ffa94d}
+.links{margin:1.25rem 0 0;display:grid;gap:.6rem;font-size:.9375rem}
+.links div{display:flex;gap:.5rem 1rem;flex-wrap:wrap}
+.links dt{color:var(--mute);min-width:6rem}
+.links dd{margin:0}
+.next{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--mute);font-size:.875rem;display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
+.next b{color:var(--ink);font-weight:650}
+@media(max-width:760px){
+ h1{font-size:2rem}
+ .switch{display:grid;width:100%}.switch button{padding:.7rem .5rem}
+ .slide{flex-basis:90%;padding:1.25rem;min-height:0}
+ .needs{grid-template-columns:1fr}
+ .tiles{grid-template-columns:1fr}
+ .dot-label{display:none}
+ .term pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ .cmd pre{white-space:pre;overflow-x:auto}
+}
+@media(min-width:761px) and (max-width:980px){.tiles{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="wrap">
+<header>
+ <a class="back" href="#">&larr; Building AI Agents with Twilio</a>
+ <div class="hrow"><div><h1>Dev Hub</h1>
+ <p class="sub">Run Ava on your own machine, then lift the pieces you want into your own app.</p></div>
+ <div class="switch" id="sw" data-mode="docker" role="tablist" aria-label="Guide">
+  <span class="pill"></span>
+  <button role="tab" id="t-docker" aria-selected="true" aria-controls="p-docker">Docker quickstart</button>
+  <button role="tab" id="t-recipes" aria-selected="false" aria-controls="p-recipes">Recipes</button>
+ </div></div>
+</header>
+<main>
+ <section id="p-docker" role="tabpanel" aria-labelledby="t-docker">
+  <div class="rail-head">
+   <div class="dots" id="dots"></div>
+   <div class="arrows"><button id="prev" aria-label="Previous step">&larr;</button><button id="next" aria-label="Next step">&rarr;</button></div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Quickstart steps"></div>
+  <div class="folds">
+   <details><summary>Troubleshooting</summary><div class="dbody"><ul id="trouble"></ul></div></details>
+   <details><summary>Restore your number</summary><div class="dbody"><p style="margin:0 0 .8rem">While Ava is stopped, calls to your number reach nothing useful.</p><ol id="restore"></ol></div></details>
+  </div>
+ </section>
+ <section id="p-recipes" role="tabpanel" aria-labelledby="t-recipes" hidden>
+  <div class="tiles" id="tiles"></div>
+  <p class="hint">Pick a tile to open its code. Each snippet is copied from the repo source.</p>
+ </section>
+ <div class="next" id="next-list"><b>What&rsquo;s next</b></div>
+</main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+ <button class="x" id="close" aria-label="Close">&times;</button>
+ <h2 id="d-title"></h2><p class="why" id="d-why"></p>
+ <div class="meta" id="d-meta"></div>
+ <div class="dcode"><div class="top"><span id="d-path" class="mono"></span><button class="copy" id="d-copy">Copy</button></div><pre id="d-code"></pre></div>
+ <dl class="links"><div><dt>Architecture</dt><dd id="d-board"></dd></div><div><dt>Twilio docs</dt><dd id="d-docs"></dd></div></dl>
+</aside>
+<script>
+const D={"recipes":[{"id":"token","title":"Mint a browser access token","fn":"mint_token","board":"chat","step":1,"short":"Gives the browser a short-lived credential. An API key signs it, so the Auth Token stays on the server.","why":"The browser needs a credential to chat and place calls. An <a href=\"https://www.twilio.com/docs/iam/api-keys\" target=\"_blank\" rel=\"noreferrer\">API key</a> signs the <a href=\"https://www.twilio.com/docs/iam/access-tokens\" target=\"_blank\" rel=\"noreferrer\">access token</a>, never the Auth Token. It expires after TOKEN_TTL, 3600 seconds.","docs":[["iam/access-tokens","Access tokens"],["iam/api-keys","API keys"]],"path":"backend/app/twilio/web.py","line":60,"lines":["def mint_token(identity: str) -> str:","    \"\"\"One Access Token with a ChatGrant (our Conversations service) and a VoiceGrant (outgoing","    calls to our TwiML App), signed with the API key. No incoming calls.\"\"\"","    token = AccessToken(","        config.account_sid(),","        config.api_key_sid(),","        config.api_key_secret(),","        identity=identity,","        ttl=TOKEN_TTL,","    )","    token.add_grant(ChatGrant(service_sid=config.conversations_service_sid()))","    token.add_grant(","        VoiceGrant(outgoing_application_sid=config.twiml_app_sid(), incoming_allow=False)","    )","    return token.to_jwt()"]},{"id":"relay","title":"Connect a call to ConversationRelay","fn":"relay_twiml","board":"voice","step":3,"short":"Tells Twilio to turn the caller’s speech into text and Ava’s text back into speech.","why":"This TwiML hands the call to <a href=\"https://www.twilio.com/docs/voice/twiml/connect/conversationrelay\" target=\"_blank\" rel=\"noreferrer\">ConversationRelay</a>, which turns speech into text and Ava’s text back into speech.","docs":[["voice/twiml/connect/conversationrelay","Connect and ConversationRelay TwiML"],["voice/conversationrelay","ConversationRelay overview"]],"path":"backend/app/twilio/voice.py","line":125,"lines":["def relay_twiml(","    conversation_id: str, caller: str, greeting: str, direction: str, patient_id: int | None = None",") -> str:","    connect = Connect(action=config.public_url(\"/twilio/voice/after-relay\"))","    relay = connect.conversation_relay(","        url=config.public_ws_url(\"/twilio/relay\"),","        welcome_greeting=greeting,","        interruptible=\"any\",","        dtmf_detection=True,","        language=\"en-US\",","        tts_provider=\"ElevenLabs\",","        voice=AVA_VOICE,","    )","    relay.parameter(name=\"conversation_id\", value=conversation_id)","    relay.parameter(name=\"caller\", value=caller)","    relay.parameter(name=\"direction\", value=direction)","    if patient_id is not None:","        relay.parameter(name=\"patient_id\", value=str(patient_id))","    response = VoiceResponse()","    response.append(connect)","    return str(response)"]},{"id":"turn","title":"Send each caller turn to the LLM","fn":"on_message","board":"voice","step":6,"short":"Hands what the caller said to the model and streams the reply back as it is generated.","why":"<a href=\"https://www.twilio.com/docs/voice/conversationrelay\" target=\"_blank\" rel=\"noreferrer\">ConversationRelay</a> delivers what the caller said as text. on_message hands it to the model and streams the reply back as it is generated. The last line registers it.","docs":[["voice/conversationrelay","ConversationRelay overview"]],"path":"backend/app/twilio/tac_agent.py","line":444,"lines":["async def on_message(message: str, session, memory):","    if session.channel != \"VOICE\":","        return await on_text(message, session, memory)","    t_prompt = _PROMPT_AT.pop(session.call_sid, None) or time.perf_counter()","    c = _CALLS.get(session.call_sid)","    if c is None:  # no TwiML webhook seen (restart, outbound): start the call state now","        caller = session.author_info.address if session.author_info else \"\"","        _greeting, c = await run_in_threadpool(start_call, session.call_sid, caller)","    system = await _with_memory(c, session, memory)","    reply = agent_turn(c, message, t_prompt, system, session)","    c.live_turn, c.live_caller, c.live_reply = c.turn + 1, message, \"\"","","    async def live(gen):","        async for token in gen:","            c.live_reply += token","            yield token","","    try:","        await _voice.send_response(session.conversation_id, live(reply))","    finally:  # a barge-in cancels this task; close the turn here so history stays in order","        await reply.aclose()","        c.live_caller, c.live_reply = None, \"\"","    return None  # sent ourselves, streaming","# ...","    _tac.on_message_ready(on_message)"]},{"id":"tool","title":"Give Ava a tool: book a slot","fn":"execute_tool","board":"voice","step":8,"short":"A tool is a name, a description and a schema the model can call. This one books a slot.","why":"A tool is a name, a description and a schema the model can call. When it does, the dispatch branch runs the booking against the clinic records. The tool is called book.","docs":[["voice/conversationrelay","ConversationRelay overview"]],"path":"backend/app/twilio/agent.py","line":109,"lines":["    _tool(","        \"book\",","        \"Book a held time as a new appointment. Only after the patient clearly agrees.\",","        {\"slot_id\": {\"type\": \"integer\"}, \"visit_type\": {\"type\": \"string\"}},","        (\"slot_id\", \"visit_type\"),","    ),","# ...","    if name == \"book\":","        slot_id = int(args[\"slot_id\"])","        req = {\"patient_id\": pid, \"slot_id\": slot_id, \"visit_type\": args[\"visit_type\"],","               \"conversation_id\": conv}  # fmt: skip","        body = write(req, lambda: scheduling.book(session, pid, slot_id, args[\"visit_type\"], conv))","        if body.get(\"ok\") and not host.visitor:  # a visitor path never texts anyone","            _offer_freed_slot(session, conv)","        return body"]},{"id":"handoff","title":"Hand the caller to a human","fn":"after_relay, whisper","board":"voice","step":10,"short":"When the AI session ends, dial the front desk and play staff a summary first.","why":"When the AI session ends, after_relay dials the front desk with <a href=\"https://www.twilio.com/docs/voice/twiml/dial\" target=\"_blank\" rel=\"noreferrer\">Dial</a>. whisper plays the summary to staff first, and checks the <a href=\"https://www.twilio.com/docs/usage/webhooks/webhooks-security\" target=\"_blank\" rel=\"noreferrer\">Twilio signature</a>.","docs":[["voice/twiml/dial","Dial"],["usage/webhooks/webhooks-security","Webhook security"]],"path":"backend/app/twilio/tac_agent.py","line":717,"lines":["    dial = voice.staff_dial(","        whisper_url=config.public_url(f\"{PREFIX}/whisper?conv={conv}\"),","        action=config.public_url(f\"{PREFIX}/after-relay?step=dial\"),","        timeout=20,","    )","# ...","    r.say(prefix + \"Connecting you with our front desk now.\")","    r.append(dial)","    return _xml(r)","# ...","@router.post(\"/whisper\")","def whisper(conv: str = \"\", p: dict = Depends(verify_twilio_signature)):","    \"\"\"Runs on the staff leg after they answer and before the caller is connected.\"\"\"","    with new_session() as session:","        row = session.exec(","            select(Handoff).where(Handoff.conversation_id == conv).order_by(Handoff.id.desc())","        ).first()","        summary = row.summary if row else \"No summary available.\"","    r = VoiceResponse()","    r.say(f\"Transfer from Ava, the AI assistant. {summary}\")","    return _xml(r)"]}],"wizard":[{"k":"o","t":"Step 1 of 4: your Twilio account"},{"k":"p","t":"Account SID (starts with AC): ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},{"k":"p","t":"Auth Token (hidden as you type): "},{"k":"o","t":"Connected to \"My first Twilio account\" (Trial account)."},{"k":"o","t":"Step 2 of 4: your Anthropic API key"},{"k":"p","t":"Anthropic API key (hidden as you type): "},{"k":"o","t":"Step 3 of 4: the phone number Ava will answer"},{"k":"p","t":"Type the list number of the phone number to use: 1"},{"k":"o","t":"WARNING: this changes the Voice webhook of +1 555 0101."},{"k":"o","t":"Today it points at: https://demo.twilio.com/welcome/voice/"},{"k":"o","t":"Every time you run `docker compose up`, it will point at this app instead."},{"k":"p","t":"Type yes to use this number: yes"},{"k":"o","t":"Step 4 of 4 (optional): a phone number for the human front desk"},{"k":"p","t":"Front desk number like +15551234567, or press Enter to skip: "},{"k":"o","t":"Creating what Ava needs in your Twilio account (all named 'Ava quickstart ...')"},{"k":"o","t":"Saved to .env (kept private to you; secrets are not shown here)."},{"k":"o","t":"Next: docker compose up"}],"ready":["Ava is ready. Call +1 555 0101, or open http://localhost:3000/twilio","Public address (changes each time): https://some-words.trycloudflare.com"],"needs":["A Twilio account","One voice-capable Twilio number","An Anthropic API key","Docker Desktop"],"repo":"https://github.com/jongray00/Twilio-AI-Agent-Demo-and-RelayQuest","planned":["One-click Codespaces dev container","A Twilio CLI template that creates the project","RelayQuest missions that unlock each recipe"],"trouble":[["Cannot connect to the Docker daemon","Docker Desktop is not running. Open it and wait until it says it is running."],["env file .env not found","You skipped setup. Run docker compose run --rm setup."],["Twilio did not accept those credentials","Copy the Account SID and Auth Token again from the Console home page. Use the Auth Token, not an API key."],["Anthropic did not accept that key","Copy the key again from console.anthropic.com. It starts with sk-ant-."],["port is already allocated","Another program uses port 3000 or 8000. Close it, or run docker compose down."],["The call rings but nobody answers","Wait for the Ava is ready box, then call again."],["The call says trial account, then ends","Trial accounts can only call verified numbers."]],"restore":["Open Twilio Console, Phone Numbers, Manage, Active numbers.","Click your number.","Under Voice Configuration, set A call comes in back to its old value. Setup printed it on the line that begins Today it points at.","Click Save configuration."]};
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const hl=s=>esc(s).replace(/(#.*$)|(&quot;[^"]*?&quot;|"[^"]*?")|\b(def|async|await|return|if|else|for|in|try|finally|with|import|from|None|True|False|not|None)\b/gm,(m,c,st,k)=>c?`<span class=c>${m}</span>`:st?`<span class=s>${m}</span>`:`<span class=k>${m}</span>`);
+const cp=(btn,t)=>{try{navigator.clipboard.writeText(t)}catch(e){}const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)};
+/* switch */
+function mode(m){$('#sw').dataset.mode=m;for(const k of['docker','recipes']){$('#t-'+k).setAttribute('aria-selected',k===m);$('#p-'+k).hidden=k!==m}if(m!=='recipes')closeD();try{history.replaceState(null,'','#'+m)}catch(e){}}
+['docker','recipes'].forEach(k=>$('#t-'+k).onclick=()=>mode(k));
+/* slides */
+const cmd=t=>`<div class=cmd><pre>${esc(t)}</pre><button class=copy data-c="${esc(t)}">Copy</button></div>`;
+const wiz=D.wizard.map(l=>l.k==='p'?`<span class=p>${esc(l.t)}</span>`:l.k==='g'?`<span class=g>&#10003; ${esc(l.t)}</span>`:esc(l.t)).join('\n');
+const slides=[
+['Before you start',`<ul class=needs>${D.needs.map(n=>`<li>${n}</li>`).join('')}</ul><p class=mute>Trial accounts work. Setup tells you if anything is missing.</p>`],
+['Clone',`<p>Get the code.</p>${cmd('git clone '+D.repo+'.git ava\ncd ava')}`],
+['Run setup',`<p>Answer four prompts. Setup creates the Twilio resources.</p>${cmd('docker compose run --rm setup')}<div class=term><div class=bar><i></i><i></i><i></i></div><pre>${wiz}</pre><p class=cap>Example prompts with placeholder values. Not a recording.</p></div>`],
+['Start',`<p>Starts the app and the tunnel. Leave the window open.</p>${cmd('docker compose up')}<div class="term banner"><div class=bar><i></i><i></i><i></i></div><pre>${esc(D.ready[0])}\n<span class=s>${esc(D.ready[1])}</span></pre><p class=cap>Example ready banner.</p></div>`],
+['Call Ava',`<p>Call your Twilio number from any phone. Ava answers.</p><div class=try><span>I need to book an appointment</span><span>I need to cancel my appointment</span></div><p class=mute>Or open <a href="http://localhost:3000/twilio">localhost:3000/twilio</a> to chat, or talk through your microphone with the <a href="https://www.twilio.com/docs/voice/sdks/javascript" target="_blank" rel="noreferrer">Voice JavaScript SDK</a>.</p><p class=mute>Voice works right away. Texting real phones needs <a href="https://www.twilio.com/docs/messaging/compliance/a2p-10dlc" target="_blank" rel="noreferrer">A2P 10DLC registration</a>.</p>`]];
+const names=['Before you start','1 Clone','2 Run setup','3 Start','4 Call Ava'];
+$('#track').innerHTML=slides.map((s,i)=>`<article class=slide data-i=${i}>${i?`<span class=n>${i}</span>`:''}<h2>${s[0]}</h2>${s[1]}</article>`).join('');
+$('#dots').innerHTML=slides.map((_,i)=>`<button class=dot aria-label="${names[i]}" data-i=${i}></button>`).join('')+'<span class=dot-label id=dl></span>';
+const tr=$('#track'),sl=[...tr.children],dots=[...document.querySelectorAll('.dot')];let cur=0;const PAD=()=>parseFloat(getComputedStyle(tr).paddingLeft);
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));tr.scrollTo({left:sl[i].offsetLeft-PAD(),behavior:'smooth'})}
+function upd(){let b=0,bd=1e9;sl.forEach((s,i)=>{const d=Math.abs(s.offsetLeft-PAD()-tr.scrollLeft);if(d<bd){bd=d;b=i}});if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)b=sl.length-1;cur=b;sl.forEach((s,i)=>s.classList.toggle('on',i===b));dots.forEach((d,i)=>d.setAttribute('aria-current',i===b));$('#dl').textContent=names[b];$('#prev').disabled=b===0;$('#next').disabled=b===sl.length-1}
+tr.addEventListener('scroll',upd,{passive:true});dots.forEach(d=>d.onclick=()=>go(+d.dataset.i));$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)cp(b,b.dataset.c)});
+upd();addEventListener('resize',upd);
+$('#trouble').innerHTML=D.trouble.map(t=>`<li><code>${esc(t[0])}</code><br>${esc(t[1])}</li>`).join('');
+$('#restore').innerHTML=D.restore.map(t=>`<li>${esc(t)}</li>`).join('');
+$('#next-list').innerHTML+=D.planned.map(p=>`<span>Planned: ${p}</span>`).join('');
+/* tiles + drawer */
+$('#tiles').innerHTML=D.recipes.map((r,i)=>`<button class=tile data-r=${i}><h3>${r.title}</h3><p>${r.short}</p><span class=f>${r.path.split('/').pop()} &middot; ${r.fn}</span></button>`).join('');
+let last=null;
+function openD(i){const r=D.recipes[i];last=document.activeElement;$('#d-title').textContent=r.title;$('#d-why').innerHTML=r.why;
+$('#d-meta').innerHTML=`<code>${r.path}</code><span>function <code>${r.fn}</code></span>`;$('#d-path').textContent=r.path+':'+r.line;$('#d-code').innerHTML=hl(r.lines.join('\n'));
+$('#d-copy').onclick=e=>cp(e.target,r.lines.join('\n'));
+$('#d-board').innerHTML=`<a href="#board-${r.board}-${r.step}">See it on the architecture board</a> <span style="color:var(--mute)">(arrow ${r.step}, ${r.board} board)</span>`;
+$('#d-docs').innerHTML=r.docs.map(d=>`<a href="https://www.twilio.com/docs/${d[0]}" target="_blank" rel="noreferrer">${d[1]}</a>`).join(', ');
+document.body.classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#close').focus()}
+function closeD(){document.body.classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');if(last)last.focus();last=null}
+$('#tiles').onclick=e=>{const t=e.target.closest('.tile');if(t)openD(+t.dataset.r)};
+$('#close').onclick=closeD;$('#scrim').onclick=closeD;addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+if(location.hash==='#recipes')mode('recipes');
+if(location.hash.startsWith('#drawer')){mode('recipes');openD(+location.hash.slice(7)||0)}
+</script></body></html>

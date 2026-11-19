@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Hub card 4: Two doors</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;750&display=swap"><style>*{box-sizing:border-box}
+body{margin:0;background:#0f1722;color:#e8edf4;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:root{--bg:#0f1722;--card:#172233;--line:#263449;--ink:#e8edf4;--mute:#98a6ba;--teal:#2dd4bf;--amber:#ffa94d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit;text-decoration:none}
+.main{max-width:1328px;margin:0 auto;padding:2rem 1rem 2rem}
+.cards{display:grid;grid-template-columns:1fr;gap:1.25rem}
+.poster{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:1.75rem;overflow:hidden;box-shadow:0 24px 44px -28px rgba(0,0,0,.7)}
+.ph{height:9rem;display:flex;align-items:center;justify-content:center;color:#98a6ba;font-size:.875rem;background:#0b121c}
+.pb{padding:1.25rem}.pt{margin:0;font-size:1.5rem;font-weight:750;letter-spacing:-.02em}
+.pa{border-color:rgba(45,212,191,.35)}.pa .pt{color:#7fe3d4}.pg{border-color:rgba(255,169,77,.38)}.pg .pt{color:var(--amber)}
+.btn{flex:none;white-space:nowrap;padding:.8rem 1.4rem;border-radius:99px;font-weight:700;font-size:1rem;color:#08141c;display:inline-block}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.dh{margin-top:1.25rem}
+h2{margin:0;font-size:1.6875rem;line-height:1.15;font-weight:750;letter-spacing:-.02em}
+.lede{margin:.4rem 0 0;font-size:.96875rem;line-height:1.5;color:var(--mute)}
+@media(min-width:900px){.main{padding:2.75rem 0 2rem}.cards{grid-template-columns:1fr 1fr;gap:1.75rem;margin:0 1rem}.dh{margin:1.75rem 1rem 0}.ph{height:13rem}}
+@media(max-width:899px){.dh{margin-top:1.25rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.dh{padding:1.5rem;border:1px solid rgba(152,166,186,.35);border-radius:1.75rem;background:var(--card);box-shadow:0 24px 44px -28px rgba(0,0,0,.7)}
+.doors{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.25rem}
+.door{display:flex;flex-direction:column;gap:.35rem;padding:1.25rem 1.4rem;border-radius:1.25rem;background:#0f1722;border:1px solid var(--line);transition:border-color .2s}
+.door:hover{border-color:var(--c)}
+.door h3{margin:0;font-size:1.25rem;font-weight:750;color:var(--c);letter-spacing:-.01em}.door p{margin:0;color:var(--mute);font-size:.96875rem;line-height:1.5}
+.door .go{margin-top:.6rem;font-weight:700;color:var(--c)}
+.d1{--c:var(--teal)}.d2{--c:var(--amber)}
+@media(min-width:900px){.dh{padding:2rem 2.25rem}.doors{grid-template-columns:1fr 1fr;gap:1.25rem}}</style></head><body><main class="main"><div class="cards"><div class="poster pa"><div class="ph">Chat preview (placeholder)</div><div class="pb"><h3 class="pt">Talk to Ava</h3></div></div>
+<div class="poster pg"><div class="ph">Game preview (placeholder)</div><div class="pb"><h3 class="pt">RelayQuest</h3></div></div></div><section class="dh"><h2>Dev Hub</h2><p class="lede">Run Ava on your machine in under 10 minutes.</p>
+<div class="doors"><a class="door d1" href="#"><h3>Docker guide</h3><p>Four commands from clone to a running Ava.</p><span class="go">Open the guide →</span></a>
+<a class="door d2" href="#"><h3>Recipes</h3><p>Five short recipes for the parts you can reuse.</p><span class="go">Browse recipes →</span></a></div></section></main></body></html>

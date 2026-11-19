@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Hub card 5: Gradient and icons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;750&display=swap"><style>*{box-sizing:border-box}
+body{margin:0;background:#0f1722;color:#e8edf4;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:root{--bg:#0f1722;--card:#172233;--line:#263449;--ink:#e8edf4;--mute:#98a6ba;--teal:#2dd4bf;--amber:#ffa94d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:inherit;text-decoration:none}
+.main{max-width:1328px;margin:0 auto;padding:2rem 1rem 2rem}
+.cards{display:grid;grid-template-columns:1fr;gap:1.25rem}
+.poster{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:1.75rem;overflow:hidden;box-shadow:0 24px 44px -28px rgba(0,0,0,.7)}
+.ph{height:9rem;display:flex;align-items:center;justify-content:center;color:#98a6ba;font-size:.875rem;background:#0b121c}
+.pb{padding:1.25rem}.pt{margin:0;font-size:1.5rem;font-weight:750;letter-spacing:-.02em}
+.pa{border-color:rgba(45,212,191,.35)}.pa .pt{color:#7fe3d4}.pg{border-color:rgba(255,169,77,.38)}.pg .pt{color:var(--amber)}
+.btn{flex:none;white-space:nowrap;padding:.8rem 1.4rem;border-radius:99px;font-weight:700;font-size:1rem;color:#08141c;display:inline-block}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.dh{margin-top:1.25rem}
+h2{margin:0;font-size:1.6875rem;line-height:1.15;font-weight:750;letter-spacing:-.02em}
+.lede{margin:.4rem 0 0;font-size:.96875rem;line-height:1.5;color:var(--mute)}
+@media(min-width:900px){.main{padding:2.75rem 0 2rem}.cards{grid-template-columns:1fr 1fr;gap:1.75rem;margin:0 1rem}.dh{margin:1.75rem 1rem 0}.ph{height:13rem}}
+@media(max-width:899px){.dh{margin-top:1.25rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.dh{position:relative;display:grid;grid-template-columns:1fr;gap:1.5rem;padding:1.5rem;border-radius:1.75rem;overflow:hidden;border:1px solid rgba(255,255,255,.18);
+background:radial-gradient(90% 140% at 0% 0%,rgba(45,212,191,.55),transparent 60%),radial-gradient(80% 140% at 100% 100%,rgba(255,169,77,.5),transparent 60%),#172233;box-shadow:0 24px 44px -28px rgba(0,0,0,.7)}
+.tx{display:flex;flex-direction:column;justify-content:center;gap:1.25rem;align-items:flex-start}
+.dh h2{font-size:2.25rem}.dh .lede{color:#d6deea;font-size:1.0625rem}
+.b1{background:var(--ink)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+li{display:flex;flex-direction:column;gap:.6rem;padding:1rem .9rem;border-radius:1.1rem;background:rgba(15,23,34,.72);border:1px solid rgba(255,255,255,.14);font-weight:700;font-size:.8125rem;min-width:0}
+li svg{color:var(--teal)}li:nth-child(even) svg{color:var(--amber)}
+@media(min-width:900px){.dh{grid-template-columns:.8fr 1.2fr;padding:2.25rem 2.5rem;align-items:center}ul{grid-template-columns:repeat(4,1fr)}}</style></head><body><main class="main"><div class="cards"><div class="poster pa"><div class="ph">Chat preview (placeholder)</div><div class="pb"><h3 class="pt">Talk to Ava</h3></div></div>
+<div class="poster pg"><div class="ph">Game preview (placeholder)</div><div class="pb"><h3 class="pt">RelayQuest</h3></div></div></div><a class="dh" href="#"><div class="tx"><div><h2>Dev Hub</h2><p class="lede">Run Ava on your machine in under 10 minutes.</p></div><span class="btn b1">Open Dev Hub →</span></div><ul><li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Voice</span></li><li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg><span>ConversationRelay</span></li><li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg><span>Conversations</span></li><li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Verify</span></li></ul></a></main></body></html>

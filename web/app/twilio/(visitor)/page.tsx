@@ -55,6 +55,34 @@ export default function Landing() {
               <span className="cl-btn cl-btn-game">Play &rarr;</span>
             </div>
           </Link>
+
+          <Link href="/twilio/devhub" className="cl-poster cl-poster-dev cl-poster-wide">
+            <div className="cl-dev-tx">
+              <div>
+                <h2 className="cl-dev-title">Dev Hub</h2>
+                <p className="cl-dev-text">Run Ava on your machine in under 10 minutes.</p>
+              </div>
+              <span className="cl-btn cl-btn-dev">Open Dev Hub &rarr;</span>
+            </div>
+            <ul className="cl-dev-tiles">
+                <li>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
+                  <span>Voice</span>
+                </li>
+                <li>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h4l2-6 4 12 2-6h4" /></svg>
+                  <span>ConversationRelay</span>
+                </li>
+                <li>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z" /></svg>
+                  <span>Conversations</span>
+                </li>
+                <li>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+                  <span>Verify</span>
+                </li>
+            </ul>
+          </Link>
         </div>
       </main>
 

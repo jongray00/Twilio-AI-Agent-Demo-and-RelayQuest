@@ -1,0 +1,76 @@
+<title>Dev Hub Redesign Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout: one column; two sections (card, page); each option is a row with screenshots and an "open live mockup" link. Dark single theme to match the app. */
+:root{--bg:#0f1722;--panel:#172233;--line:#263449;--fg:#e6edf6;--mute:#93a3b8;--teal:#2dd4bf;--amber:#f5a524;--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Space Grotesk","Inter",system-ui,sans-serif;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-size:2.2rem;margin:0 0 .4rem;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.5rem;margin:3rem 0 .3rem}
+.lede{color:var(--mute);max-width:65ch;margin:0}
+.opt{display:grid;gap:14px;padding:22px;margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px}
+.tag{font:600 .75rem var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--bg);background:var(--teal);border-radius:999px;padding:3px 10px}
+.sec-page .tag{background:var(--amber)}
+.name{font:700 1.15rem var(--display);margin:0}
+.desc{color:var(--mute);margin:0;flex-basis:100%;max-width:75ch}
+.open{margin-left:auto;color:var(--teal);font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px}
+.open:hover,.open:focus-visible{border-color:var(--teal);outline:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.shots.with-mobile{grid-template-columns:3fr 3fr 1fr}
+@media (max-width:820px){.shots.with-mobile{grid-template-columns:1fr}}
+figure{margin:0;min-width:0}
+figure a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b111a}
+figure img{display:block;width:100%;height:auto}
+figcaption{color:var(--mute);font-size:.8rem;margin-top:6px}
+.pick{margin-top:3rem;padding:18px 22px;border:1px dashed var(--line);border-radius:14px;color:var(--mute)}
+.pick b{color:var(--fg)}
+</style>
+
+<div class="wrap">
+  <h1>Dev Hub redesign options</h1>
+  <p class="lede">Five designs for the landing-page card and five for the Dev Hub page. Every page option has a switch at the top between the Docker quickstart and the Recipes guide, and shows one recipe at a time with Twilio docs links. Click any screenshot to enlarge it, or open the live mockup to click through it.</p>
+
+  <section class="sec-card">
+    <h2>Dev Hub card (landing page)</h2>
+    <p class="lede">Shown under simplified placeholders for the Ava and RelayQuest cards, which are shorter here than on the real page.</p>
+
+    <div class="opt"><div class="head"><span class="tag">Card 1</span><h3 class="name">Terminal</h3><a class="open" href="card/card-1.html" target="_blank">Open mockup</a><p class="desc">Text and teal button on the left; a terminal window on the right types out the four quickstart commands.</p></div>
+      <div class="shots with-mobile"><figure><a href="card/card-1.png" target="_blank"><img src="card/card-1.png" alt="Card 1 desktop"></a><figcaption>Desktop</figcaption></figure><span></span><figure><a href="card/card-1-mobile.png" target="_blank"><img src="card/card-1-mobile.png" alt="Card 1 mobile"></a><figcaption>Phone</figcaption></figure></div></div>
+
+    <div class="opt"><div class="head"><span class="tag">Card 2</span><h3 class="name">Ava is ready</h3><a class="open" href="card/card-2.html" target="_blank">Open mockup</a><p class="desc">A short startup log with a teal "Ava is ready" banner beside the title.</p></div>
+      <div class="shots with-mobile"><figure><a href="card/card-2.png" target="_blank"><img src="card/card-2.png" alt="Card 2 desktop"></a><figcaption>Desktop</figcaption></figure><span></span><figure><a href="card/card-2-mobile.png" target="_blank"><img src="card/card-2-mobile.png" alt="Card 2 mobile"></a><figcaption>Phone</figcaption></figure></div></div>
+
+    <div class="opt"><div class="head"><span class="tag">Card 3</span><h3 class="name">Blueprint</h3><a class="open" href="card/card-3.html" target="_blank">Open mockup</a><p class="desc">Blueprint grid with a line diagram: web app and backend inside a Docker box on your machine, linked to Twilio.</p></div>
+      <div class="shots with-mobile"><figure><a href="card/card-3.png" target="_blank"><img src="card/card-3.png" alt="Card 3 desktop"></a><figcaption>Desktop</figcaption></figure><span></span><figure><a href="card/card-3-mobile.png" target="_blank"><img src="card/card-3-mobile.png" alt="Card 3 mobile"></a><figcaption>Phone</figcaption></figure></div></div>
+
+    <div class="opt"><div class="head"><span class="tag">Card 4</span><h3 class="name">Two doors</h3><a class="open" href="card/card-4.html" target="_blank">Open mockup</a><p class="desc">Two tiles inside the card, teal "Docker guide" and amber "Recipes", each opening that guide directly.</p></div>
+      <div class="shots with-mobile"><figure><a href="card/card-4.png" target="_blank"><img src="card/card-4.png" alt="Card 4 desktop"></a><figcaption>Desktop</figcaption></figure><span></span><figure><a href="card/card-4-mobile.png" target="_blank"><img src="card/card-4-mobile.png" alt="Card 4 mobile"></a><figcaption>Phone</figcaption></figure></div></div>
+
+    <div class="opt"><div class="head"><span class="tag">Card 5</span><h3 class="name">Gradient and icons</h3><a class="open" href="card/card-5.html" target="_blank">Open mockup</a><p class="desc">Teal and amber corner glow, a larger title, and four icon tiles: Voice, ConversationRelay, Conversations, Verify.</p></div>
+      <div class="shots with-mobile"><figure><a href="card/card-5.png" target="_blank"><img src="card/card-5.png" alt="Card 5 desktop"></a><figcaption>Desktop</figcaption></figure><span></span><figure><a href="card/card-5-mobile.png" target="_blank"><img src="card/card-5-mobile.png" alt="Card 5 mobile"></a><figcaption>Phone</figcaption></figure></div></div>
+  </section>
+
+  <section class="sec-page">
+    <h2>Dev Hub page</h2>
+    <p class="lede">Each option shows the Docker quickstart state, the Recipes state and a phone view.</p>
+
+    <div class="opt"><div class="head"><span class="tag">Page 1</span><h3 class="name">Docs rail</h3><a class="open" href="page/page-1.html" target="_blank">Open mockup</a><p class="desc">Docs-style top bar with the switch; a left rail lists the steps or the five recipes, and the right pane shows one recipe at a time.</p></div>
+      <div class="shots with-mobile"><figure><a href="page/page-1-docker.png" target="_blank"><img src="page/page-1-docker.png" alt="Page 1 Docker"></a><figcaption>Docker quickstart</figcaption></figure><figure><a href="page/page-1-recipes.png" target="_blank"><img src="page/page-1-recipes.png" alt="Page 1 Recipes"></a><figcaption>Recipes</figcaption></figure><figure><a href="page/page-1-mobile.png" target="_blank"><img src="page/page-1-mobile.png" alt="Page 1 mobile"></a><figcaption>Phone</figcaption></figure></div></div>
+
+    <div class="opt"><div class="head"><span class="tag">Page 2</span><h3 class="name">Pill slider</h3><a class="open" href="page/page-2.html" target="_blank">Open mockup</a><p class="desc">Centered single column with a large sliding pill. Docker is a vertical timeline; recipes are an accordion where only one opens at a time.</p></div>
+      <div class="shots with-mobile"><figure><a href="page/page-2-docker.png" target="_blank"><img src="page/page-2-docker.png" alt="Page 2 Docker"></a><figcaption>Docker quickstart</figcaption></figure><figure><a href="page/page-2-recipes.png" target="_blank"><img src="page/page-2-recipes.png" alt="Page 2 Recipes"></a><figcaption>Recipes</figcaption></figure><figure><a href="page/page-2-mobile.png" target="_blank"><img src="page/page-2-mobile.png" alt="Page 2 mobile"></a><figcaption>Phone</figcaption></figure></div></div>
+
+    <div class="opt"><div class="head"><span class="tag">Page 3</span><h3 class="name">Split stage</h3><a class="open" href="page/page-3.html" target="_blank">Open mockup</a><p class="desc">Gradient hero panel on the left with the switch; on the right, one Docker step at a time with Back and Next, or numbered recipe tabs above a code panel.</p></div>
+      <div class="shots with-mobile"><figure><a href="page/page-3-docker.png" target="_blank"><img src="page/page-3-docker.png" alt="Page 3 Docker"></a><figcaption>Docker quickstart</figcaption></figure><figure><a href="page/page-3-recipes.png" target="_blank"><img src="page/page-3-recipes.png" alt="Page 3 Recipes"></a><figcaption>Recipes</figcaption></figure><figure><a href="page/page-3-mobile.png" target="_blank"><img src="page/page-3-mobile.png" alt="Page 3 mobile"></a><figcaption>Phone</figcaption></figure></div></div>
+
+    <div class="opt"><div class="head"><span class="tag">Page 4</span><h3 class="name">Journey</h3><a class="open" href="page/page-4-journey.html" target="_blank">Open mockup</a><p class="desc">Docker steps as a carousel of cards with progress dots; recipes as five small tiles that open a code drawer from the right.</p></div>
+      <div class="shots with-mobile"><figure><a href="page/page-4-docker.png" target="_blank"><img src="page/page-4-docker.png" alt="Page 4 Docker"></a><figcaption>Docker quickstart</figcaption></figure><figure><a href="page/page-4-drawer.png" target="_blank"><img src="page/page-4-drawer.png" alt="Page 4 Recipes with drawer"></a><figcaption>Recipes, drawer open</figcaption></figure><figure><a href="page/page-4-mobile.png" target="_blank"><img src="page/page-4-mobile.png" alt="Page 4 mobile"></a><figcaption>Phone</figcaption></figure></div></div>
+
+    <div class="opt"><div class="head"><span class="tag">Page 5</span><h3 class="name">Workbench</h3><a class="open" href="page/page-5-workbench.html" target="_blank">Open mockup</a><p class="desc">Editor-style window. Docker is a checklist with a progress bar and a terminal pane; recipes are files in an explorer with line-numbered code.</p></div>
+      <div class="shots with-mobile"><figure><a href="page/page-5-docker.png" target="_blank"><img src="page/page-5-docker.png" alt="Page 5 Docker"></a><figcaption>Docker quickstart</figcaption></figure><figure><a href="page/page-5-recipes.png" target="_blank"><img src="page/page-5-recipes.png" alt="Page 5 Recipes"></a><figcaption>Recipes</figcaption></figure><figure><a href="page/page-5-mobile.png" target="_blank"><img src="page/page-5-mobile.png" alt="Page 5 mobile"></a><figcaption>Phone</figcaption></figure></div></div>
+  </section>
+
+  <p class="pick">Reply with one card and one page, for example <b>card 4, page 1</b>. Mixing is fine, such as the page 5 Docker checklist with the page 1 recipes.</p>
+</div>
