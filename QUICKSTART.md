@@ -1,39 +1,46 @@
 # Call Ava on your own phone number
 
-Ava is an AI receptionist for a made-up clinic called Lakeshore Family Health. This guide
-puts Ava on your own Twilio phone number. You call her, and you can also chat and talk to
-her in your web browser.
+## Setup as easy as 1, 2, 3
 
-You will type four commands. Docker does the rest.
+1. **Clone.**
+   ```
+   git clone https://github.com/jongray00/Twilio-AI-Agent-Demo-and-RelayQuest.git ava && cd ava
+   ```
+2. **Run `./setup.sh`.** It installs Docker if you need it and asks for your Twilio and
+   Anthropic keys. You do not need a phone number: it finds one and asks before it adds it.
+3. **Call Ava.**
+
+Ava is an AI receptionist for a made-up clinic called Lakeshore Family Health. You call her,
+and you can also chat and talk to her in your web browser.
 
 ## What you need
 
-1. A **Twilio account**. A free trial works. [Sign up here](https://www.twilio.com/try-twilio).
-2. A **Twilio phone number that can take voice calls**. Buy one in the Twilio Console under
-   Phone Numbers > Manage > Buy a number. A trial account includes one.
-3. An **Anthropic API key**. Create one at [console.anthropic.com](https://console.anthropic.com)
-   under API Keys. Ava uses it to think and talk.
-4. **Docker Desktop**, installed and running. [Get it here](https://www.docker.com/products/docker-desktop/).
-   Open it once and wait until it says it is running.
-5. **Git**, to download the code. Skip this if you already downloaded the folder.
+- A **Twilio account**. A free trial works. [Sign up here](https://www.twilio.com/try-twilio).
+  Twilio bills a phone number monthly.
+- An **Anthropic API key**. Create one at [console.anthropic.com](https://console.anthropic.com)
+  under API Keys. Ava uses it to think and talk.
+- A Mac or Linux computer. On Windows, run everything inside WSL.
+- Git, to download the code.
 
-## Step 1. Download the code
+## What `./setup.sh` does
 
-Open a terminal (Terminal on Mac, PowerShell on Windows) and run:
+1. Checks for Docker. On a Mac with Homebrew it offers to install Colima (a small Docker
+   runtime, no Docker Desktop needed). On Linux it offers Docker's official install script.
+   It always asks first.
+2. Runs a short wizard that asks for your keys and picks a phone number.
+3. Starts Ava.
 
-```
-git clone https://github.com/jongray00/Twilio-AI-Agent-Demo-and-RelayQuest.git ava
-cd ava
-```
+Run `./setup.sh` again later and it skips the questions and starts Ava. Run
+`./setup.sh --reconfigure` to answer them again.
 
-## Step 2. Answer a few questions
+Already run Docker? You can do the same by hand:
 
 ```
 docker compose run --rm setup
+docker compose up
 ```
 
-The first run downloads and builds things, so it needs a few minutes. Then a short
-wizard asks four questions. Here is what it looks like. Your values will differ.
+The wizard looks like this. Your values will differ.
 
 ```
 Welcome! Nothing is sent anywhere except to Twilio
@@ -53,13 +60,11 @@ Open https://console.anthropic.com, go to API Keys, and create or copy a key.
 Anthropic API key (hidden as you type):
 
 Step 3 of 4: the phone number Ava will answer
-  1. +15551230000  (555) 123-0000
-Type the list number of the phone number to use: 1
-
-WARNING: this changes the Voice webhook of +15551230000.
-Today it points at: https://demo.twilio.com/welcome/voice/
-Every time you run `docker compose up`, it will point at this app instead.
-Type yes to use this number: yes
+This account has no phone numbers yet.
+Preferred area code (press Enter to skip):
+Looking for an available number... found +13125550142 (Chicago, IL).
+Use +13125550142 for Ava? Twilio adds it to your account and bills it monthly. [Y/n]:
+Number added: +13125550142
 
 Step 4 of 4 (optional): a phone number for the human front desk
 If a caller asks for a person, Ava can transfer the call to this number.
@@ -76,6 +81,9 @@ Saved to .env (kept private to you; secrets are not shown here).
 Next: docker compose up
 ```
 
+If your account already has voice numbers, the wizard lists them with a last option,
+"Get a new number". Picking an existing number shows a warning and asks you to type `yes`.
+
 Where to find each value:
 
 | The wizard asks for | Where to find it |
@@ -83,24 +91,22 @@ Where to find each value:
 | Account SID | Twilio Console home page, in the box called **Account Info** |
 | Auth Token | The same box. Click the eye icon to show it |
 | Anthropic API key | console.anthropic.com > **API Keys** |
-| Phone number | The wizard lists your voice-capable numbers. You pick one |
+| Phone number | Nothing to look up. The wizard lists your voice numbers or finds a new one, and asks first |
 | Front desk number | Optional. Any real phone. Press Enter to skip |
 
 Good to know:
 
 - The wizard changes **one** thing on your phone number: where its voice calls go. Pick a
-  number you are happy to point at Ava. [Step 7](#step-7-put-your-number-back) shows how to restore it.
+  number you are happy to point at Ava. [Put your number back](#put-your-number-back) shows how to restore it.
 - It also creates four things in your Twilio account. Each is named **Ava quickstart ...**,
   so you can find and delete them later. It touches nothing else.
 - If you run the wizard again, it reuses what it made.
-- No voice-capable number yet? The wizard says so and stops. Buy a number, then run it again.
+- No number yet? The wizard finds one, shows it, and only adds it to your account if you say yes. A trial account may allow only one number, in which case Twilio refuses and the wizard says so.
 - Wrong Auth Token? The wizard says so and asks again.
 
-## Step 3. Start Ava
+## Starting Ava
 
-```
-docker compose up
-```
+`./setup.sh` starts Ava for you. By hand, it is `docker compose up`.
 
 Leave this window open. When Ava is ready, you will see a box like this:
 
@@ -114,7 +120,7 @@ Leave this window open. When Ava is ready, you will see a box like this:
 Every time you start, Ava gets a new public web address. She points your phone number at
 it for you. You do not need to do anything.
 
-## Step 4. Call Ava
+## Call Ava
 
 Call your Twilio number from any phone. Ava answers.
 
@@ -124,20 +130,20 @@ Try: "I need to book an appointment", or "I need to cancel my appointment".
 plays a short trial message before the call connects. Verify your own phone in the Console
 under Phone Numbers > Manage > Verified Caller IDs. Upgrading the account removes both limits.
 
-## Step 5. Open the browser app
+## Open the browser app
 
 Go to [http://localhost:3000/twilio](http://localhost:3000/twilio). You can chat with Ava
 there and talk to her through your computer's microphone. Allow the microphone when your
 browser asks.
 
-## Step 6. Stop Ava
+## Stop Ava
 
 1. In the terminal window where Ava is running, press **Ctrl+C**.
 2. Run `docker compose down` to remove the containers.
 
 Your data is kept. Run `docker compose up` any time to start again.
 
-## Step 7. Put your number back
+## Put your number back
 
 While Ava is stopped, calls to your number reach nothing useful. To restore it:
 
@@ -159,13 +165,13 @@ While Ava is stopped, calls to your number reach nothing useful. To restore it:
 
 | What you see | What to do |
 |---|---|
-| `Cannot connect to the Docker daemon` | Docker Desktop is not running. Open it and wait until it says it is running. |
-| `env file .env not found` | You skipped Step 2. Run `docker compose run --rm setup`. |
+| `Cannot connect to the Docker daemon` | Docker is not running. On Mac with Colima, run `colima start`, or run `./setup.sh`. |
+| `env file .env not found` | You skipped the wizard. Run `./setup.sh --reconfigure`. |
 | "Twilio did not accept those credentials" | The Account SID or Auth Token is wrong. Copy them again from the Console home page. Make sure you used the Auth Token, not an API key. |
 | "Anthropic did not accept that key" | Copy the key again from console.anthropic.com. It starts with `sk-ant-`. |
 | `port is already allocated` for 3000 or 8000 | Another program is using that port. Close it, or stop an older run with `docker compose down`. |
 | The call rings but nobody answers | Wait for the "Ava is ready" box. Then call again. |
-| The call says "trial account" and then ends | Trial accounts can only call verified numbers. See Step 4. |
+| The call says "trial account" and then ends | Trial accounts can only call verified numbers. See Call Ava. |
 | The banner says "WARNING: Ava could not be connected" | Your Twilio credentials changed. Run `docker compose run --rm setup` again. |
 | Ava stopped working after a restart | The web address changes each time. Ava re-points your number when she starts. Wait for the "Ava is ready" box. |
 

@@ -26,14 +26,19 @@ class Collection:
         return item
 
 
+AVAILABLE = NS(phone_number="+13125550142", locality="Chicago", region="IL")
+
+
 class FakeClient:
-    def __init__(self, existing=(), numbers=()):
+    def __init__(self, existing=(), numbers=(), available=(AVAILABLE,)):
         # `existing` is shared by every collection: names that must be left alone.
         self.keys = self.new_keys = Collection("SK", existing)
         self.applications = Collection("AP", existing)
         self.conversations = NS(v1=NS(services=Collection("IS", existing)))
         self.verify = NS(v2=NS(services=Collection("VA", existing)))
-        self.incoming_phone_numbers = NS(list=lambda: numbers)
+        self.bought = []
+        self.incoming_phone_numbers = NS(list=lambda: numbers, create=lambda **kw: self.bought.append(kw))
+        self.available_phone_numbers = lambda country: NS(local=NS(list=lambda **kw: available))
         self.api = NS(accounts=lambda sid: NS(fetch=lambda: NS(friendly_name="Test", type="Trial")))
 
 
@@ -91,10 +96,39 @@ def test_setup_writes_env(monkeypatch, tmp_path, capsys):
     assert "Next: docker compose up" in out and "s3cret" not in out and "sk-ant-x" not in out
 
 
-def test_setup_with_no_number_exits_cleanly_and_writes_nothing(monkeypatch, tmp_path, capsys):
-    assert run_setup(monkeypatch, tmp_path, FakeClient(), ["AC123", "token", "sk-ant-x"]) == 0
+def test_no_numbers_then_buy(monkeypatch, tmp_path, capsys):
+    client = FakeClient()
+    answers = ["AC123", "token", "sk-ant-x", "", "", ""]  # no area code, buy (Enter = yes), no front desk
+    assert run_setup(monkeypatch, tmp_path, client, answers) == 0
+    assert client.bought == [{"phone_number": "+13125550142", "friendly_name": "Ava quickstart"}]
+    assert quickstart.read_env(tmp_path / ".env")["TWILIO_PHONE_NUMBER"] == "+13125550142"
+    out = capsys.readouterr().out
+    assert "This account has no phone numbers yet." in out and "Number added: +13125550142" in out
+
+
+def test_decline_then_quit_buys_nothing(monkeypatch, tmp_path, capsys):
+    client = FakeClient()
+    assert run_setup(monkeypatch, tmp_path, client, ["AC123", "token", "sk-ant-x", "", "n", "n"]) == 0
+    assert client.bought == [] and not (tmp_path / ".env").exists()
+    assert "Nothing was bought." in capsys.readouterr().out
+
+
+def test_existing_numbers_then_get_a_new_number(monkeypatch, tmp_path):
+    client = FakeClient(numbers=[NUMBER])
+    answers = ["AC123", "token", "sk-ant-x", "2", "312", "y", ""]
+    assert run_setup(monkeypatch, tmp_path, client, answers) == 0
+    assert len(client.bought) == 1
+    assert quickstart.read_env(tmp_path / ".env")["TWILIO_PHONE_NUMBER"] == "+13125550142"
+
+
+def test_purchase_error_is_a_plain_message(monkeypatch, tmp_path, capsys):
+    client = FakeClient()
+    def refuse(**_):
+        raise quickstart.TwilioException("trial accounts can have one number")
+    client.incoming_phone_numbers.create = refuse
+    assert run_setup(monkeypatch, tmp_path, client, ["AC123", "token", "sk-ant-x", "", ""]) == 0
     assert not (tmp_path / ".env").exists()
-    assert "Buy a number" in capsys.readouterr().out
+    assert "Nothing was bought." in capsys.readouterr().out
 
 
 def test_declining_the_warning_changes_nothing(monkeypatch, tmp_path):

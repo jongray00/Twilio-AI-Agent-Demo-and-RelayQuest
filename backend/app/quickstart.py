@@ -4,7 +4,7 @@ python -m app.quickstart setup   asks a few questions, creates the Twilio resour
 python -m app.quickstart start   finds the tunnel address, points Twilio at it, runs the server
 
 Everything this creates in your Twilio account has a name starting with "Ava quickstart", and
-that is the only thing it ever looks up or changes, apart from the one phone number you pick.
+that is the only thing it ever looks up or changes, apart from the one phone number you pick or buy.
 """
 
 import getpass
@@ -96,21 +96,54 @@ def ask_anthropic() -> str:
             return key
 
 
+def buy_number(client) -> str | None:
+    """Find an available US local voice number, ask first, then buy it."""
+    while True:
+        area = ask("Preferred area code (press Enter to skip): ")
+        print("Looking for an available number...", end=" ", flush=True)
+        try:
+            search = client.available_phone_numbers("US").local
+            found = (area.isdigit() and search.list(voice_enabled=True, area_code=area, limit=1)
+                     or search.list(voice_enabled=True, limit=1))  # fall back to any area code
+        except TwilioException as exc:
+            print(f"\n{explain(exc)}")
+            return None
+        if not found:
+            print("none available right now. Try again later.")
+            return None
+        n = found[0]
+        print(f"found {n.phone_number} ({n.locality}, {n.region}).")
+        answer = ask(f"Use {n.phone_number} for Ava? Twilio adds it to your account and bills it monthly. [Y/n]: ")
+        if answer.lower() in ("", "y", "yes"):
+            try:
+                client.incoming_phone_numbers.create(phone_number=n.phone_number, friendly_name="Ava quickstart")
+            except TwilioException as exc:  # for example a trial account that already has its one number
+                print(f"Twilio would not add this number. {explain(exc)}")
+                print("Nothing was bought.")
+                return None
+            print(f"Number added: {n.phone_number}")
+            return n.phone_number
+        if ask("Search for a different number? [y/N]: ").lower() not in ("y", "yes"):
+            print("Nothing was bought.")
+            return None
+
+
 def pick_number(client) -> str | None:
     print("\nStep 3 of 4: the phone number Ava will answer")
     numbers = [n for n in client.incoming_phone_numbers.list() if n.capabilities.get("voice")]
     if not numbers:
-        print("Your account has no voice-capable phone number yet.")
-        print("Buy one: Twilio Console > Phone Numbers > Manage > Buy a number.")
-        print("Choose a number with Voice, then run this setup again.")
-        return None
+        print("This account has no phone numbers yet.")
+        return buy_number(client)
     for i, n in enumerate(numbers, 1):
         print(f"  {i}. {n.phone_number}  {n.friendly_name}")
+    print(f"  {len(numbers) + 1}. Get a new number")
     while True:
         choice = ask("Type the list number of the phone number to use: ")
-        if choice.isdigit() and 1 <= int(choice) <= len(numbers):
-            chosen = numbers[int(choice) - 1]
+        if choice.isdigit() and 1 <= int(choice) <= len(numbers) + 1:
             break
+    if int(choice) == len(numbers) + 1:
+        return buy_number(client)
+    chosen = numbers[int(choice) - 1]
     print(f"\nWARNING: this changes the Voice webhook of {chosen.phone_number}.")
     print("Today it points at:", chosen.voice_url or "(nothing)")
     print("Every time you run `docker compose up`, it will point at this app instead.")
