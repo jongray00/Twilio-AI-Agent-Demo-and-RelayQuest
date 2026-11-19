@@ -6,7 +6,7 @@ The page opens on the Docker quickstart. A "Docker quickstart | Recipes" switch 
 
 ## Walkthrough (6 lines)
 
-1. **Quickstart.** Say: "The promise is from clone to first call in under 10 minutes. That is the target, not a measured time. I have not done a timed run." The page opens on this. Show the commands: `git clone`, `docker compose run --rm setup`, `docker compose up`. The setup wizard asks in the terminal for their own Twilio Account SID, Auth Token, Anthropic key, and a number from their account. It creates the API key, TwiML App, Conversations service and Verify service.
+1. **Quickstart.** Say: "The promise is from clone to first call in under 10 minutes. That is the target, not a measured time. I have not done a timed run." The page opens on "Setup as easy as 1, 2, 3": 1 Clone (`git clone ... ava && cd ava`), 2 Run setup (`./setup.sh`), 3 Call Ava. Before you start is two cards: a Twilio account (free trial works) and an Anthropic API key. Docker Desktop and buying a number are no longer prerequisites. `setup.sh` installs a lightweight runtime if Docker is missing (Colima on macOS, Docker Engine on Linux; Windows runs inside WSL), asks for the Twilio and Anthropic keys, finds an available number and asks before adding it, then starts Ava and the tunnel. The page notes a new number is billed monthly by Twilio. A collapsed "Already run Docker?" fold holds the manual `docker compose run --rm setup` and `docker compose up`.
 2. **Open recipe 1, Mint a browser access token.** Click the Recipes switch at the top (or open `/twilio/devhub#recipe-1`), click tile 1, and read the title and the short why text.
 3. **Show its file.** Point at the line under the code: `backend/app/twilio/web.py:60`, function `mint_token`.
 4. **Jump to its architecture arrow.** Click "Arrow 1 on the chat board". It opens `/twilio/architecture?path=chat&step=1`.
@@ -17,13 +17,13 @@ The page opens on the Docker quickstart. A "Docker quickstart | Recipes" switch 
 
 | Exists in the repo | Planned or untested |
 |---|---|
-| Dev Hub page, five recipe cards, copy buttons | Docker stack and setup wizard were written but NOT run end to end against a real Twilio account today |
+| Dev Hub page, five recipe cards, copy buttons | `setup.sh` and the number search were written but NOT run against a real Twilio account or on a fresh machine (no Docker, no Colima). The Docker stack and wizard have not been run end to end either |
 | `docker-compose.yml` with tunnel, backend, web and setup services | The "under 10 minutes" figure is a target. No timed run exists. The page shows no measured time until one is recorded |
-| `backend/app/quickstart.py`, the wizard code | Codespaces dev container: planned |
+| `setup.sh`, `backend/app/quickstart.py` (wizard and number search), code only | Codespaces dev container: planned |
 | Recipe code excerpts, generated from the repo source | Twilio CLI template: planned |
 | Links from each recipe to its architecture arrow | RelayQuest missions that unlock each recipe: planned |
 
-Say plainly if asked: "I wrote the stack and the wizard. I have not run it start to finish on a real account yet."
+Say plainly if asked: "I wrote setup.sh, the number search and the stack. I have not run them start to finish on a real account or a fresh machine yet."
 
 Also true: voice works right away, but SMS to real handsets needs A2P 10DLC registration.
 
@@ -35,7 +35,7 @@ Also true: voice works right away, but SMS to real handsets needs A2P 10DLC regi
 4. Give Ava a tool: book a slot: Twilio blog: tool calling, Verify API.
 5. Hand the caller to a human: `<Dial>`, `<Number>` (whisper url).
 
-(Exact labels are in `web/app/twilio/(visitor)/devhub/docs-links.json`.) The Docker quickstart also has chips: Account SID and Auth Token, API keys, Webhook security, A2P 10DLC, Buying a number.
+(Exact labels are in `web/app/twilio/(visitor)/devhub/docs-links.json`.) The Docker quickstart also has chips: Account SID and Auth Token, Webhook security, A2P 10DLC.
 
 ## What to say for each recipe
 

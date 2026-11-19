@@ -28,21 +28,18 @@ export const DOCS = {
   number: doc("TwiML <Number> noun (call whisper)", "<Number> (whisper url)"),
   webhookSecurity: doc("Webhook security", "Webhook security"),
   a2p: doc("A2P 10DLC registration", "A2P 10DLC"),
-  buyNumber: doc("Buying a phone number", "Buying a number"),
   cli: doc("Twilio CLI", "Twilio CLI"),
   authToken: doc("Account SID and Auth Token", "Account SID and Auth Token"),
 };
 
 export const NEEDS: { name: string; note: string; link?: DocLink }[] = [
-  { name: "Twilio account", note: "A free trial works" },
-  { name: "Voice number", note: "One voice-capable number", link: DOCS.buyNumber },
+  { name: "Twilio account", note: "A free trial works", link: DOCS.authToken },
   { name: "Anthropic API key", note: "For Ava's model" },
-  { name: "Docker Desktop", note: "Installed and running" },
 ];
 
-export const CLONE_CMD = `git clone ${REPO}.git ava\ncd ava`;
-export const SETUP_CMD = "docker compose run --rm setup";
-export const START_CMD = "docker compose up";
+export const CLONE_CMD = `git clone ${REPO}.git ava && cd ava`;
+export const SETUP_CMD = "./setup.sh";
+export const MANUAL_CMDS = "docker compose run --rm setup\ndocker compose up";
 
 /** Recipes in page order. `id` matches RECIPE_CODE in recipes.generated.ts. `board` and `step` are the arrow the link opens on the architecture page. */
 export const RECIPES = [
@@ -111,7 +108,7 @@ export const PLANNED = [
 
 /** From QUICKSTART.md, "If something goes wrong". */
 export const TROUBLE: { q: string; a: string; mono: boolean }[] = [
-  { q: "Cannot connect to the Docker daemon", a: "Docker Desktop is not running. Open it and wait until it says it is running.", mono: true },
+  { q: "Cannot connect to the Docker daemon", a: "Docker is not running. Run ./setup.sh again, or start your Docker runtime (Colima: colima start) and retry.", mono: true },
   { q: "env file .env not found", a: "You skipped setup. Run docker compose run --rm setup.", mono: true },
   { q: "Twilio did not accept those credentials", a: "The Account SID or Auth Token is wrong. Copy them again from the Console home page. Use the Auth Token, not an API key.", mono: false },
   { q: "Anthropic did not accept that key", a: "Copy the key again from console.anthropic.com. It starts with sk-ant-.", mono: false },
@@ -132,6 +129,9 @@ export const RESTORE = [
 
 /** Example of the setup prompts with fake values, worded as in backend/app/quickstart.py and QUICKSTART.md. Not a recording. k: p prompt, a answer, o output, d dim, g ok line. */
 export const WIZARD_MOCK: { k: "p" | "a" | "o" | "d" | "g"; t: string }[] = [
+  { k: "g", t: "Checking for Docker... found." },
+  { k: "g", t: "Starting setup..." },
+  { k: "o", t: "" },
   { k: "o", t: "Step 1 of 4: your Twilio account" },
   { k: "d", t: "Open https://console.twilio.com. On the home page, find the box called 'Account Info'." },
   { k: "d", t: "It shows your Account SID. Click the eye icon to show your Auth Token." },
@@ -144,13 +144,10 @@ export const WIZARD_MOCK: { k: "p" | "a" | "o" | "d" | "g"; t: string }[] = [
   { k: "p", t: "Anthropic API key (hidden as you type): " },
   { k: "o", t: "" },
   { k: "o", t: "Step 3 of 4: the phone number Ava will answer" },
-  { k: "d", t: "  1. +1 555 0101  (555) 010-0101" },
-  { k: "p", t: "Type the list number of the phone number to use: 1" },
-  { k: "o", t: "" },
-  { k: "o", t: "WARNING: this changes the Voice webhook of +1 555 0101." },
-  { k: "o", t: "Today it points at: https://demo.twilio.com/welcome/voice/" },
-  { k: "o", t: "Every time you run `docker compose up`, it will point at this app instead." },
-  { k: "p", t: "Type yes to use this number: yes" },
+  { k: "o", t: "This account has no phone numbers yet." },
+  { k: "o", t: "Looking for an available number... found +1 555 0142 (Chicago, IL)." },
+  { k: "p", t: "Use +1 555 0142 for Ava? Twilio adds it to your account and bills it monthly. [Y/n]: y" },
+  { k: "o", t: "Number added: +1 555 0142" },
   { k: "o", t: "" },
   { k: "o", t: "Step 4 of 4 (optional): a phone number for the human front desk" },
   { k: "p", t: "Front desk number like +15551234567, or press Enter to skip: " },
@@ -162,10 +159,9 @@ export const WIZARD_MOCK: { k: "p" | "a" | "o" | "d" | "g"; t: string }[] = [
   { k: "d", t: "Verify service: created VAxxxx..." },
   { k: "o", t: "" },
   { k: "o", t: "Saved to .env (kept private to you; secrets are not shown here)." },
-  { k: "o", t: "Next: docker compose up" },
 ];
 
 export const READY_MOCK = [
-  "Ava is ready. Call +1 555 0101, or open http://localhost:3000/twilio",
+  "Ava is ready. Call +1 555 0142, or open http://localhost:3000/twilio",
   "Public address (changes each time): https://some-words.trycloudflare.com",
 ];

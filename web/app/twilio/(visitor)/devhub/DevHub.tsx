@@ -6,15 +6,14 @@ import Link from "next/link";
 import { CopyButton } from "./CopyButton";
 import { DocLinks } from "./DocLinks";
 import { highlightPython } from "./highlight";
-import { CLONE_CMD, DOCS, MEASURED_SETUP, NEEDS, PLANNED, READY_MOCK, RECIPES, RESTORE, SETUP_CMD, START_CMD, TROUBLE, WIZARD_MOCK } from "./data";
+import { CLONE_CMD, DOCS, MEASURED_SETUP, NEEDS, PLANNED, READY_MOCK, RECIPES, RESTORE, MANUAL_CMDS, SETUP_CMD, TROUBLE, WIZARD_MOCK } from "./data";
 import { RECIPE_CODE } from "./recipes.generated";
 
 const DOCKER_RAIL = [
   { id: "s-before", label: "Before you start" },
   { id: "s-clone", label: "1. Clone" },
   { id: "s-setup", label: "2. Run setup" },
-  { id: "s-start", label: "3. Start" },
-  { id: "s-call", label: "4. Call Ava" },
+  { id: "s-call", label: "3. Call Ava" },
 ];
 
 /** The URL hash is the state: #docker, #recipes, #recipe-3. Any other hash (a Docker step anchor) means Docker. */
@@ -176,9 +175,10 @@ export function DevHub() {
             </div>
           ) : (
             <div id="docker">
+              <h2 className="dh-st dh-123">Setup as easy as 1, 2, 3</h2>
               <section id="s-before" className="dh-blk">
                 <h2 className="dh-st">Before you start</h2>
-                <p className="dh-sn">Have these ready.</p>
+                <p className="dh-sn">Have these two ready. Docker is handled for you.</p>
                 <ul className="dh-needs">
                   {NEEDS.map((n) => (
                     <li key={n.name}>
@@ -188,18 +188,20 @@ export function DevHub() {
                     </li>
                   ))}
                 </ul>
+                <p className="dh-small">Windows: run these steps inside WSL.</p>
               </section>
 
               <section id="s-clone" className="dh-blk">
                 <h2 className="dh-st">1. Clone</h2>
                 <p className="dh-sn">Get the code.</p>
-                <div className="dh-cmd"><pre>{CLONE_CMD}</pre><CopyButton text={CLONE_CMD} label="Copy clone commands" /></div>
+                <div className="dh-cmd"><pre>{CLONE_CMD}</pre><CopyButton text={CLONE_CMD} label="Copy clone command" /></div>
               </section>
 
               <section id="s-setup" className="dh-blk">
                 <h2 className="dh-st">2. Run setup</h2>
-                <p className="dh-sn">Answer a few prompts. Setup creates the Twilio resources.</p>
+                <p className="dh-sn">Installs Docker if you need it, asks for your Twilio and Anthropic keys, finds a phone number and asks before adding it, then starts Ava and the tunnel.</p>
                 <div className="dh-cmd"><pre>{SETUP_CMD}</pre><CopyButton text={SETUP_CMD} label="Copy setup command" /></div>
+                <p className="dh-small">If Docker is missing, setup offers a lightweight runtime: Colima on macOS (via Homebrew) or Docker Engine on Linux. A new number is billed monthly by Twilio.</p>
                 <figure className="dh-term">
                   <div className="dh-term-bar"><i /><i /><i /><span>{SETUP_CMD}</span></div>
                   <pre className="dh-term-body" tabIndex={0} aria-label="Example of the setup prompts">
@@ -209,33 +211,31 @@ export function DevHub() {
                   </pre>
                   <figcaption>Example prompts with placeholder values. Not a recording.</figcaption>
                 </figure>
-                <DocLinks label="Need help finding these?" items={[DOCS.authToken, DOCS.apiKeys]} />
-              </section>
-
-              <section id="s-start" className="dh-blk">
-                <h2 className="dh-st">3. Start</h2>
-                <p className="dh-sn">Starts the app and the tunnel. Twilio has to reach your webhooks, and the compose file wires the URL for you.</p>
-                <div className="dh-cmd"><pre>{START_CMD}</pre><CopyButton text={START_CMD} label="Copy start command" /></div>
                 <figure className="dh-term">
-                  <div className="dh-term-bar"><i /><i /><i /><span>{START_CMD}</span></div>
+                  <div className="dh-term-bar"><i /><i /><i /><span>{SETUP_CMD}</span></div>
                   <pre className="dh-term-body" aria-label="Example of the ready banner">
                     <span className="dh-l dh-l-g">{READY_MOCK[0]}{"\n"}</span>
                     <span className="dh-l dh-l-d">{READY_MOCK[1]}{"\n"}</span>
                   </pre>
                   <figcaption>Example with placeholder values. Leave this window open.</figcaption>
                 </figure>
-                <DocLinks label="Tunnel and webhooks" items={[DOCS.webhookSecurity]} />
+                <DocLinks label="Need help? Tunnel and webhooks" items={[DOCS.authToken, DOCS.webhookSecurity]} />
               </section>
 
               <section id="s-call" className="dh-blk">
-                <h2 className="dh-st">4. Call Ava</h2>
-                <p className="dh-sn">Call your Twilio number from any phone. Ava answers.</p>
-                <p className="dh-small">Try: &quot;I need to book an appointment&quot;. Or open <a href="http://localhost:3000/twilio">localhost:3000/twilio</a> to chat.</p>
+                <h2 className="dh-st">3. Call Ava</h2>
+                <p className="dh-sn">Call the number from any phone. Ava answers. Or open <a href="http://localhost:3000/twilio">localhost:3000/twilio</a>.</p>
+                <p className="dh-small">Try: &quot;I need to book an appointment&quot;.</p>
                 <p className="dh-small">Trial account? Verify your own phone first, because Twilio only lets trial accounts call verified numbers.</p>
                 <p className="dh-small">Voice works right away. Texting real handsets needs A2P 10DLC registration. <a href={DOCS.a2p.url} target="_blank" rel="noopener">{DOCS.a2p.label}</a></p>
               </section>
 
               <section className="dh-blk">
+                <details className="dh-fold">
+                  <summary>Already run Docker?</summary>
+                  <p className="dh-small">Skip the script and run the two steps yourself.</p>
+                  <div className="dh-cmd"><pre>{MANUAL_CMDS}</pre><CopyButton text={MANUAL_CMDS} label="Copy manual commands" /></div>
+                </details>
                 <details className="dh-fold">
                   <summary>Troubleshooting</summary>
                   <dl className="dh-trouble">
