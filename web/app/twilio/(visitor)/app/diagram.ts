@@ -1,8 +1,9 @@
 import type { DiagramConfig } from "../../../../components/diagram/types";
+import { captionFor, edgesFor, type FlowEdgeId } from "./flow";
 import { componentsFor, type ComponentId } from "../../../../lib/visitor-events";
 
 // Phase 2 diagram for the health app: what the visitor's own chat or call uses, grouped by where it runs.
-// The live board (LiveDiagram.tsx) lights a node for a few seconds when one of the visitor's events uses it.
+// The recorded-run board lights a node for a few seconds when one of the visitor's events uses it.
 
 export type NodeId = ComponentId | "browser";
 
@@ -160,7 +161,7 @@ export const replayComponentMap: Record<string, string> = {
 /** One step of a recorded run, in ms from its start (the game finale builds the same schedule). */
 export type RecordedItem = {
   at: number;
-  event?: Pick<VisitorEvent, "type" | "component" | "label">;
+  event?: Pick<VisitorEvent, "type" | "component" | "label" | "payload">;
   line?: { speaker: string; text: string };
 };
 
@@ -178,4 +179,18 @@ export function recordedState(items: RecordedItem[], t: number) {
     }
   }
   return { lines, litAt, lastLine };
+}
+
+/** The same recorded run for the architecture diagram (flow.ts): when each arrow was last used, and the latest caption. */
+export function recordedFlow(items: RecordedItem[], t: number) {
+  const litAt: Partial<Record<FlowEdgeId, number>> = {};
+  let caption: string | null = null;
+  for (const it of items) {
+    if (it.at > t) break;
+    if (it.event) {
+      for (const e of edgesFor(it.event)) litAt[e] = it.at;
+      caption = captionFor(it.event) ?? caption;
+    }
+  }
+  return { litAt, caption };
 }

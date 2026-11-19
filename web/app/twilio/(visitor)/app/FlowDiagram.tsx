@@ -49,6 +49,24 @@ function useSequenced(litAt: Partial<Record<FlowEdgeId, number>>): Partial<Recor
   return shown;
 }
 
+/**
+ * The recorded run's version of useSequenced: no timers. Each arrow lights STEP_MS after the one before it (or at its
+ * own time, if later), all on the replay clock `now`, so pausing and restarting the replay keeps the arrows in step.
+ */
+function useReplaySequenced(litAt: Partial<Record<FlowEdgeId, number>>, now: number, on: boolean): Partial<Record<FlowEdgeId, number>> {
+  return useMemo(() => {
+    const out: Partial<Record<FlowEdgeId, number>> = {};
+    if (!on) return out;
+    let prev = -Infinity;
+    for (const [id, t] of (Object.entries(litAt) as [FlowEdgeId, number][]).sort((a, b) => a[1] - b[1])) {
+      const start = Math.max(t, prev + STEP_MS);
+      prev = start;
+      if (start <= now) out[id] = start;
+    }
+    return out;
+  }, [litAt, now, on]);
+}
+
 type Props = {
   /** When each arrow was last used in the latest turn (ms since epoch); a new turn starts empty. */
   litAt: Partial<Record<FlowEdgeId, number>>;
@@ -62,6 +80,8 @@ type Props = {
   /** After a voice call is placed: a small pointer at the link, once per visit. */
   callout?: boolean;
   onCalloutDismiss?: () => void;
+  /** A recorded run: `litAt` and `now` are on the replay clock (ms from its start), not the wall clock. */
+  replay?: boolean;
 };
 
 // Neutral greys throughout; teal is only for what is happening now.
@@ -135,9 +155,11 @@ const LABEL: Record<FlowMode, string> = { chat: "Chat", voice: "Voice" };
  * for the latest turn. The view follows the chat panel; the small Chat / Voice switch previews the other path
  * until the next event arrives.
  */
-export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, architectureHref, onArchitecture, callout, onCalloutDismiss }: Props) {
+export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, architectureHref, onArchitecture, callout, onCalloutDismiss, replay = false }: Props) {
   const latest = Math.max(0, ...Object.values(rawLitAt).map((t) => t ?? 0));
-  const litAt = useSequenced(rawLitAt);
+  const liveLit = useSequenced(replay ? {} : rawLitAt);
+  const replayLit = useReplaySequenced(rawLitAt, now, replay);
+  const litAt = replay ? replayLit : liveLit;
   const [pick, setPick] = useState<{ view: FlowMode; base: FlowMode; at: number } | null>(null);
   const view: FlowMode = pick && pick.base === mode && latest <= pick.at ? pick.view : mode;
 
@@ -145,9 +167,13 @@ export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, arch
   // held a few seconds, see stepStage) unless the visitor picks one.
   const [track, setTrack] = useState<StageTrack>(initialStageTrack);
   useEffect(() => {
-    const t = window.setTimeout(() => setTrack((s) => stepStage(s, litAt, Date.now())), 0);
+    // A restarted replay's clock goes back past where the stage last changed: start from the first stage again.
+    const t = window.setTimeout(
+      () => setTrack((s) => (replay ? stepStage(now < s.since ? initialStageTrack : s, litAt, now) : stepStage(s, litAt, Date.now()))),
+      0,
+    );
     return () => window.clearTimeout(t);
-  }, [litAt, now]);
+  }, [litAt, now, replay]);
   const autoStage = track.shown;
   // While the call has reached a later stage than the one on screen, its tab is marked "Next" so the move is expected.
   const shownAt = STAGES.findIndex((x) => x.id === track.shown);
@@ -370,6 +396,10 @@ export function FlowDiagram({ litAt: rawLitAt, now, caption, latency, mode, arch
               <div className="cl-lat-foot cl-lat-sub"><span>Previous turn ({prevTurn.channel})</span><span className="cl-lat-ms">{fmtMs(prevTurn.total)}</span></div>
             ) : null}
           </div>
+        ) : replay ? (
+          <p className="cl-flow-turn" data-testid="turn-latency">
+            Recorded run: arrows light in the order this call used them. Hop times appear in the live app.
+          </p>
         ) : (
           <p className="cl-flow-turn" data-testid="turn-latency">
             Each turn&rsquo;s hops and their measured times appear here.

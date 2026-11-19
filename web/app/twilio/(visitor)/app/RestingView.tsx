@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { replaySchedule, type CaptureEvent, type CaptureLine } from "../game/FinalePrompts";
-import { recordedState, type RecordedItem } from "./diagram";
-import { LiveDiagram } from "./LiveDiagram";
+import { recordedFlow, recordedState, type RecordedItem } from "./diagram";
+import { FlowDiagram } from "./FlowDiagram";
+import { initialLatency } from "./latency";
 
 // The same recording and schedule as the game finale's "watch a recorded call".
 const CAPTURE = "/replays/twilio/visitor-capture";
@@ -74,6 +75,7 @@ export function RestingView({ why }: { why: "rest" | "busy" | "recorded" }) {
   }, [playing, duration]);
 
   const view = useMemo(() => recordedState(items ?? [], t), [items, t]);
+  const flow = useMemo(() => recordedFlow(items ?? [], t), [items, t]);
   const shown = view.lines.length;
 
   useEffect(() => {
@@ -87,7 +89,7 @@ export function RestingView({ why }: { why: "rest" | "busy" | "recorded" }) {
   };
 
   return (
-    <div className="cl-app">
+    <div className="cl-app cl-app-live">
       <div className="cl-app-head">
         <div>
           <h1 className="cl-app-title">Maria&rsquo;s health app</h1>
@@ -149,7 +151,17 @@ export function RestingView({ why }: { why: "rest" | "busy" | "recorded" }) {
             </div>
             <p className="cl-rec-note">Front desk lines shown from the flow&rsquo;s script.</p>
           </section>
-          <LiveDiagram litAt={view.litAt} now={t} lastLine={view.lastLine} architectureHref="/twilio/architecture" />
+          <div className="cl-app-side">
+            <FlowDiagram
+              replay
+              litAt={flow.litAt}
+              now={t}
+              caption={flow.caption}
+              latency={initialLatency()}
+              mode="voice"
+              architectureHref="/twilio/architecture"
+            />
+          </div>
         </div>
       )}
     </div>
